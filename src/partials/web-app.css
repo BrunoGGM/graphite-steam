@@ -1431,6 +1431,137 @@ a.communitylink_achievement_more,
 .gr-rv-helpful button > div:has(> svg) svg * {
 	fill: currentColor !important;
 }
+/* helpful buttons: icon and label centred, icons the same size */
+.gr-rv-helpful button {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px;
+}
+.gr-rv-helpful button > div:has(> svg),
+.gr-rv-helpful button > svg {
+	display: grid !important;
+	place-items: center;
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
+}
+.gr-rv-helpful button svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+.gr-rv-helpful button > div:not(:has(svg)) {
+	height: auto !important;
+	line-height: 1 !important;
+	font-size: 12.5px !important;
+}
+
+/* "Reviewer's PC Specs": a quiet box instead of a blue block */
+.gr-rv-specs {
+	margin: 10px 0 0 !important;
+	padding: 10px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 10px !important;
+	background: var(--gr-surface-2) !important;
+}
+.gr-rv-specs > div {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 1.55 !important;
+}
+.gr-rv-specs > div:first-child {
+	margin-bottom: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+}
+
+/* --- "Give an Award" dialog ---------------------------------------------------------- */
+.gr-award {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 16px !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
+	overflow: hidden;
+}
+.gr-award,
+.gr-award * {
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.gr-award-head > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	text-transform: none !important;
+}
+.gr-award-head > div:last-child {
+	margin-top: 4px;
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+}
+.gr-award-rule {
+	background: var(--gr-border) !important;
+}
+/* awards: tiles with a hover, the name and the price in Graphite text */
+.gr-award-grid {
+	gap: 6px !important;
+}
+/* (the content box scrolls sideways at the slightest overflow) */
+.gr-award .DialogContent_InnerWidth {
+	overflow-x: hidden !important;
+}
+.gr-award-grid > button {
+	border: 1px solid transparent !important;
+	border-radius: 12px !important;
+	background: transparent !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-award-grid > button:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-award-grid > button:focus-visible,
+.gr-award-grid > button[aria-pressed="true"],
+.gr-award-grid > button[aria-checked="true"] {
+	border-color: var(--gr-accent) !important;
+	background: var(--gr-accent-soft) !important;
+}
+.gr-award-grid > button > div:last-child > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.gr-award-grid > button > div:last-child > span {
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+}
+/* footer: balance and the button */
+.gr-award-foot > div:first-child > div:first-child > div:last-child > div:first-child {
+	color: var(--gr-text-3) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.gr-award-foot > div:first-child > div:first-child > div:last-child > div:last-child {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+}
+.gr-award-foot a {
+	color: var(--gr-text-3) !important;
+	text-decoration: none !important;
+}
+.gr-award-foot a:hover {
+	color: var(--gr-text) !important;
+}
+.ModalPosition:has(.gr-award) .closeButton svg * {
+	fill: var(--gr-text-2) !important;
+	stroke: var(--gr-text-2) !important;
+}
 .gr-rv-found * {
 	color: var(--gr-text-3) !important;
 	font-size: 12px !important;

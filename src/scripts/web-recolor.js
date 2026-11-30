@@ -422,6 +422,30 @@
 		}
 	}
 
+	// parts Graphite's CSS restyles completely, text colours included: no
+	// recolor inside at all (it would set inline accent colours on light-blue
+	// text, which no stylesheet can override)
+	const ownTree = (el, cls) => {
+		if (!el) return;
+		hook(el, cls);
+		for (const e of [el, ...el.querySelectorAll('*')]) if (e.dataset) e.dataset[DONE] = '1';
+	};
+
+	// "Give an Award" dialog (reviews): a Valve dialog with a grid of awards
+	function hookAwardDialog() {
+		for (const d of document.querySelectorAll('.ModalPosition .DialogContent')) {
+			const grid = d.querySelector('.gr-award-grid') || [...d.querySelectorAll('div')].find(g => g.querySelectorAll(':scope > button img').length >= 6);
+			if (!grid) continue;
+			ownTree(d, 'gr-award');
+			addCls(grid, 'gr-award-grid');
+			const inner = d.querySelector('.DialogContent_InnerWidth');
+			if (!inner) continue;
+			addCls(inner.firstElementChild, 'gr-award-head');
+			addCls(inner.lastElementChild, 'gr-award-foot');
+			for (const k of inner.children) if (!k.children.length && k.getBoundingClientRect().height <= 2) addCls(k, 'gr-award-rule');
+		}
+	}
+
 	// game page user reviews (React, hashed classes): on top of the cards /
 	// heads / summaries hookAppPage finds by colour, the parts get gr-rv-*
 	// classes by structure (web-app.css)
@@ -458,8 +482,10 @@
 			if (card.children.length < 2) continue;
 			addCls(card.children[0], 'gr-rv-author');
 			addCls(card.children[1], 'gr-rv-body');
-			const head = card.querySelector('.gr-rv-head');
+			// head: verdict icon, "Recommended", hours (the link at the top of the body)
+			const head = card.querySelector('.gr-rv-head') || card.children[1].querySelector(':scope > a > div');
 			if (!head) continue;
+			addCls(head, 'gr-rv-head');
 			addCls(head.firstElementChild, 'gr-rv-verdict');
 			card.classList.toggle('gr-rv-neg', NEG.test(head.textContent));
 			const content = head.parentElement && head.parentElement.nextElementSibling;
@@ -471,6 +497,11 @@
 			const helpful = parts.find(p => p.querySelector('button'));
 			addCls(helpful, 'gr-rv-helpful');
 			if (parts.length > 1 && !parts[parts.length - 1].querySelector('button')) addCls(parts[parts.length - 1], 'gr-rv-found');
+			// "Reviewer's PC Specs" (a blue block between the text and the divider)
+			for (const p of parts.slice(2)) {
+				if (p.tagName === 'HR' || p.querySelector('button') || p.classList.contains('gr-rv-found')) continue;
+				if (p.classList.contains('gr-rv-specs') || getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)') ownTree(p, 'gr-rv-specs');
+			}
 		}
 	}
 
@@ -650,6 +681,12 @@
 			if (cs.backgroundImage.startsWith('radial-gradient')) { hook(e, 'gr-rv-sum'); continue; }
 			if (cs.backgroundColor !== 'rgba(0, 0, 0, 0.2)') continue;
 			const r = e.getBoundingClientRect();
+			// inside a card only the head has this background (it's as wide as
+			// the card since Graphite stacks the card, so size alone can't tell)
+			if (e.parentElement && e.parentElement.closest('.gr-rv-card')) {
+				if (r.height < 70) hook(e, 'gr-rv-head');
+				continue;
+			}
 			if (r.width > 1000) hook(e, r.height > 80 ? 'gr-rv-card' : 'gr-rv-bar');
 			else if (r.width > 500 && r.height < 70) hook(e, 'gr-rv-head');
 		}
@@ -666,7 +703,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;
