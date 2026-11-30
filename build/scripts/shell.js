@@ -1409,7 +1409,7 @@
 			activity: 'Activity', profile: 'Profile', friends: 'Friends', groups: 'Groups', explore: 'Explore', discussions: 'Discussions',
 			workshop: 'Workshop', market: 'Market', inventory: 'Inventory', badges: 'Badges', console: 'Console',
 			inGame: 'In game', online: 'Online', away: 'Away', offline: 'Offline', invisible: 'Invisible', dnd: 'Do not disturb', dndHint: 'No notifications or chat sounds', setStatus: 'Set your status', searchFriends: 'Search friends', groupChats: 'Group chats',
-			addFriend: 'Add a friend', collapse: 'Collapse', expand: 'Show friends', chatWith: 'Chat with',
+			addFriend: 'Add a friend', collapse: 'Collapse', expand: 'Show friends', chatWith: 'Chat with', sideHide: 'Hide the side navigation', sideShow: 'Show the side navigation',
 			back: 'Back to friends', popout: 'Open in chat window', send: 'Send', messageTo: 'Message', typing: 'is typing …',
 			today: 'Today', yesterday: 'Yesterday', olderMessages: 'Load older messages', noMessages: 'No messages yet', gameInvite: 'Game invite',
 			failed: 'Not sent', sticker: 'Sticker',
@@ -1426,7 +1426,7 @@
 			activity: 'Aktivität', profile: 'Profil', friends: 'Freunde', groups: 'Gruppen', explore: 'Entdecken', discussions: 'Diskussionen',
 			workshop: 'Workshop', market: 'Markt', inventory: 'Inventar', badges: 'Abzeichen', console: 'Konsole',
 			inGame: 'Im Spiel', online: 'Online', away: 'Abwesend', offline: 'Offline', invisible: 'Unsichtbar', dnd: 'Nicht stören', dndHint: 'Keine Benachrichtigungen und Chat-Töne', setStatus: 'Status festlegen', searchFriends: 'Freunde suchen', groupChats: 'Gruppenchats',
-			addFriend: 'Freund hinzufügen', collapse: 'Einklappen', expand: 'Freunde ausklappen', chatWith: 'Chat mit',
+			addFriend: 'Freund hinzufügen', collapse: 'Einklappen', expand: 'Freunde ausklappen', chatWith: 'Chat mit', sideHide: 'Seitennavigation ausblenden', sideShow: 'Seitennavigation einblenden',
 			back: 'Zurück zu den Freunden', popout: 'Im Chatfenster öffnen', send: 'Senden', messageTo: 'Nachricht an', typing: 'schreibt …',
 			today: 'Heute', yesterday: 'Gestern', olderMessages: 'Ältere Nachrichten laden', noMessages: 'Noch keine Nachrichten', gameInvite: 'Spieleinladung',
 			failed: 'Nicht gesendet', sticker: 'Sticker',
@@ -1523,7 +1523,7 @@
 			title: 'Graphite', lead: 'Passe Graphite an, wie du magst. Farben wirken sofort, alles andere nach einem Neuladen der Oberfläche.',
 			accent: 'Akzentfarbe', accentHint: 'Für Auswahl, Links, Fortschritt und die wichtigsten Buttons.', custom: 'Eigene Farbe',
 			colors: 'Alle Farben', colorsHint: 'Flächen, Text und Linien einzeln einstellen.', reset: 'Standard', resetAll: 'Alle Farben zurücksetzen',
-			look: 'Darstellung', font: 'Schrift', fontHint: 'Inter lädt von Google Fonts, System nutzt Segoe UI.', corners: 'Ecken', cornersHint: 'Karten, Buttons und der Inhaltsbereich.',
+			look: 'Darstellung', font: 'Schrift', fontHint: 'Inter lädt von Google Fonts, System nutzt Segoe UI.', corners: 'Ecken', cornersHint: 'Karten, Buttons und der Inhaltsbereich.', scrollbars: 'Scrollleisten ausblenden', scrollbarsHint: 'Überall, auch auf Shop- und Community-Seiten. Scrollen per Mausrad, Touchpad und Tasten geht weiter.',
 			layout: 'Layout', nav: 'Navigation', navHint: 'Graphite 2.0 baut das Hauptfenster neu auf.', header: 'Kopfzeile', headerHint: 'Menü und Reiter in einer Zeile.',
 			web: 'Shop & Community im Graphite-Stil', webHint: 'Shop-, Community- und Hilfeseiten im selben Look.', url: 'Adressleiste ausblenden', urlHint: 'Die Zeile mit der Adresse über Shop- und Community-Seiten.',
 			news: '„Neuigkeiten“ ausblenden', newsHint: 'Den Neuigkeiten-Streifen auf der Startseite der Bibliothek.',
@@ -1539,7 +1539,7 @@
 			title: 'Graphite', lead: 'Make Graphite yours. Colors apply right away, everything else after reloading the UI.',
 			accent: 'Accent color', accentHint: 'Selection, links, progress and the main buttons.', custom: 'Custom color',
 			colors: 'All colors', colorsHint: 'Surfaces, text and lines one by one.', reset: 'Default', resetAll: 'Reset all colors',
-			look: 'Appearance', font: 'Font', fontHint: 'Inter loads from Google Fonts, System uses Segoe UI.', corners: 'Corners', cornersHint: 'Cards, buttons and the content panel.',
+			look: 'Appearance', font: 'Font', fontHint: 'Inter loads from Google Fonts, System uses Segoe UI.', corners: 'Corners', cornersHint: 'Cards, buttons and the content panel.', scrollbars: 'Hide scrollbars', scrollbarsHint: 'Everywhere, the store and community pages too. Scrolling with the wheel, touchpad and keys still works.',
 			layout: 'Layout', nav: 'Navigation', navHint: 'Graphite 2.0 rebuilds the main window.', header: 'Header', headerHint: 'Menu and tabs in one row.',
 			web: 'Store & Community in Graphite style', webHint: 'Store, community and help pages in the same look.', url: 'Hide the URL bar', urlHint: 'The address line above store and community pages.',
 			news: 'Hide "What\'s New"', newsHint: 'The news shelf on the library home.',
@@ -1552,7 +1552,7 @@
 		};
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
-			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg']],
+			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],
 			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
@@ -2115,6 +2115,29 @@
 			(head ? `<div class="gr-side-head">${esc(head)}</div>` : '')
 			+ rows.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('')).join('');
 	};
+	// The side navigation can be folded away (button next to back / forward, on
+	// store and community pages); the page then takes its room. Remembered.
+	let sideFolded = false;
+	try { sideFolded = localStorage.getItem('graphite-shell-side') === 'folded'; } catch (e) { /* ignore */ }
+	const sideBtn = el('button', 'gr-side-toggle');
+	sideBtn.type = 'button';
+	sideBtn.hidden = true;
+	const paintSideBtn = () => {
+		document.documentElement.classList.toggle('gr-side-folded', sideFolded);
+		const label = sideFolded ? T.sideShow : T.sideHide;
+		sideBtn.title = label;
+		sideBtn.setAttribute('aria-label', label);
+		sideBtn.setAttribute('aria-pressed', String(!sideFolded));
+		sideBtn.innerHTML = svg(I.panelL);
+	};
+	paintSideBtn();
+	sideBtn.addEventListener('click', () => {
+		sideFolded = !sideFolded;
+		try { localStorage.setItem('graphite-shell-side', sideFolded ? 'folded' : 'open'); } catch (e) { /* ignore */ }
+		paintSideBtn();
+		update();
+	});
+	cleanup.push(() => { sideBtn.remove(); document.documentElement.classList.remove('gr-side-folded'); });
 	side.addEventListener('click', e => {
 		const row = e.target.closest('.gr-side-row');
 		if (!row) return;
@@ -2762,6 +2785,7 @@
 		if (!dock.isConnected) document.body.append(dock);
 		const nav = qs('._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76');
 		if (nav && !crumb.isConnected) nav.append(crumb);
+		if (nav && crumb.isConnected && sideBtn.nextSibling !== crumb) nav.insertBefore(sideBtn, crumb);
 		const drag = qs('._30vB9DdsPK7VrZAbb5Q1Av');
 		if (drag && !searchBox.isConnected) drag.append(searchBox);
 	};
@@ -2821,7 +2845,8 @@
 		// (shell.js on the page), so the view can fill the frame; other pages
 		// (checkout, help ...) keep a small inset so their square corners stay inside
 		document.documentElement.classList.toggle('gr-web-own', web && (url.startsWith('https://store.steampowered.com/') || url.startsWith('https://steamcommunity.com/')));
-		side.hidden = !web;
+		side.hidden = !web || sideFolded;
+		sideBtn.hidden = !web;
 		if (web) renderSide(sec);
 		renderDock();
 		renderHome(sec);

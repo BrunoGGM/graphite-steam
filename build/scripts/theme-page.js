@@ -62,7 +62,7 @@
 			title: 'Graphite', lead: 'Passe Graphite an, wie du magst. Farben wirken sofort, alles andere nach einem Neuladen der Oberfläche.',
 			accent: 'Akzentfarbe', accentHint: 'Für Auswahl, Links, Fortschritt und die wichtigsten Buttons.', custom: 'Eigene Farbe',
 			colors: 'Alle Farben', colorsHint: 'Flächen, Text und Linien einzeln einstellen.', reset: 'Standard', resetAll: 'Alle Farben zurücksetzen',
-			look: 'Darstellung', font: 'Schrift', fontHint: 'Inter lädt von Google Fonts, System nutzt Segoe UI.', corners: 'Ecken', cornersHint: 'Karten, Buttons und der Inhaltsbereich.',
+			look: 'Darstellung', font: 'Schrift', fontHint: 'Inter lädt von Google Fonts, System nutzt Segoe UI.', corners: 'Ecken', cornersHint: 'Karten, Buttons und der Inhaltsbereich.', scrollbars: 'Scrollleisten ausblenden', scrollbarsHint: 'Überall, auch auf Shop- und Community-Seiten. Scrollen per Mausrad, Touchpad und Tasten geht weiter.',
 			layout: 'Layout', nav: 'Navigation', navHint: 'Graphite 2.0 baut das Hauptfenster neu auf.', header: 'Kopfzeile', headerHint: 'Menü und Reiter in einer Zeile.',
 			web: 'Shop & Community im Graphite-Stil', webHint: 'Shop-, Community- und Hilfeseiten im selben Look.', url: 'Adressleiste ausblenden', urlHint: 'Die Zeile mit der Adresse über Shop- und Community-Seiten.',
 			news: '„Neuigkeiten“ ausblenden', newsHint: 'Den Neuigkeiten-Streifen auf der Startseite der Bibliothek.',
@@ -78,7 +78,7 @@
 			title: 'Graphite', lead: 'Make Graphite yours. Colors apply right away, everything else after reloading the UI.',
 			accent: 'Accent color', accentHint: 'Selection, links, progress and the main buttons.', custom: 'Custom color',
 			colors: 'All colors', colorsHint: 'Surfaces, text and lines one by one.', reset: 'Default', resetAll: 'Reset all colors',
-			look: 'Appearance', font: 'Font', fontHint: 'Inter loads from Google Fonts, System uses Segoe UI.', corners: 'Corners', cornersHint: 'Cards, buttons and the content panel.',
+			look: 'Appearance', font: 'Font', fontHint: 'Inter loads from Google Fonts, System uses Segoe UI.', corners: 'Corners', cornersHint: 'Cards, buttons and the content panel.', scrollbars: 'Hide scrollbars', scrollbarsHint: 'Everywhere, the store and community pages too. Scrolling with the wheel, touchpad and keys still works.',
 			layout: 'Layout', nav: 'Navigation', navHint: 'Graphite 2.0 rebuilds the main window.', header: 'Header', headerHint: 'Menu and tabs in one row.',
 			web: 'Store & Community in Graphite style', webHint: 'Store, community and help pages in the same look.', url: 'Hide the URL bar', urlHint: 'The address line above store and community pages.',
 			news: 'Hide "What\'s New"', newsHint: 'The news shelf on the library home.',
@@ -91,7 +91,7 @@
 		};
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
-			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg']],
+			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],
 			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
