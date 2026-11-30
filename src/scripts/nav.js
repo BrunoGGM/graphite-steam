@@ -30,6 +30,22 @@
 
 	/* --- Main window: no hover dropdowns on the tabs ------------------------ */
 	if (host !== 'steamcommunity.com' && host !== 'store.steampowered.com') {
+		// Right-click on Graphite's own controls (rail, side navigation, dock, start
+		// page, Graphite page, title bar buttons) would open Chromium's page menu
+		// (Back, Forward, Print ...): they sit outside Steam's UI, which blocks it for
+		// its own elements. Text fields and selected text keep it (copy / paste).
+		if (!window.__graphiteNoMenu) {
+			window.__graphiteNoMenu = true;
+			window.addEventListener('contextmenu', e => {
+				const t = e.target;
+				if (!t || !t.closest) return;
+				const own = t.closest('[class^="gr-"], [class*=" gr-"]');
+				if (!own || own === document.documentElement || own === document.body) return;
+				if (t.closest('input, textarea, [contenteditable="true"]')) return;
+				if (String(window.getSelection ? window.getSelection() : '')) return;
+				e.preventDefault();
+			}, true);
+		}
 		// React derives onMouseEnter / onMouseLeave from mouseover / mouseout
 		// (using relatedTarget), so swallowing every such event that starts or
 		// ends on a tab keeps the dropdown closed. CSS :hover is unaffected.
