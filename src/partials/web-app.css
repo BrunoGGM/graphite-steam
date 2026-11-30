@@ -1192,6 +1192,265 @@ a.communitylink_achievement_more,
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
 }
+/* header: the section label and quiet links, no blue-grey rule */
+.gr-rv-top {
+	align-items: baseline !important;
+	padding-bottom: 10px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+}
+.gr-rv-top h2 {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+}
+.gr-rv-top a {
+	margin-left: 14px;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+	border: 0 !important;
+}
+.gr-rv-top a:hover {
+	color: var(--gr-text) !important;
+}
+/* summary: left-aligned, no lines through it; the main score as a card,
+   the two side rows next to it */
+.gr-rv-summary {
+	justify-content: flex-start !important;
+	gap: 12px;
+}
+.gr-rv-summary .gr-rv-rule {
+	display: none !important;
+}
+.gr-rv-main {
+	padding: 14px 22px !important;
+	text-align: left !important;
+}
+.gr-rv-main > div {
+	align-items: flex-start !important;
+	text-align: left !important;
+}
+.gr-rv-summary .gr-rv-sum:not(.gr-rv-main) {
+	height: 34px !important;
+	padding: 0 14px !important;
+	align-items: center !important;
+	color: var(--gr-text-2) !important;
+}
+/* "Your Languages x" and the "Showing ... reviews" line */
+.gr-rv-filters {
+	align-items: center !important;
+	gap: 8px;
+}
+.gr-rv-filters > div:first-child {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+.gr-rv-chip {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	height: 26px !important;
+	padding: 0 10px 0 12px !important;
+	border: 1px solid color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	cursor: pointer;
+}
+.gr-rv-chip svg {
+	width: 9px !important;
+	height: 9px !important;
+}
+.gr-rv-chip svg * {
+	fill: currentColor !important;
+}
+.gr-rv-count {
+	border-bottom: 1px solid var(--gr-border) !important;
+}
+.gr-rv-count,
+.gr-rv-count * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.gr-rv-count b {
+	color: var(--gr-text) !important;
+}
+.gr-rv-heading {
+	margin-bottom: 4px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+}
+
+/* review card: author on top, then the verdict and the review (Valve: a
+   350px author column next to it, mostly empty) */
+.gr-rv-card {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 12px;
+	padding: 16px 18px !important;
+}
+.gr-rv-author {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px;
+	width: auto !important;
+	min-width: 0 !important;
+	flex: none !important;
+	height: auto !important;
+	padding: 0 !important;
+}
+.gr-rv-author > a > div {
+	background: transparent !important;
+	background-image: none !important;
+}
+.gr-rv-author > div {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	height: auto !important;
+	padding: 0 !important;
+}
+.gr-rv-author > div > a:first-child {
+	margin: 0 !important;
+}
+/* "497 games  69 reviews": one line next to the name */
+.gr-rv-author > div > div {
+	display: flex !important;
+	flex-direction: row !important;
+	gap: 10px;
+	height: auto !important;
+}
+.gr-rv-author > div > a:first-child {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.gr-rv-author > div > div a {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.gr-rv-body {
+	width: auto !important;
+	flex: none !important;
+	padding: 0 !important;
+}
+.gr-rv-body .gr-rv-head {
+	align-items: center !important;
+	gap: 12px;
+	height: auto !important;
+	padding: 0 !important;
+}
+.gr-rv-verdict {
+	display: grid !important;
+	place-items: center;
+	flex: none;
+	width: 36px !important;
+	height: 36px !important;
+	border-radius: 10px !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.gr-rv-verdict svg {
+	width: 22px !important;
+	height: 22px !important;
+}
+.gr-rv-verdict svg * {
+	fill: currentColor !important;
+}
+.gr-rv-neg .gr-rv-verdict {
+	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
+	color: var(--gr-text-2) !important;
+}
+.gr-rv-head > div:nth-child(2) > div:first-child {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.gr-rv-head > div:nth-child(2) > div:last-child {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.gr-rv-head .tool-tip-source {
+	color: var(--gr-text-3) !important;
+}
+.gr-rv-content {
+	margin-top: 12px;
+	padding: 0 !important;
+}
+.gr-rv-posted * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	letter-spacing: 0.02em !important;
+}
+.gr-rv-text,
+.gr-rv-text * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+}
+.gr-rv-content hr {
+	height: 1px !important;
+	margin: 14px 0 12px !important;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+.gr-rv-helpful > div:first-child {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.gr-rv-helpful button {
+	height: 28px !important;
+	padding: 0 10px 0 8px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-rv-helpful button:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.gr-rv-helpful button > div:has(> svg) svg * {
+	fill: currentColor !important;
+}
+.gr-rv-found * {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.gr-rv-more {
+	display: inline-flex !important;
+	align-items: center;
+	height: 36px;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+.gr-rv-more:hover {
+	background: var(--gr-surface-3);
+}
 .gr-rv-head {
 	background: transparent !important;
 	border-radius: var(--gr-radius-sm) !important;

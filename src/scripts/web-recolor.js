@@ -422,6 +422,58 @@
 		}
 	}
 
+	// game page user reviews (React, hashed classes): on top of the cards /
+	// heads / summaries hookAppPage finds by colour, the parts get gr-rv-*
+	// classes by structure (web-app.css)
+	const NEG = /not recommended|nicht empfohlen|non recommand|no recomendado/i;
+	function hookReviews() {
+		const root = document.getElementById('app_reviews_hash');
+		if (!root || !root.querySelector('.gr-rv-card')) return;
+		const h2 = root.querySelector('h2');
+		if (h2) addCls(h2.parentElement, 'gr-rv-top');
+		// summary: [rule] [main score] [two side rows] [rule]
+		const main = root.querySelector('.gr-rv-sum');
+		if (main) {
+			addCls(main, 'gr-rv-main');
+			const row = main.parentElement;
+			addCls(row, 'gr-rv-summary');
+			for (const k of row.children) if (!k.children.length && k.getBoundingClientRect().height <= 2) addCls(k, 'gr-rv-rule');
+		}
+		// filter chips ("Your Languages x") and the "Showing ..." line under the bar
+		const bar = root.querySelector('.gr-rv-bar');
+		if (bar && bar.nextElementSibling) {
+			addCls(bar.nextElementSibling, 'gr-rv-filters');
+			bar.nextElementSibling.querySelectorAll('button').forEach(b => addCls(b, 'gr-rv-chip'));
+			addCls(bar.nextElementSibling.nextElementSibling, 'gr-rv-count');
+		}
+		// the list: the first box around the cards that holds more than one
+		let list = root.querySelector('.gr-rv-card');
+		while (list && list !== root && list.querySelectorAll('.gr-rv-card').length < 2) list = list.parentElement;
+		if (list && list !== root) {
+			addCls(list.previousElementSibling, 'gr-rv-heading');
+			const more = list.parentElement && list.parentElement.nextElementSibling;
+			if (more && more.tagName === 'A') addCls(more, 'gr-rv-more');
+		}
+		for (const card of root.querySelectorAll('.gr-rv-card')) {
+			if (card.children.length < 2) continue;
+			addCls(card.children[0], 'gr-rv-author');
+			addCls(card.children[1], 'gr-rv-body');
+			const head = card.querySelector('.gr-rv-head');
+			if (!head) continue;
+			addCls(head.firstElementChild, 'gr-rv-verdict');
+			card.classList.toggle('gr-rv-neg', NEG.test(head.textContent));
+			const content = head.parentElement && head.parentElement.nextElementSibling;
+			if (!content) continue;
+			addCls(content, 'gr-rv-content');
+			const parts = [...content.children];
+			addCls(parts[0], 'gr-rv-posted');
+			addCls(parts[1], 'gr-rv-text');
+			const helpful = parts.find(p => p.querySelector('button'));
+			addCls(helpful, 'gr-rv-helpful');
+			if (parts.length > 1 && !parts[parts.length - 1].querySelector('button')) addCls(parts[parts.length - 1], 'gr-rv-found');
+		}
+	}
+
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
@@ -614,7 +666,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;
