@@ -350,6 +350,40 @@
 		}
 	}
 
+	// Specials (store.steampowered.com/specials): a sale page; web-specials.css
+	// restyles it. Panels that carry Valve's artwork as a glow behind them
+	// (sale events, creators, DLC) get gr-sp-panel; the artwork is set inline,
+	// which keeps the lookup cheap on this long page.
+	function hookSpecials() {
+		if (location.hostname !== 'store.steampowered.com' || !/^\/specials/.test(location.pathname)) return;
+		addCls(document.documentElement, 'gr-specials');
+		for (const art of document.querySelectorAll('.SaleSectionCtn div[style*="url("]:not(.gr-sp-art)')) {
+			if (art.getBoundingClientRect().width < 500) continue;
+			const cs = getComputedStyle(art);
+			if (cs.position !== 'absolute') continue;
+			addCls(art, 'gr-sp-art');
+			if (/blur\((\d{2,})/.test(cs.filter)) addCls(art, 'gr-sp-glow');
+			let p = art.parentElement;
+			while (p && !p.classList.contains('SaleSectionCtn')) {
+				const pc = getComputedStyle(p);
+				if (pc.position === 'relative' && (pc.backgroundColor !== 'rgba(0, 0, 0, 0)' || pc.backgroundImage !== 'none')) break;
+				p = p.parentElement;
+			}
+			if (!p || p.classList.contains('SaleSectionCtn')) continue;
+			addCls(p, 'gr-sp-panel');
+			if (art.parentElement !== p) addCls(art.parentElement, 'gr-sp-clip');
+		}
+		// wide spotlight cards ("On Your Wishlist"): a blurred copy of the cover
+		// sits behind the text
+		for (const box of document.querySelectorAll('.SaleSectionCtn .StoreSaleWidgetOuterContainer')) {
+			if (box.getBoundingClientRect().width < 900) continue;
+			addCls(box.querySelector('.Focusable'), 'gr-sp-spot');
+			for (const img of box.querySelectorAll('img:not(.gr-sp-blur)')) {
+				if (getComputedStyle(img).filter.includes('blur(')) addCls(img, 'gr-sp-blur');
+			}
+		}
+	}
+
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
@@ -533,11 +567,16 @@
 
 	const queue = new Set();
 	let scheduled = false;
-	const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 50));
+	// idle time, but at most 1s later: Chromium never runs idle callbacks on a
+	// hidden page (Steam minimized) and seldom on a busy one
+	const idle = window.requestIdleCallback
+		? fn => window.requestIdleCallback(fn, { timeout: 1000 })
+		: fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 50);
 
 	function flush(deadline) {
 		scheduled = false;
-		try { hookWishlist(); hookCart(); hookAddCart(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		const t0 = performance.now();
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;
@@ -546,7 +585,8 @@
 				if (el instanceof SVGElement || el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') continue;
 				recolor(el);
 			}
-			if (deadline.timeRemaining() < 2) break;
+			// (a callback that ran on its timeout has no idle time: allow a few ms)
+			if (deadline.timeRemaining() < 2 && !(deadline.didTimeout && performance.now() - t0 < 8)) break;
 		}
 		if (queue.size) schedule();
 	}

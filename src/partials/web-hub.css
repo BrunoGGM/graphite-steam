@@ -62,6 +62,11 @@
 .gr-hub-tabbar .SaleSectionTabContainer > div {
 	gap: 4px;
 }
+/* Valve gives each tab 12px above and below, which made the bar 82px tall */
+.gr-hub-tabbar .gr-hub-tab {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
 .gr-hub-tab {
 	display: flex !important;
 	align-items: center;
