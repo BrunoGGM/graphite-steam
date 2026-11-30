@@ -76,6 +76,34 @@
 .$(TopBar@FocusNavigationRoot) .$(SuperNav) > .$(SuperNavMenu) {
 	display: none !important;
 }
+/* fold the store / community side navigation away and back */
+.gr-side-toggle {
+	flex: none;
+	width: 30px;
+	height: 30px;
+	margin-left: 2px;
+	padding: 7px;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: var(--gr-radius-sm);
+	background: transparent;
+	color: var(--gr-text-2);
+	cursor: pointer;
+	-webkit-app-region: no-drag;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-side-toggle[hidden] {
+	display: none;
+}
+.gr-side-toggle:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.gr-side-toggle svg {
+	display: block;
+	width: 16px;
+	height: 16px;
+}
 .gr-crumb {
 	display: flex;
 	align-items: baseline;
@@ -635,13 +663,21 @@
 	margin: 0 8px 8px 0 !important;
 	border-radius: 16px !important;
 }
-/* store & community: our side navigation (shell.js) + the web page as the card */
+/* store & community: our side navigation (shell.js) + the web page as the card;
+   with the navigation folded away (button next to back / forward) the page
+   takes its room */
+:root {
+	--gr-shell-webside: var(--gr-shell-side);
+}
+:root.gr-side-folded {
+	--gr-shell-webside: 0px;
+}
 .gr-shell-web .$(BrowserWrapper@FocusNavigationRoot) {
 	box-sizing: border-box !important;
 	flex: none !important;
-	width: calc(100% - var(--gr-shell-side) - 8px) !important;
+	width: calc(100% - var(--gr-shell-webside) - 8px) !important;
 	height: calc(100% - 8px) !important;
-	margin: 0 8px 8px var(--gr-shell-side) !important;
+	margin: 0 8px 8px var(--gr-shell-webside) !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: 16px !important;
 	overflow: hidden !important;
@@ -722,7 +758,6 @@
 	box-sizing: border-box;
 	font-family: var(--gr-font);
 	overflow: auto;
-	scrollbar-width: thin;
 }
 .gr-side[hidden] {
 	display: none;
@@ -992,7 +1027,6 @@
 	flex: 1;
 	min-height: 0;
 	overflow: auto;
-	scrollbar-width: thin;
 	padding-bottom: 8px;
 }
 .gr-dock-head {
@@ -1158,7 +1192,6 @@
 	flex: 1;
 	min-height: 0;
 	overflow: auto;
-	scrollbar-width: thin;
 	padding: 10px 12px 6px;
 	display: flex;
 	flex-direction: column;
@@ -1344,7 +1377,6 @@
 	font: inherit;
 	font-size: 13px;
 	line-height: 1.4;
-	scrollbar-width: thin;
 }
 .gr-chat-compose textarea::placeholder {
 	color: var(--gr-text-3);
