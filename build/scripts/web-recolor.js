@@ -385,6 +385,44 @@
 		}
 	}
 
+	// game page media gallery (Valve's React carousel, hashed classes): the
+	// stage, the thumbnail strip and its scroll bar get gr-gal-* classes
+	// (web-app.css)
+	function hookGallery() {
+		const car = document.querySelector('.gamehighlight_desktopcarousel');
+		if (!car) return;
+		const cw = car.getBoundingClientRect().width;
+		// stage: the clipped box the big video / screenshot sits in
+		if (!car.querySelector('.gr-gal-stage')) {
+			const stage = [...car.querySelectorAll('div')].find(d => {
+				const r = d.getBoundingClientRect();
+				if (Math.abs(r.width - cw) > 2 || r.height < 300) return false;
+				const c = getComputedStyle(d);
+				return c.position === 'relative' && c.overflow === 'hidden';
+			});
+			addCls(stage, 'gr-gal-stage');
+		}
+		// thumbnails: small pictures side by side in one row
+		const thumbs = [...car.querySelectorAll('img')].filter(i => { const w = i.getBoundingClientRect().width; return w > 40 && w < 240; });
+		if (!thumbs.length) return;
+		const row = thumbs[0].parentElement.parentElement;
+		addCls(row, 'gr-gal-strip');
+		const items = [...row.children];
+		items.forEach(t => addCls(t, 'gr-gal-thumb'));
+		// the selected one carries one class more than the others
+		const on = activeTab(items);
+		items.forEach(t => t.classList.toggle('gr-on', t === on));
+		// scroll bar under the row: [arrow] [track > handle] [arrow]
+		const bar = [...row.parentElement.children].find(c => c !== row && c.children.length === 3 && c.children[1].children.length === 1);
+		if (bar) {
+			addCls(bar, 'gr-gal-scroll');
+			addCls(bar.children[0], 'gr-gal-arrow');
+			addCls(bar.children[2], 'gr-gal-arrow');
+			addCls(bar.children[1], 'gr-gal-track');
+			addCls(bar.children[1].firstElementChild, 'gr-gal-handle');
+		}
+	}
+
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
@@ -577,7 +615,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;

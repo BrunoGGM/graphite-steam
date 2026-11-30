@@ -1864,3 +1864,78 @@ a.communitylink_achievement_more,
 .franchise_notice:hover .franchise_name::after {
 	transform: translateX(2px);
 }
+
+/* --- Media gallery (Valve's React carousel; gr-gal-* from web-recolor.js) ----------
+   A rounded stage, rounded thumbnails (the selected one with an accent
+   frame, the others dimmed until hovered) and a slim scroll bar. */
+.gr-gal-stage {
+	border-radius: 12px !important;
+}
+.gr-gal-strip {
+	gap: 8px !important;
+}
+.gr-gal-thumb {
+	border-radius: 8px !important;
+	overflow: hidden;
+	opacity: 0.55;
+	cursor: pointer;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.gr-gal-thumb:hover,
+.gr-gal-thumb.gr-on {
+	opacity: 1;
+}
+.gr-gal-thumb img {
+	border-radius: 8px;
+}
+/* Valve's frame: a 3px light border 3px outside the thumbnail */
+.gr-gal-thumb::after {
+	inset: 0 !important;
+	border: 2px solid var(--gr-accent) !important;
+	border-radius: 8px !important;
+}
+.gr-gal-scroll {
+	align-items: center !important;
+	gap: 8px;
+	height: 24px !important;
+	margin-top: 4px;
+}
+.gr-gal-arrow {
+	display: grid !important;
+	place-items: center;
+	box-sizing: border-box;
+	width: 28px !important;
+	height: 24px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 7px !important;
+	background: var(--gr-surface-2) !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-gal-arrow:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-gal-arrow svg {
+	position: static !important;
+	width: 6px !important;
+	height: 10px !important;
+}
+.gr-gal-arrow svg * {
+	fill: var(--gr-text-2) !important;
+}
+.gr-gal-track {
+	align-self: center;
+	height: 6px !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.gr-gal-handle {
+	height: 6px !important;
+	border-radius: 999px !important;
+	background: var(--gr-text-3) !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-gal-track:hover .gr-gal-handle,
+.gr-gal-handle:active {
+	background: var(--gr-accent) !important;
+}
