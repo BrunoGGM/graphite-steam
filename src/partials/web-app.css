@@ -1540,6 +1540,47 @@ a.communitylink_achievement_more,
 	font-weight: 500 !important;
 	text-decoration: none !important;
 }
+/* Ignore menu: options are buttons (checkbox, title, description) with a
+   fixed 26px height in Valve's CSS, so the description ran into the next
+   option */
+.queue_menu_flyout button.queue_menu_option {
+	display: flex !important;
+	align-items: flex-start !important;
+	gap: 10px;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto !important;
+	padding: 10px !important;
+	border: 0 !important;
+	color: inherit !important;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.queue_menu_flyout button.queue_menu_option .queue_ignore_menu_option_image {
+	width: 16px;
+	height: 16px;
+	margin-top: 1px;
+}
+.queue_menu_flyout button.queue_menu_option .queue_menu_option_label {
+	flex: 1;
+	min-width: 0;
+	margin: 0 !important;
+}
+.queue_menu_flyout button.queue_menu_option .option_title {
+	margin-bottom: 3px;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.queue_menu_flyout .option_subtitle {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
 /* categories (React): "+" to add one, chips for the recent ones */
 .queue_menu_flyout_content button:has(.SVGIcon_Plus) {
 	display: grid !important;
