@@ -108,6 +108,17 @@
 				}
 			}
 		},
+		"Library view": {
+			"description": "Graphite 2.0: what Library shows. Split: a searchable list and a large preview of the selected game. Grid: every cover at a glance. Rows: one row per collection. Steam: Steam's own library view. Game pages then take the full width.",
+			"tab": "Layout",
+			"default": "Split",
+			"values": {
+				"Split": {},
+				"Grid": {},
+				"Rows": {},
+				"Steam": {}
+			}
+		},
 		"Header": {
 			"description": "Clean and Classic: Single row merges the menu bar and the Store / Library / Community tabs into one compact row. No effect with Graphite 2.0, which has its own title bar.",
 			"tab": "Layout",

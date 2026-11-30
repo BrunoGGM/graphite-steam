@@ -757,7 +757,7 @@
 	rail.setAttribute('aria-label', 'Graphite');
 	const ITEMS = [
 		{ key: 'home', label: () => T.home, icon: I.home, run: () => go('/library/home') },
-		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(lastLibrary || '/library/collections') },
+		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(libNew() ? '/library/collections' : lastLibrary || '/library/collections') },
 		{ key: 'store', label: () => tabLabel(0) || T.store, icon: I.store, run: () => { webItem.store = 'discover'; steamUrl('steam://store'); } },
 		{ key: 'community', label: () => tabLabel(2) || T.community, icon: I.community, run: () => { webItem.community = 'home'; steamUrl('steam://url/CommunityHome'); } },
 		null,
@@ -1451,6 +1451,8 @@
 
 /* @include shell-home.js */
 
+/* @include shell-libview.js */
+
 	/* --- Library list header: title + number of games (Home lives in the rail) ------------ */
 	const libHead = el('div', 'gr-libhead');
 	const gameCount = () => games().length;
@@ -1511,7 +1513,7 @@
 		let a = '';
 		let b = '';
 		if (sec === 'home') a = T.home;
-		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : r.includes('collection') ? T.collections : ''; }
+		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : libNew() && isLibRoute(r) ? libCrumb(r) : r.includes('collection') ? T.collections : ''; }
 		else if (sec === 'downloads') a = T.downloads;
 		else if (sec === 'store' || sec === 'community') {
 			a = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
@@ -1537,6 +1539,7 @@
 		if (web) renderSide(sec);
 		renderDock();
 		renderHome(sec);
+		renderLib(r);
 		mountContinue(homeStyle === 'Library' ? sec : '');
 		// downloads ring
 		const p = progress();

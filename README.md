@@ -49,6 +49,7 @@ Graphite 2.0 is the default layout for the main window. The earlier layouts stay
 
 - **Icon rail** on the left: Home, Library, Store, Community, Downloads (with a progress ring), Graphite settings and Steam settings. The Graphite logo replaces the Steam logo and holds View / Friends / Games / Help.
 - **Start page** of your own for Home (Cockpit, Spotlight, Bento; see [What's new in 2.1](#whats-new-in-21)), or Steam's library home.
+- **Library views** instead of Steam's game list: **Split** (a searchable list and a large preview of the selected game), **Grid** (every cover at a glance) or **Rows** (one row per collection). Search, filters and sort order are shared; game pages get the full width.
 - **One search** in the title bar for your library and the store, with live store suggestions, prices and discounts as you type (`Ctrl K`).
 - **Side navigation** for the store (Discover, Wishlist, Points Shop, Cart, browse, categories, news, charts) and the community (activity, profile, friends, groups, discussions, workshop, market, inventory, badges ...). The page sits next to it in a rounded frame with a floating scrollbar and a thin loading bar. The button next to back / forward folds the side navigation away for a full-width page.
 - **Friends dock** on the right: friends by status, a status menu (Online, Away, Invisible, Offline, Do not disturb), unread glow and your chats.
@@ -103,6 +104,7 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 | **Header** | Clean and Classic: single row (default) or the classic two-row layout |
 | **Store & community pages** | Restyle the in-client web pages (on by default) |
 | **Start page** | What Home shows (2.0): Cockpit (default), Spotlight, Bento, Library. Switches right away on the Graphite page |
+| **Library view** | What Library shows (2.0): Split (default), Grid, Rows, Steam. Switches right away on the Graphite page |
 | **Startup screen** | The Graphite logo while the main window loads (2.0, on by default) |
 | **Extras** | Hide URL bar (on by default), Hide What's New, Hide "Add shelf" |
 

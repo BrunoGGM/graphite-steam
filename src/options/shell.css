@@ -9,6 +9,7 @@
 @import "./nav-clean.css";
 @import "../partials/shell-library.css";
 @import "../partials/shell-home.css";
+@import "../partials/shell-libview.css";
 
 :root {
 	--gr-shell-rail: 64px;
