@@ -281,8 +281,8 @@
 }
 #additional_search_options .block_content,
 #additional_search_options .block_content_inner {
-	border-top: 0 !important;
-	border-bottom: 0 !important;
+	/* Valve frames the content again (1px, lighter) inside the card's border */
+	border: 0 !important;
 	padding: 0 6px 8px !important;
 	background: transparent !important;
 	border-radius: 0 !important;
