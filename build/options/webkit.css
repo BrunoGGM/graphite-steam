@@ -1439,8 +1439,16 @@ form[role="search"] button::before {
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
+/* section header: the label and a chevron; the whole header opens and
+   closes the section */
 #additional_search_options .block_header {
-	padding: 12px 14px 4px !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px 14px !important;
+	cursor: pointer;
+	transition: color var(--gr-fast) var(--gr-ease);
 	background: transparent !important;
 	color: var(--gr-text-3) !important;
 	font-size: 11px !important;
@@ -1451,9 +1459,26 @@ form[role="search"] button::before {
 #additional_search_options .block_header * {
 	color: inherit !important;
 }
+#additional_search_options .block_header:hover {
+	color: var(--gr-text) !important;
+}
+#additional_search_options .search_collapse_block .block_header::after {
+	content: "";
+	flex: none;
+	width: 14px;
+	height: 14px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--gr-fast) var(--gr-ease);
+}
+#additional_search_options .search_collapse_block.collapsed .block_header::after {
+	transform: rotate(-90deg);
+}
 #additional_search_options .block_content,
 #additional_search_options .block_content_inner {
-	padding: 4px 6px 8px !important;
+	border-top: 0 !important;
+	border-bottom: 0 !important;
+	padding: 0 6px 8px !important;
 	background: transparent !important;
 	border-radius: 0 !important;
 }
@@ -1517,14 +1542,52 @@ form[role="search"] button::before {
 	background: var(--gr-bg);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
 }
-/* the "exclude" control next to tags */
+/* the "exclude" control next to tags: a minus icon that shows on hover;
+   an excluded tag (Valve: .checked on the control and its row) gets a red
+   box with a minus and struck-through text */
 #additional_search_options .tab_filter_control_not {
-	opacity: 0.5;
-	border-radius: 4px;
-	filter: grayscale(1);
+	display: grid !important;
+	place-items: center;
+	/* (18px: Valve's tag list is a fixed 150px, five 30px rows) */
+	width: 18px !important;
+	height: 18px !important;
+	margin-right: 2px;
+	border-radius: 5px;
+	opacity: 0;
+	filter: none !important;
+	transition: opacity var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
 }
-#additional_search_options .tab_filter_control_row:hover .tab_filter_control_not {
-	opacity: 0.9;
+#additional_search_options .tab_filter_control_not img {
+	display: none !important;
+}
+#additional_search_options .tab_filter_control_not::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--gr-text-2);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#additional_search_options .tab_filter_control_row:hover .tab_filter_control_not,
+#additional_search_options .tab_filter_control_not.checked {
+	opacity: 1;
+}
+#additional_search_options .tab_filter_control_not:hover {
+	background: var(--gr-hover);
+}
+#additional_search_options .tab_filter_control_not:hover::before,
+#additional_search_options .tab_filter_control_not.checked::before {
+	background: #f2555a;
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox {
+	border-color: #f2555a !important;
+	background: #f2555a !important;
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_label {
+	color: var(--gr-text-3) !important;
+	text-decoration: line-through;
 }
 #additional_search_options input[type="text"] {
 	box-sizing: border-box;
