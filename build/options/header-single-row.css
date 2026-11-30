@@ -31,11 +31,6 @@
 	display: flex;
 	align-items: center;
 }
-/* the row is a window drag area: back / forward must not be, or a mouse
-   click grabs the window instead of pressing the button */
-._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 > svg {
-	-webkit-app-region: no-drag;
-}
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 {
 	height: 32px !important;
 	padding: 0 !important;

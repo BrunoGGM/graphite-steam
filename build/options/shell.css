@@ -1086,11 +1086,6 @@
 	color: var(--gr-text-2);
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-/* the title bar is a window drag area: back / forward must not be, or a
-   mouse click grabs the window instead of pressing the button */
-._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 > svg {
-	-webkit-app-region: no-drag;
-}
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 > svg:hover {
 	background: var(--gr-hover);
 	color: var(--gr-text);
@@ -1351,6 +1346,15 @@
 	padding: 0 !important;
 	border-radius: var(--gr-radius);
 	transition: background var(--gr-fast) var(--gr-ease), box-shadow var(--gr-fast) var(--gr-ease);
+}
+/* The bar is as wide as the logo and its folded menus (shown while one of
+   them is open), so it lies over back / forward: only its buttons take clicks,
+   or every click on back / forward landed on the bar. */
+._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX {
+	pointer-events: none;
+}
+._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX > ._2UyOBeiSdBayaFdRa39N2O:first-child {
+	pointer-events: auto;
 }
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX:has(._3rgV8pPmQvZC-01x9l-q-N) {
 	padding-right: 8px !important;
