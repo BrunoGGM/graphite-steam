@@ -136,8 +136,14 @@
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
-.dselect_container .dropcontainer ul,
+/* only an open list is a menu card: the closed container is an empty 2px
+   strip under the button (it showed as a broken line below sort buttons) */
 .dselect_container .dropcontainer {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+.dselect_container .dropcontainer ul:not(.dropdownhidden) {
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;

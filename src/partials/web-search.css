@@ -12,6 +12,9 @@
 	text-transform: none !important;
 }
 .searchbar {
+	/* above the filter column, so the open sort list isn't cut off by it */
+	position: relative;
+	z-index: 20;
 	display: flex !important;
 	align-items: center;
 	gap: 8px;
@@ -127,11 +130,19 @@
 #search_resultsRows .search_capsule img {
 	display: block;
 }
-/* Valve's grid gives the price a fixed column (170px), too narrow for
-   "Pre-Purchase" + discount + price: date, reviews and price size to fit */
+/* every row is its own grid, so date, reviews and price keep fixed
+   columns to line up down the list; the price column only grows for a
+   price wider than 170px, and "Pre-Purchase" sits above the price instead
+   of beside it (it didn't fit Valve's 170px next to discount + price) */
 #search_resultsRows .responsive_search_name_combined {
-	grid-template-columns: minmax(0, 1fr) auto 34px auto !important;
+	grid-template-columns: minmax(0, 1fr) 96px 34px minmax(170px, max-content) !important;
 	column-gap: 10px;
+}
+#search_resultsRows .search_discount_and_price:has(.prepurchase_tag) {
+	flex-direction: column !important;
+	align-items: flex-end !important;
+	justify-content: center;
+	gap: 6px;
 }
 /* games you own: a clear "In library" tag instead of a squeezed icon, and
    the capsule less faded */
