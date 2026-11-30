@@ -7,19 +7,21 @@
 .home_ctn {
 	background: transparent !important;
 }
-/* the sticky nav bar is the first React block in the page content */
-.responsive_page_content > div:first-child > div > div > div,
+/* the sticky nav bar is the first React block in the page content, found by
+   its search form (the same structure exists on other sites, e.g. Steam
+   Support, where these rules hid the whole page) */
+.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]),
 .responsive_page_content > div:first-child [class*="Panel"][class*="Focusable"]:has(form) {
 	background: var(--gr-bg) !important;
 	background-image: none !important;
 	box-shadow: none !important;
 }
 /* nav bar: one hairline instead of the extra tinted strip below it */
-.responsive_page_content > div:first-child > div > div > div {
+.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) {
 	border-bottom: 1px solid var(--gr-border);
 	height: auto !important;
 }
-.responsive_page_content > div:first-child > div > div > div > div:last-child:not(.Panel) {
+.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) > div:last-child:not(.Panel) {
 	display: none !important;
 }
 .responsive_page_content > div:first-child form {

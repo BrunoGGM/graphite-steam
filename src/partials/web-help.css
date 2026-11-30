@@ -1,0 +1,189 @@
+/* --- Steam Support (help.steampowered.com) ----------------------------------
+   Valve's wizard: a title, a breadcrumb, lists of large buttons (products,
+   topics, options) and forms. Here: the Graphite look of the client, cards
+   with a chevron, one accent. */
+body.v6.responsive_page:has(#help_home_block, #wizard_contents),
+.page_body_ctn {
+	background: var(--gr-bg) !important;
+}
+#page_content.page_content {
+	box-sizing: border-box;
+	max-width: 880px;
+	padding: 8px 24px 48px !important;
+}
+.wizard_content_wrapper {
+	padding-top: 12px;
+}
+
+/* title, greeting, breadcrumb */
+.help_header {
+	display: inline-block;
+	margin-bottom: 4px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 26px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	text-decoration: none !important;
+}
+.help_intro_text,
+.help_intro_text * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+}
+.breadcrumbs,
+.breadcrumbs a {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.breadcrumbs a:hover {
+	color: var(--gr-text) !important;
+}
+.breadcrumb_current_page {
+	color: var(--gr-text-2) !important;
+}
+.help_section_text,
+.help_page_title,
+.help_highlight_text {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+.help_section_text {
+	margin: 22px 0 10px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.help_page_title {
+	color: var(--gr-text) !important;
+	font-size: 20px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+}
+.help_divider {
+	height: 1px !important;
+	margin: 18px 0 !important;
+	background: var(--gr-border) !important;
+	border: 0 !important;
+}
+
+/* the big buttons: products, topics, options */
+.help_wizard_button {
+	position: relative;
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	min-height: 48px;
+	margin: 0 0 8px !important;
+	padding: 8px 44px 8px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.35 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.help_wizard_button * {
+	color: inherit !important;
+}
+.help_wizard_button:hover {
+	background: var(--gr-surface-3) !important;
+	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important;
+}
+.help_wizard_button_large {
+	min-height: 58px;
+	padding-left: 18px !important;
+	font-size: 15px !important;
+}
+/* Valve's label inside a button brings its own margins */
+.help_wizard_button > span {
+	display: block;
+	margin: 0 !important;
+}
+.help_wizard_button img {
+	flex: none;
+	width: 32px !important;
+	height: 32px !important;
+	border-radius: 6px;
+}
+/* chevron instead of Valve's arrow picture */
+.help_wizard_arrow_right::after {
+	content: "";
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
+}
+.help_wizard_arrow_right:hover::after {
+	background: var(--gr-text);
+	transform: translateX(2px);
+}
+
+/* search, forms */
+#help_search_support_input,
+#page_content input[type="text"],
+#page_content input[type="email"],
+#page_content input[type="password"],
+#page_content textarea,
+#page_content select {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	outline: none;
+}
+#help_search_support_input {
+	height: 48px !important;
+	padding: 0 16px !important;
+	font-size: 14px !important;
+}
+#page_content input:focus,
+#page_content textarea:focus,
+#page_content select:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-border)) !important;
+}
+#page_content ::placeholder {
+	color: var(--gr-text-3) !important;
+}
+.help_site_button {
+	display: inline-flex !important;
+	align-items: center;
+	height: 32px;
+	padding: 0 14px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	background-image: none !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
+}
+.help_site_button:hover {
+	background: var(--gr-hover) !important;
+}
+/* error notice */
+.error_bg {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+}
+#error_description {
+	color: var(--gr-text-2) !important;
+}

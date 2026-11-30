@@ -169,7 +169,8 @@
 						"affects": [
 							"^Steam$",
 							"https:\\/\\/store\\.steampowered\\.com\\/.*",
-							"https:\\/\\/steamcommunity\\.com\\/.*"
+							"https:\\/\\/steamcommunity\\.com\\/.*",
+							"https:\\/\\/help\\.steampowered\\.com\\/.*"
 						],
 						"src": "build/scripts/shell.js"
 					}

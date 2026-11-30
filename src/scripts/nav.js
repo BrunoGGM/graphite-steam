@@ -26,6 +26,7 @@
 	window.__graphiteNav = true;
 
 	const host = location.hostname;
+	if (host === 'help.steampowered.com') return;
 	const ready = fn => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
 
 	/* --- Main window: no hover dropdowns on the tabs ------------------------ */

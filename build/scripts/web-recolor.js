@@ -214,8 +214,143 @@
 		}
 	}
 
-	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	const addCls = (el, c) => { if (el && !el.classList.contains(c)) el.classList.add(c); };
+
+	// shopping cart (store.steampowered.com/cart): React with hashed class
+	// names, so the parts are found by their links, roles and layout and get
+	// gr-cart-* classes (web-cart.css)
+	const MONEY = /\d\s?[€$£¥₽₩₹]|[€$£¥₽₩₹]\s?\d|\d[.,]\d\d\s?[A-Z]{3}\b/;
+	const fs = el => parseFloat(getComputedStyle(el).fontSize);
+	function hookCart() {
+		if (location.hostname !== 'store.steampowered.com' || !/^\/cart(\/|$)/.test(location.pathname)) return;
+		addCls(document.documentElement, 'gr-cart');
+		const page = document.querySelector('#StoreTemplate section');
+		if (!page) return;
+		hook(page, 'gr-cart-page');
+		// Valve's picture layer behind the content
+		for (const w of page.children) {
+			for (const d of [w, ...w.children]) {
+				const cs = getComputedStyle(d);
+				if (cs.position === 'absolute' && cs.backgroundImage !== 'none') addCls(d, 'gr-cart-backdrop');
+			}
+		}
+		// breadcrumb ("Home > Your Shopping Cart") and the page title under it
+		const home = [...page.querySelectorAll('a[href="https://store.steampowered.com/"]:not([data-accent-color])')].find(a => fs(a) < 14);
+		if (home && home.parentElement) {
+			addCls(home.parentElement, 'gr-cart-crumbs');
+			const title = home.parentElement.nextElementSibling;
+			if (title && fs(title) >= 18) addCls(title, 'gr-cart-title');
+		}
+		// two columns: items + actions + recommendations | total + info
+		// (Valve also renders a hidden copy of the right column for narrow
+		// windows, so the columns are found from the visible links)
+		const pay = [...page.querySelectorAll('a[href*="checkout.steampowered.com/checkout"]')];
+		pay.forEach(a => addCls(a, 'gr-cart-pay'));
+		page.querySelectorAll('a[data-accent-color]').forEach(a => addCls(a, 'gr-cart-btn'));
+		const shown = pay.filter(a => a.getBoundingClientRect().width > 0);
+		let main = null;
+		if (shown.length > 1) {
+			let cols = shown[0].parentElement;
+			while (cols && !cols.contains(shown[shown.length - 1])) cols = cols.parentElement;
+			if (cols && cols.children.length >= 2) {
+				addCls(cols, 'gr-cart-cols');
+				main = [...cols.children].find(c => c.contains(shown[0]));
+				addCls(main, 'gr-cart-main');
+				addCls([...cols.children].find(c => c.contains(shown[shown.length - 1])), 'gr-cart-side');
+			}
+		}
+		const scope = main || page;
+		// one card per item: capsule, name, platforms, price, "for my account", add / remove
+		for (const card of scope.querySelectorAll('[role="button"]')) {
+			if (card.querySelector('[role="combobox"]') && card.querySelector('a img')) hookCartItem(card);
+		}
+		// the summary panels (the visible one and the narrow-window copy) sit
+		// above the license note and "Follow the creators"; the link without
+		// a price around it is the button under the items
+		for (const a of pay) {
+			let p = a.parentElement;
+			while (p && p !== page && !leaves(p).some(l => MONEY.test(l.textContent))) p = p.parentElement;
+			if (!p || p === page) continue;
+			if (p.querySelector('[role="combobox"]')) {
+				if (!main || !main.contains(a)) continue;
+				let row = a;
+				while (row.parentElement && row.parentElement !== main) row = row.parentElement;
+				addCls(row, 'gr-cart-actions');
+				row.querySelectorAll('span[role="button"]').forEach(s => addCls(s, 'gr-cart-clear'));
+				continue;
+			}
+			addCls(p, 'gr-cart-total');
+			leaves(p).filter(l => MONEY.test(l.textContent)).forEach(l => addCls(l, 'gr-cart-sum'));
+			for (const part of p.parentElement.children) {
+				if (part === p) continue;
+				if (part.querySelector('a[href*="subscriber_agreement"]')) addCls(part, 'gr-cart-license');
+				else if (part.querySelector('img') && part.children.length >= 3) {
+					addCls(part, 'gr-cart-creators');
+					const list = part.lastElementChild;
+					[...list.children].forEach(r => addCls(r, 'gr-cart-creator'));
+					for (const d of list.querySelectorAll('div')) {
+						const cs = getComputedStyle(d);
+						if (cs.position === 'absolute' && cs.backgroundImage !== 'none') addCls(d, 'gr-cart-crbg');
+					}
+					list.querySelectorAll('[role="button"]').forEach(b => addCls(b, 'gr-cart-follow'));
+				}
+			}
+		}
+		// "Recommendations for you"
+		if (main) {
+			for (const c of main.children) {
+				if (!c.querySelector('.CapsuleBottomBar, .CapsuleImageCtn') || !c.firstElementChild) continue;
+				addCls(c, 'gr-cart-recs');
+				addCls(c.firstElementChild, 'gr-cart-label');
+				const grid = c.firstElementChild.nextElementSibling;
+				if (grid) { addCls(grid, 'gr-cart-recgrid'); [...grid.children].forEach(it => addCls(it, 'gr-cart-rec')); }
+			}
+		}
+	}
+
+	// item card (cart page and "Added to your cart!" popup)
+	function hookCartItem(card) {
+		addCls(card, 'gr-cart-item');
+		const img = card.querySelector('a img');
+		if (img) addCls(img.closest('a'), 'gr-cart-cap');
+		const name = [...card.querySelectorAll('div')].find(d => !d.children.length && d.textContent.trim() && fs(d) >= 15);
+		addCls(name, 'gr-cart-name');
+		const acts = card.querySelectorAll('[role="button"]');
+		acts.forEach(b => addCls(b, 'gr-cart-act'));
+		if (acts.length && acts[0].parentElement) addCls(acts[0].parentElement, 'gr-cart-acts');
+		// prices: the larger one is what you pay, a smaller one the old price
+		const money = leaves(card).filter(l => MONEY.test(l.textContent));
+		const big = Math.max(...money.map(fs));
+		money.forEach(l => addCls(l, fs(l) < big ? 'gr-cart-was' : 'gr-cart-amount'));
+	}
+
+	// "Added to your cart!" popup (store pages): a <dialog> with a title row,
+	// the item card and two buttons (web-cart.css)
+	function hookAddCart() {
+		if (location.hostname !== 'store.steampowered.com') return;
+		for (const dlg of document.querySelectorAll('dialog[open]')) {
+			const go = dlg.querySelector('a[href*="/cart/"]');
+			if (!go || !dlg.querySelector('[role="combobox"]')) continue;
+			hook(dlg, 'gr-addcart');
+			const panel = [...dlg.children].find(c => getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)');
+			addCls(panel, 'gr-addcart-panel');
+			const close = [...dlg.querySelectorAll('button')].find(b => b.querySelector('svg') && !b.textContent.trim());
+			if (close) {
+				addCls(close, 'gr-addcart-close');
+				addCls(close.parentElement, 'gr-addcart-head');
+				const title = [...close.parentElement.children].find(c => c !== close && c.textContent.trim());
+				addCls(title, 'gr-addcart-title');
+			}
+			for (const card of dlg.querySelectorAll('[role="button"]')) {
+				if (card.querySelector('[role="combobox"]') && card.querySelector('a img')) hookCartItem(card);
+			}
+			addCls(go, 'gr-addcart-go');
+			addCls(go.parentElement, 'gr-addcart-foot');
+			[...go.parentElement.children].forEach(b => { if (b !== go) addCls(b, 'gr-addcart-btn'); });
+		}
+	}
+
+	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
 		addCls(document.documentElement, 'gr-newshub');
@@ -398,7 +533,7 @@
 
 	function flush(deadline) {
 		scheduled = false;
-		try { hookWishlist(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;

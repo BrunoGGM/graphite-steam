@@ -1,0 +1,471 @@
+/* Shopping cart (store.steampowered.com/cart).
+   Valve's React cart uses hashed class names that change with every store
+   deploy, so src/scripts/web-recolor.js tags its parts with stable gr-cart-*
+   classes (and html.gr-cart); everything here targets those.
+   Layout: items, actions and recommendations on the left; a summary card,
+   the license note and "Follow the creators" on the right. */
+
+.gr-cart .gr-cart-page,
+.gr-cart .gr-cart-page * {
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.gr-cart .gr-cart-page {
+	padding-top: 10px !important;
+	background: var(--gr-bg) !important;
+}
+/* Valve's blurred picture behind the page */
+.gr-cart .gr-cart-backdrop {
+	display: none !important;
+}
+
+/* --- Header ------------------------------------------------------------------ */
+.gr-cart .gr-cart-crumbs,
+.gr-cart .gr-cart-crumbs * {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+.gr-cart .gr-cart-crumbs a:hover {
+	color: var(--gr-text) !important;
+}
+.gr-cart .gr-cart-title {
+	margin: 4px 0 26px !important;
+	color: var(--gr-text) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.02em !important;
+	text-transform: none !important;
+}
+.gr-cart .gr-cart-cols {
+	gap: 24px;
+}
+
+/* --- Items ------------------------------------------------------------------- */
+:is(.gr-cart, .gr-addcart) .gr-cart-item {
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+	outline: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-item:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 16%, transparent) !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-item:focus-visible {
+	border-color: var(--gr-accent) !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-cap,
+:is(.gr-cart, .gr-addcart) .gr-cart-cap img {
+	border-radius: 10px !important;
+	overflow: hidden;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-name {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-item [title] {
+	opacity: 0.6;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-amount {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-was {
+	color: var(--gr-text-3) !important;
+}
+/* "For my account" / "This is a gift" */
+:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"] {
+	box-sizing: border-box;
+	height: 28px !important;
+	padding: 0 4px 0 2px !important;
+	background: var(--gr-surface-3) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"]:hover {
+	background: var(--gr-hover) !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"] span {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+/* Add | Remove */
+:is(.gr-cart, .gr-addcart) .gr-cart-acts {
+	display: flex !important;
+	align-items: center;
+	gap: 2px;
+	color: transparent !important;
+	font-size: 0 !important;
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-act {
+	padding: 4px 8px !important;
+	border-radius: 6px;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+:is(.gr-cart, .gr-addcart) .gr-cart-act:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Buttons ----------------------------------------------------------------- */
+.gr-cart .gr-cart-btn,
+.gr-cart .gr-cart-pay {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 38px !important;
+	padding: 0 18px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-cart .gr-cart-btn {
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	color: var(--gr-text) !important;
+}
+.gr-cart .gr-cart-btn:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-cart .gr-cart-pay {
+	background: var(--gr-accent) !important;
+	border: 0 !important;
+	color: var(--gr-bg) !important;
+}
+.gr-cart .gr-cart-pay:hover {
+	background: var(--gr-accent-strong) !important;
+}
+.gr-cart .gr-cart-pay[aria-disabled="true"] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+.gr-cart .gr-cart-actions {
+	align-items: center !important;
+}
+.gr-cart .gr-cart-actions * {
+	text-decoration: none !important;
+}
+.gr-cart .gr-cart-clear {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.gr-cart .gr-cart-clear:hover {
+	color: var(--gr-text) !important;
+}
+
+/* --- Recommendations --------------------------------------------------------- */
+.gr-cart .gr-cart-recs {
+	margin-top: 40px !important;
+}
+.gr-cart .gr-cart-label {
+	margin-bottom: 12px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+}
+/* an entry without a product behind it (Valve sends app 0 now and then) */
+.gr-cart .gr-cart-rec:has(a[href*="/app/0/"], a[href*="/app/0?"]) {
+	display: none !important;
+}
+.gr-cart .gr-cart-rec a {
+	display: block;
+	border: 1px solid var(--gr-border);
+	border-radius: 12px;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease), transform var(--gr-fast) var(--gr-ease);
+}
+.gr-cart .gr-cart-rec a:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
+	transform: translateY(-2px);
+}
+.gr-cart .gr-cart-rec .CapsuleBottomBar {
+	background: var(--gr-surface-2) !important;
+}
+
+/* --- Summary ----------------------------------------------------------------- */
+.gr-cart .gr-cart-total {
+	box-sizing: border-box;
+	padding: 20px !important;
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+}
+.gr-cart .gr-cart-total > div:first-child {
+	align-items: baseline !important;
+}
+.gr-cart .gr-cart-total > div:first-child > div:first-child {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.gr-cart .gr-cart-total .gr-cart-sum {
+	color: var(--gr-text) !important;
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+}
+.gr-cart .gr-cart-total > div:nth-child(2) {
+	margin: 6px 0 16px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
+.gr-cart .gr-cart-total .gr-cart-pay {
+	width: 100% !important;
+	height: 42px !important;
+	font-size: 14px !important;
+}
+
+/* license note: text only, no picture */
+.gr-cart .gr-cart-license {
+	box-sizing: border-box;
+	margin-top: 12px !important;
+	padding: 16px 18px !important;
+	background: transparent !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+}
+.gr-cart .gr-cart-license img {
+	display: none !important;
+}
+.gr-cart .gr-cart-license > div,
+.gr-cart .gr-cart-license > div > div {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.gr-cart .gr-cart-license > div > div:first-child {
+	margin-bottom: 6px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.45 !important;
+}
+.gr-cart .gr-cart-license > div > div:last-child,
+.gr-cart .gr-cart-license > div > div:last-child a {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
+.gr-cart .gr-cart-license a:hover {
+	color: var(--gr-text) !important;
+}
+
+/* "Follow the creators" */
+.gr-cart .gr-cart-creators {
+	box-sizing: border-box;
+	margin-top: 12px !important;
+	padding: 18px !important;
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+}
+.gr-cart .gr-cart-creators > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 14.5px !important;
+	font-weight: 600 !important;
+}
+.gr-cart .gr-cart-creators > div:nth-child(2) {
+	margin: 4px 0 14px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	line-height: 1.45 !important;
+}
+.gr-cart .gr-cart-crbg {
+	display: none !important;
+}
+.gr-cart .gr-cart-creator {
+	margin-bottom: 8px !important;
+	padding: 8px !important;
+	background: var(--gr-surface-3) !important;
+	border-radius: 10px !important;
+}
+.gr-cart .gr-cart-creator:last-child {
+	margin-bottom: 0 !important;
+}
+.gr-cart .gr-cart-creator * {
+	background-color: transparent !important;
+}
+.gr-cart .gr-cart-creator img {
+	border-radius: 8px !important;
+}
+.gr-cart .gr-cart-creator a {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+.gr-cart .gr-cart-creator span {
+	color: var(--gr-text-3) !important;
+}
+.gr-cart .gr-cart-creator span:last-child {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+.gr-cart .gr-cart-creator .gr-cart-follow {
+	padding: 0 12px !important;
+	background: var(--gr-accent-soft) !important;
+	border-radius: 6px !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-cart .gr-cart-creator .gr-cart-follow * {
+	color: var(--gr-accent) !important;
+	font-weight: 600 !important;
+}
+.gr-cart .gr-cart-creator .gr-cart-follow:hover {
+	background: color-mix(in srgb, var(--gr-accent) 28%, transparent) !important;
+}
+
+/* --- "Added to your cart!" popup ------------------------------------------- */
+.gr-addcart,
+.gr-addcart * {
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.gr-addcart {
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 18px !important;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--gr-border) !important;
+	overflow: hidden;
+}
+.gr-addcart::backdrop {
+	background: var(--gr-scrim);
+	backdrop-filter: blur(3px);
+}
+.gr-addcart .gr-addcart-panel {
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	border-radius: 18px !important;
+}
+/* Valve's blue gradient line along the top edge */
+.gr-addcart .gr-addcart-panel::before {
+	display: none !important;
+}
+.gr-addcart .gr-addcart-head {
+	align-items: center !important;
+}
+/* title with a check mark */
+.gr-addcart .gr-addcart-title {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-addcart .gr-addcart-title::before {
+	content: "";
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat,
+		var(--gr-accent-soft);
+	-webkit-mask: none;
+}
+@supports (mask-composite: exclude) {
+	.gr-addcart .gr-addcart-title::before {
+		background: var(--gr-accent);
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat exclude,
+			linear-gradient(#000 0 0);
+		mask-composite: exclude;
+	}
+}
+.gr-addcart .gr-addcart-close {
+	display: grid !important;
+	place-items: center;
+	width: 30px !important;
+	height: 30px !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-addcart .gr-addcart-close:hover {
+	background: var(--gr-hover) !important;
+}
+.gr-addcart .gr-addcart-close svg {
+	width: 14px !important;
+	height: 14px !important;
+}
+.gr-addcart .gr-addcart-close svg * {
+	fill: var(--gr-text-2) !important;
+}
+.gr-addcart .gr-cart-item {
+	margin: 0 !important;
+	background: var(--gr-surface) !important;
+}
+/* Continue Shopping | View My Cart */
+.gr-addcart .gr-addcart-foot {
+	gap: 10px;
+}
+.gr-addcart .gr-addcart-btn,
+.gr-addcart .gr-addcart-go {
+	flex: 1 1 0;
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	text-decoration: none !important;
+}
+.gr-addcart .gr-addcart-btn > span,
+.gr-addcart .gr-addcart-go > span {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 40px !important;
+	padding: 0 16px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-addcart .gr-addcart-btn > span {
+	background: var(--gr-surface-3) !important;
+	border: 1px solid var(--gr-border) !important;
+	color: var(--gr-text) !important;
+}
+.gr-addcart .gr-addcart-btn:hover > span {
+	background: var(--gr-hover) !important;
+}
+.gr-addcart .gr-addcart-go > span {
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+}
+.gr-addcart .gr-addcart-go:hover > span {
+	background: var(--gr-accent-strong) !important;
+}

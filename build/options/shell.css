@@ -1757,6 +1757,45 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
+/* "Back to cart" in the title bar while the checkout is open, above the
+   page's left edge; the search box keeps clear of it */
+:root.gr-backcart-on ._3Z7VQ1IMk4E3HsHvrkLNgo ._30vB9DdsPK7VrZAbb5Q1Av {
+	position: relative;
+	padding: 0 150px !important;
+}
+.gr-backcart {
+	position: absolute;
+	left: 8px;
+	top: 50%;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 30px;
+	margin-top: -15px;
+	padding: 0 12px 0 9px;
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+	font: 500 12.5px var(--gr-font);
+	cursor: pointer;
+	pointer-events: auto;
+	-webkit-app-region: no-drag;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-backcart[hidden] {
+	display: none;
+}
+.gr-backcart:hover {
+	background: var(--gr-surface-3);
+	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent);
+}
+.gr-backcart svg {
+	width: 15px;
+	height: 15px;
+}
 
 /* the middle: search */
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._30vB9DdsPK7VrZAbb5Q1Av {
@@ -2445,6 +2484,51 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+/* special links (Cart, Steam Support): apart from the list, at the foot of
+   the side navigation, and still there when the list scrolls */
+.gr-side-foot {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: auto;
+	padding: 14px 0 4px;
+	background: linear-gradient(to bottom, transparent, var(--gr-bg) 14px);
+}
+.gr-side-foot .gr-side-row {
+	height: 42px;
+	padding: 0 12px 0 11px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface);
+	color: var(--gr-text);
+	font-weight: 500;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-side-foot .gr-side-row::after {
+	content: "";
+	flex: none;
+	width: 14px;
+	height: 14px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--gr-fast) var(--gr-ease);
+}
+.gr-side-foot .gr-side-row:hover {
+	background: var(--gr-surface-2);
+	border-color: color-mix(in srgb, var(--gr-text) 16%, transparent);
+}
+.gr-side-foot .gr-side-row:hover::after {
+	transform: translateX(2px);
+}
+.gr-side-foot .gr-side-row svg {
+	color: var(--gr-accent);
+}
+.gr-side-foot .gr-side-row.gr-on {
+	background: var(--gr-accent-soft);
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, var(--gr-border));
 }
 
 /* --- Friends dock (shell.js) ------------------------------------------------------ */
