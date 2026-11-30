@@ -5146,10 +5146,11 @@ h1.market_header,
 }
 
 /* --- Hover card over a capsule ------------------------------------------------------- */
-/* Valve builds it fresh on every hover, so it is found by structure right away
+/* (hubs and sale pages, and the cart's recommendations: .gr-cart-recs)
+   Valve builds it fresh on every hover, so it is found by structure right away
    (the card: [media with the wishlist star] [capsule, price, name, tags ...]);
    web-recolor.js only adds the wishlist state (gr-on) and keeps recolor off it. */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: 14px !important;
 	overflow: hidden;
@@ -5157,28 +5158,28 @@ h1.market_header,
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
 	font-family: var(--gr-font) !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div,
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div * {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div,
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div * {
 	background-color: transparent !important;
 	background-image: none !important;
 	letter-spacing: 0 !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div {
 	background-color: var(--gr-surface-2) !important;
 }
 /* the name */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div > div > div > a:first-child > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div > div > div > a:first-child > div {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) .StoreSaleDiscountBox {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) .StoreSaleDiscountBox {
 	background: #4c6b22 !important;
 }
 /* the star: a quiet icon button like the hero's heart */
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -5192,15 +5193,15 @@ h1.market_header,
 	backdrop-filter: blur(8px);
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div):hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div):hover {
 	background: rgba(11, 11, 13, 0.8) !important;
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg {
 	width: 18px !important;
 	height: 18px !important;
 	padding: 0 !important;
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg * {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg * {
 	fill: none !important;
 	stroke: #ececf0 !important;
 	stroke-width: 2px !important;
@@ -5211,10 +5212,10 @@ h1.market_header,
 	stroke: var(--gr-accent) !important;
 }
 /* tags in the hover card keep their pill (the rule above clears the inner backgrounds) */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag {
 	background-color: rgba(255, 255, 255, 0.07) !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag:hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag:hover {
 	background-color: rgba(255, 255, 255, 0.13) !important;
 }
 
@@ -6811,14 +6812,15 @@ body.v6.responsive_page:has(#help_home_block, #wizard_contents),
 .gr-cart .gr-cart-rec:has(a[href*="/app/0/"], a[href*="/app/0?"]) {
 	display: none !important;
 }
-.gr-cart .gr-cart-rec a {
+/* the tile's own link (not the links in Valve's hover card inside the tile) */
+.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar) {
 	display: block;
 	border: 1px solid var(--gr-border);
 	border-radius: 12px;
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease), transform var(--gr-fast) var(--gr-ease);
 }
-.gr-cart .gr-cart-rec a:hover {
+.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar):hover {
 	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
 	transform: translateY(-2px);
 }
@@ -7181,7 +7183,8 @@ body.checkout .cart_tab_right_off {
 	display: none !important;
 }
 body.checkout .cart_tab_on,
-body.checkout .cart_tab_off {
+body.checkout .cart_tab_off,
+body.checkout .cart_tab_inactive {
 	display: inline-flex !important;
 	align-items: center;
 	box-sizing: border-box;
@@ -7198,7 +7201,8 @@ body.checkout .cart_tab_off {
 	cursor: default;
 }
 body.checkout .cart_tab_on::before,
-body.checkout .cart_tab_off::before {
+body.checkout .cart_tab_off::before,
+body.checkout .cart_tab_inactive::before {
 	counter-increment: gr-step;
 	content: counter(gr-step);
 	display: inline-grid;
@@ -7226,6 +7230,23 @@ body.checkout .cart_tab_off {
 body.checkout .cart_tab_off::before {
 	background: var(--gr-surface-3);
 	color: var(--gr-text-2);
+}
+/* a finished step: a check instead of its number, click to go back to it */
+body.checkout .cart_tab_inactive {
+	background: transparent !important;
+	border: 1px solid var(--gr-border);
+	color: var(--gr-text-2) !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+body.checkout .cart_tab_inactive:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+body.checkout .cart_tab_inactive::before {
+	content: "\2713";
+	background: var(--gr-accent-soft);
+	color: var(--gr-accent);
 }
 body.checkout .cart_tab_spacer {
 	width: 28px !important;
@@ -7467,11 +7488,86 @@ body.checkout .payment_method_logo {
 }
 
 /* --- Review step ------------------------------------------------------------- */
-body.checkout #checkout_review_cart_area > div {
-	border-radius: 12px;
+/* items: one card, a row per item (capsule, name, platform, price) */
+body.checkout #checkout_review_cart_area {
+	margin: 0 0 14px !important;
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	overflow: hidden;
+}
+body.checkout .checkout_review_cart_item {
+	display: flex !important;
+	align-items: center;
+	gap: 16px;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 12px 18px !important;
+	background: transparent !important;
+	border-bottom: 1px solid var(--gr-border);
+}
+body.checkout .checkout_review_cart_item:last-child {
+	border-bottom: 0;
+}
+body.checkout .checkout_review_item_img {
+	order: 1;
+	float: none !important;
+	flex: none;
+	height: auto !important;
+	margin: 0 !important;
+}
+body.checkout .checkout_review_item_img img {
+	display: block;
+	border-radius: 6px;
+}
+body.checkout .checkout_review_item_desc {
+	order: 2;
+	flex: 1;
+	min-width: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+body.checkout .checkout_review_item_desc br {
+	display: none;
+}
+/* (it comes before the name in Valve's markup) */
+body.checkout .checkout_review_item_platform {
+	order: 2;
+	float: none !important;
+	margin: 0 0 0 auto !important;
+	height: auto !important;
+	opacity: 0.45;
+}
+body.checkout .checkout_review_item_price {
+	order: 3;
+	float: none !important;
+	flex: none;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+body.checkout .checkout_review_item_price .price {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
 }
 body.checkout .cart_totals_area {
 	margin-bottom: 14px !important;
+}
+body.checkout .tablet_checkout_right_column > .checkout_content.confirm {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* the review step has no heading above its cards */
+body.checkout #checkout_page_content.review_active .rightcol {
+	margin-top: 0 !important;
 }
 body.checkout .cart_total_row {
 	display: flex;
@@ -7482,8 +7578,21 @@ body.checkout .cart_total_row {
 	font-size: 13px !important;
 }
 body.checkout .cart_total_row .price {
+	position: static !important;
 	float: none !important;
 	color: var(--gr-text) !important;
+}
+body.checkout .cart_total_row > div:not(.price) {
+	text-align: left !important;
+}
+/* fees that don't apply (shipping, import, tax ...) have no value */
+body.checkout .cart_total_row:has(> .price:empty) {
+	display: none !important;
+}
+body.checkout .checkout_review_tax_notice {
+	margin-top: 6px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
 }
 body.checkout .cart_total_rule,
 body.checkout .checkout_content .rule,
@@ -7504,21 +7613,40 @@ body.checkout #cart_price_total .price {
 	letter-spacing: -0.01em;
 }
 body.checkout .review_row {
-	display: flex;
-	gap: 16px;
-	padding: 6px 0 !important;
+	padding: 4px 0 10px !important;
+}
+/* label above value; rows Valve hides (shipping address for digital-only
+   orders) stay hidden */
+body.checkout .review_row:not([style*="none"]) {
+	display: block !important;
 }
 body.checkout .review_row_label {
-	flex: none;
-	width: 150px !important;
+	width: auto !important;
+	margin: 0 0 6px !important;
+	padding: 0 !important;
 	color: var(--gr-text-3) !important;
-	font-size: 12.5px !important;
+	font-size: 12px !important;
 	text-align: left !important;
 }
 body.checkout .review_row_value,
-body.checkout .review_row_value p {
+body.checkout .review_row_value p,
+body.checkout .review_row_value .payment_method_review_row {
+	margin: 0 !important;
+	padding: 0 !important;
 	color: var(--gr-text) !important;
-	font-size: 13px !important;
+	font-size: 13.5px !important;
+}
+body.checkout .review_row_value .payment_method_review_method_label {
+	color: var(--gr-text) !important;
+	font-weight: 500;
+}
+body.checkout .edit_method,
+body.checkout .edit_method a {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+body.checkout .edit_method a:hover {
+	color: var(--gr-text) !important;
 }
 body.checkout #purchase_confirm_ssa,
 body.checkout #purchase_bottom > div {
@@ -7526,10 +7654,36 @@ body.checkout #purchase_bottom > div {
 	font-size: 12.5px !important;
 	line-height: 1.5 !important;
 }
+/* "Earn Steam Points for this purchase" */
 body.checkout .checkout_steam_rewards_banner {
-	background: var(--gr-surface-3) !important;
+	box-sizing: border-box;
+	margin: 0 0 14px !important;
+	background: var(--gr-surface-2) !important;
 	background-image: none !important;
-	border-radius: 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+}
+body.checkout .checkout_steam_rewards_banner .left {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+}
+body.checkout .checkout_steam_rewards_banner .points,
+body.checkout .checkout_steam_rewards_banner .points * {
+	color: var(--gr-accent) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+body.checkout #purchase_confirm_ssa a,
+body.checkout #purchase_bottom > div a {
+	color: var(--gr-text-2) !important;
+}
+body.checkout .checkout_footer_notes,
+body.checkout .checkout_footer_notes * {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
 }
 
 /* --- Receipt ----------------------------------------------------------------- */

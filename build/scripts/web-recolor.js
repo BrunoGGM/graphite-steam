@@ -305,6 +305,7 @@
 				const grid = c.firstElementChild.nextElementSibling;
 				if (grid) { addCls(grid, 'gr-cart-recgrid'); [...grid.children].forEach(it => addCls(it, 'gr-cart-rec')); }
 			}
+			hookHoverCards('.gr-cart-recs');
 		}
 	}
 
@@ -469,8 +470,12 @@
 				hubOn(tabs, activeTab(tabs));
 			}
 		}
-		// hover card over a capsule: [media with the star button] [capsule, price, name, tags, ...]
-		for (const txt of document.querySelectorAll('.SaleSectionCtn .WishlistButtonText')) {
+		hookHoverCards('.SaleSectionCtn');
+	}
+	// hover card over a capsule: [media with the star button] [capsule, price, name, tags, ...]
+	// (hubs, sale pages and the cart's recommendations)
+	function hookHoverCards(scope) {
+		for (const txt of document.querySelectorAll(scope + ' .WishlistButtonText')) {
 			const star = txt.parentElement;
 			if (!star || star.classList.contains('WishlistButton') || star.closest('.LibraryAssetExpandedDisplay')) continue;
 			const media = star.parentElement;

@@ -360,10 +360,11 @@
 }
 
 /* --- Hover card over a capsule ------------------------------------------------------- */
-/* Valve builds it fresh on every hover, so it is found by structure right away
+/* (hubs and sale pages, and the cart's recommendations: .gr-cart-recs)
+   Valve builds it fresh on every hover, so it is found by structure right away
    (the card: [media with the wishlist star] [capsule, price, name, tags ...]);
    web-recolor.js only adds the wishlist state (gr-on) and keeps recolor off it. */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: 14px !important;
 	overflow: hidden;
@@ -371,28 +372,28 @@
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
 	font-family: var(--gr-font) !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div,
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div * {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div,
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div * {
 	background-color: transparent !important;
 	background-image: none !important;
 	letter-spacing: 0 !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div {
 	background-color: var(--gr-surface-2) !important;
 }
 /* the name */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div > div > div > a:first-child > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div > div > div > a:first-child > div {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) .StoreSaleDiscountBox {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) .StoreSaleDiscountBox {
 	background: #4c6b22 !important;
 }
 /* the star: a quiet icon button like the hero's heart */
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -406,15 +407,15 @@
 	backdrop-filter: blur(8px);
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div):hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div):hover {
 	background: rgba(11, 11, 13, 0.8) !important;
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg {
 	width: 18px !important;
 	height: 18px !important;
 	padding: 0 !important;
 }
-.SaleSectionCtn div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg * {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg * {
 	fill: none !important;
 	stroke: #ececf0 !important;
 	stroke-width: 2px !important;
@@ -425,9 +426,9 @@
 	stroke: var(--gr-accent) !important;
 }
 /* tags in the hover card keep their pill (the rule above clears the inner backgrounds) */
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag {
 	background-color: rgba(255, 255, 255, 0.07) !important;
 }
-.SaleSectionCtn div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag:hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag:hover {
 	background-color: rgba(255, 255, 255, 0.13) !important;
 }

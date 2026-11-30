@@ -190,14 +190,15 @@
 .gr-cart .gr-cart-rec:has(a[href*="/app/0/"], a[href*="/app/0?"]) {
 	display: none !important;
 }
-.gr-cart .gr-cart-rec a {
+/* the tile's own link (not the links in Valve's hover card inside the tile) */
+.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar) {
 	display: block;
 	border: 1px solid var(--gr-border);
 	border-radius: 12px;
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease), transform var(--gr-fast) var(--gr-ease);
 }
-.gr-cart .gr-cart-rec a:hover {
+.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar):hover {
 	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
 	transform: translateY(-2px);
 }
