@@ -5709,6 +5709,7 @@ h1.market_header,
 	position: static !important;
 	display: flex !important;
 	justify-content: flex-end;
+	gap: 10px;
 	margin-top: 14px !important;
 	height: auto !important;
 	background: transparent !important;
@@ -6374,8 +6375,9 @@ a.communitylink_achievement_more,
 	background: transparent !important;
 	border: none !important;
 }
-/* controller support rows (React, same look as the feature list) */
-#category_block > div:not(.game_area_features_list_ctn) > div > * {
+/* controller support rows (React, same look as the feature list; not the
+   DRM / EULA / anti-cheat notices, which are cards of their own) */
+#category_block > div:not(.game_area_features_list_ctn):not(.DRM_notice):not(.anticheat_section) > div > * {
 	box-sizing: border-box;
 	display: flex !important;
 	align-items: center;
@@ -6386,10 +6388,10 @@ a.communitylink_achievement_more,
 	background: transparent !important;
 	border-radius: var(--gr-radius-sm) !important;
 }
-#category_block > div:not(.game_area_features_list_ctn) > div > a:hover {
+#category_block > div:not(.game_area_features_list_ctn):not(.DRM_notice):not(.anticheat_section) > div > a:hover {
 	background: var(--gr-hover) !important;
 }
-#category_block > div:not(.game_area_features_list_ctn) > div > * > div {
+#category_block > div:not(.game_area_features_list_ctn):not(.DRM_notice):not(.anticheat_section) > div > * > div {
 	height: auto !important;
 	padding: 0 !important;
 	background: transparent !important;
@@ -6397,7 +6399,7 @@ a.communitylink_achievement_more,
 	font-size: 13px !important;
 	line-height: 1.35 !important;
 }
-#category_block > div:not(.game_area_features_list_ctn) > div > * > div:first-child:not(:last-child) {
+#category_block > div:not(.game_area_features_list_ctn):not(.DRM_notice):not(.anticheat_section) > div > * > div:first-child:not(:last-child) {
 	flex: none;
 	display: flex;
 	justify-content: center;
@@ -6575,6 +6577,47 @@ a.communitylink_achievement_more,
 	left: 0 !important;
 	margin-left: 0 !important;
 }
+/* Valve's green check / red cross pictures -> icons in Graphite colours */
+.recommendation_reasons p.reason::before {
+	width: 15px !important;
+	height: 15px !important;
+	background: var(--gr-accent) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.recommendation_reasons p.reason.against::before {
+	background: var(--gr-text-3) !important;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+/* games you played that are similar: rounded capsules, quiet playtime */
+.recommendation_reasons .similar_recent_apps_container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 8px 0 0 !important;
+}
+.recommendation_reasons a.similarapp {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 1.6 !important;
+	text-decoration: none !important;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.recommendation_reasons a.similarapp:hover {
+	color: var(--gr-text) !important;
+}
+.recommendation_reasons a.similarapp img {
+	display: block;
+	margin-bottom: 4px;
+	border-radius: 8px;
+}
+.recommendation_reasons a.similarapp br {
+	display: none;
+}
+.recommendation_reasons hr:last-child {
+	display: none;
+}
 .recommendation_reasons .friend_blocks_grid {
 	padding-left: 24px;
 }
@@ -6583,6 +6626,462 @@ a.communitylink_achievement_more,
 	border: none !important;
 	height: 1px !important;
 	margin: 10px 0 !important;
+}
+
+/* --- Notices in the side column: 3rd-party DRM, EULAs, anti-cheat ----------------
+   Valve paints them as gold / navy gradient bars. Here: quiet cards with an
+   icon per kind (lock: DRM, document: EULA, shield: anti-cheat; amber for
+   kernel-level anti-cheat), a muted label and the name in bold. */
+.game_meta_data .DRM_notice,
+.game_meta_data .anticheat_section {
+	position: relative;
+	box-sizing: border-box;
+	margin: 8px 0 0 !important;
+	padding: 10px 12px 10px 40px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 10px !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 1.45 !important;
+}
+.game_meta_data .DRM_notice::before,
+.game_meta_data .anticheat_section::before {
+	content: "";
+	position: absolute;
+	left: 13px;
+	top: 11px;
+	width: 16px;
+	height: 16px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.game_meta_data .DRM_notice:has(a)::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E");
+}
+.game_meta_data .anticheat_section::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+.game_meta_data .anticheat_section[class*="kernel"]:not(.anticheat_nonkernel_notice)::before {
+	background: #e0a64a;
+}
+/* label line above the name */
+.game_meta_data .DRM_notice > div:first-child,
+.game_meta_data .anticheat_section > div:first-child {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.game_meta_data .DRM_notice > div:nth-child(2),
+.game_meta_data .DRM_notice a,
+.game_meta_data .anticheat_name {
+	margin-top: 2px;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+.game_meta_data .DRM_notice a:hover {
+	color: var(--gr-accent) !important;
+}
+.game_meta_data .anticheat_uninstalls {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+}
+/* (a 32px row even when there's nothing to say about uninstalling) */
+.game_meta_data .anticheat_uninstalls:empty {
+	display: none !important;
+}
+
+/* --- Metacritic score ----------------------------------------------------------
+   A tinted score badge (green / amber / red like Metacritic's own ranges),
+   a quiet label and the link, instead of the bright square and the logo. */
+#game_area_metascore {
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+}
+#game_area_metascore .score {
+	display: grid !important;
+	place-items: center;
+	flex: none;
+	box-sizing: border-box;
+	float: none !important;
+	width: 48px !important;
+	height: 48px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid color-mix(in srgb, #66cc33 40%, transparent) !important;
+	border-radius: 13px !important;
+	background: color-mix(in srgb, #66cc33 16%, transparent) !important;
+	color: #8fe360 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 20px !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	letter-spacing: -0.02em;
+}
+#game_area_metascore .score.medium {
+	border-color: color-mix(in srgb, #ffcc33 40%, transparent) !important;
+	background: color-mix(in srgb, #ffcc33 16%, transparent) !important;
+	color: #ffd866 !important;
+}
+#game_area_metascore .score.low {
+	border-color: color-mix(in srgb, #ff4d4d 40%, transparent) !important;
+	background: color-mix(in srgb, #ff4d4d 16%, transparent) !important;
+	color: #ff7a7a !important;
+}
+#game_area_metascore .logo {
+	display: none !important;
+}
+#game_area_metascore .wordmark {
+	display: flex !important;
+	flex-direction: column;
+	gap: 4px;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+#game_area_metascore .wordmark .metacritic {
+	height: auto !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase;
+}
+#game_area_metalink a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+#game_area_metalink a::after {
+	content: "";
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	opacity: 0.55;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#game_area_metalink a:hover {
+	color: var(--gr-accent) !important;
+}
+#game_area_metalink img {
+	display: none !important;
+}
+
+/* --- Purchase box: bundle contents, subscription dropdown -------------------------- */
+.package_contents b {
+	color: var(--gr-text-2) !important;
+	font-weight: 600 !important;
+}
+.package_contents_capsules_ctn {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 8px;
+	/* (Valve: -6px on the left, nothing above or below) */
+	margin: 10px 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+.package_contents_capsules_ctn img {
+	display: block;
+	border-radius: 8px;
+}
+.game_area_purchase_game_dropdown_selection {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	height: 36px !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	background-image: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.game_area_purchase_game_dropdown_selection:hover {
+	background: var(--gr-hover) !important;
+}
+.game_area_purchase_game_dropdown_selection span {
+	color: inherit !important;
+}
+.game_area_purchase_game_dropdown_selection img {
+	opacity: 0.6;
+}
+/* subscription offers (EA Play ...): the plan picker and button sit inside
+   the card like the other purchase rows, not across its bottom edge */
+.game_area_purchase_game_dropdown_right_panel {
+	position: static !important;
+	display: flex !important;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	margin-top: 14px !important;
+}
+.game_area_purchase_game_dropdown_right_panel .game_area_purchase_game_dropdown_selection {
+	float: none !important;
+}
+/* (a <br> after the description added an empty line above the buttons) */
+.game_area_purchase_game_dropdown_subscription > br {
+	display: none;
+}
+.game_area_purchase_game_dropdown_menu_container {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	box-shadow: var(--gr-shadow) !important;
+	overflow: hidden;
+}
+/* the plans: rows with a hover, the saving as green text (Valve: a green
+   gradient bar behind it) */
+.game_area_purchase_game_dropdown_menu_items_container {
+	border-collapse: separate !important;
+	border-spacing: 0 2px !important;
+	padding: 2px 4px !important;
+	background: transparent !important;
+}
+.game_area_purchase_game_dropdown_menu_items_container tr {
+	cursor: pointer;
+}
+.game_area_purchase_game_dropdown_menu_items_container td {
+	background: transparent !important;
+	background-image: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.game_area_purchase_game_dropdown_menu_items_container tr:hover td {
+	background: var(--gr-hover) !important;
+}
+.game_area_purchase_game_dropdown_menu_item_text {
+	padding: 10px 12px !important;
+	border-radius: 8px 0 0 8px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	white-space: nowrap;
+}
+.game_area_purchase_game_dropdown_menu_item_savings {
+	padding: 0 12px 0 8px !important;
+	border-radius: 0 8px 8px 0;
+	color: #a6dc4a !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 700 !important;
+	text-align: right !important;
+	white-space: nowrap;
+}
+
+/* --- Wishlist menu ("Manage", "Remove", categories) ------------------------------- */
+.queue_menu_flyout {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 12px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	overflow: hidden;
+}
+.queue_menu_flyout_content {
+	padding: 6px !important;
+	background: transparent !important;
+}
+.queue_menu_flyout .queue_menu_option {
+	padding: 0 !important;
+	border-radius: 8px;
+	background: transparent !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.queue_menu_flyout .queue_menu_option:hover {
+	background: var(--gr-hover) !important;
+}
+.queue_menu_flyout .queue_menu_option .option_title {
+	display: block;
+	padding: 9px 10px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+/* categories (React): "+" to add one, chips for the recent ones */
+.queue_menu_flyout_content button:has(.SVGIcon_Plus) {
+	display: grid !important;
+	place-items: center;
+	width: 26px !important;
+	height: 26px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 7px !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.queue_menu_flyout_content button:has(.SVGIcon_Plus):hover {
+	background: color-mix(in srgb, var(--gr-accent) 26%, transparent) !important;
+}
+.queue_menu_flyout_content button:has(.SVGIcon_Plus) svg {
+	width: 13px !important;
+	height: 13px !important;
+}
+.queue_menu_flyout_content button:not(:has(svg)) {
+	height: 26px !important;
+	padding: 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.queue_menu_flyout_content button:not(:has(svg)):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.queue_menu_flyout_content button:not(:has(svg)) span {
+	color: inherit !important;
+}
+
+/* --- Age rating (USK, PEGI ...): a compact row ------------------------------------
+   Valve shows an 80px badge with one small line under it. Here: a 44px badge,
+   the agency next to it and content descriptors (when there are any) below
+   the agency. (React with hashed classes; .ratings_title and .Agency are the
+   readable anchors.) */
+.block:has(> .ratings_title) {
+	padding: 12px 14px !important;
+}
+.block:has(> .ratings_title) > div:not(.ratings_title) {
+	display: grid !important;
+	grid-template-columns: 44px minmax(0, 1fr);
+	align-items: center;
+	align-content: center;
+	column-gap: 12px;
+	row-gap: 2px;
+}
+.block:has(> .ratings_title) > div:not(.ratings_title) > div {
+	display: contents !important;
+}
+.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	width: 44px;
+	height: 44px;
+}
+.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child img {
+	display: block;
+	width: 44px !important;
+	height: 44px !important;
+	border-radius: 8px;
+	object-fit: contain;
+}
+.block:has(> .ratings_title) .Agency {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: end;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:nth-child(2) {
+	grid-column: 2;
+	grid-row: 2;
+	align-self: start;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+
+/* --- Notice above the purchase box ("no longer available" ...) -------------------- */
+.notice_box_content {
+	position: relative;
+	box-sizing: border-box;
+	padding: 12px 14px 12px 42px !important;
+	border: 1px solid color-mix(in srgb, #e0a64a 35%, transparent) !important;
+	border-radius: 10px !important;
+	background: color-mix(in srgb, #e0a64a 8%, transparent) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.45 !important;
+}
+.notice_box_content::before {
+	content: "";
+	position: absolute;
+	left: 14px;
+	top: 13px;
+	width: 17px;
+	height: 17px;
+	background: #e0a64a;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.notice_box_content b {
+	color: #e8b765 !important;
+	font-weight: 600 !important;
+}
+
+/* --- Franchise / collection banner ("Check out the entire ... collection") --------- */
+.franchise_notice {
+	position: relative;
+	display: block;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 12px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.franchise_notice:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important;
+}
+.franchise_notice .background_image {
+	opacity: 0.6;
+	-webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 80%);
+	mask-image: linear-gradient(90deg, transparent 30%, #000 80%);
+}
+.franchise_notice .franchise_highlight {
+	display: none !important;
+}
+.franchise_notice .franchise_name {
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	/* (Valve: 16px from the top of a full-height box, so the title sat low) */
+	box-sizing: border-box;
+	inset: 0 !important;
+	height: auto !important;
+	padding: 0 20px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	text-shadow: none !important;
+}
+.franchise_notice .franchise_name::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--gr-fast) var(--gr-ease);
+}
+.franchise_notice:hover .franchise_name::after {
+	transform: translateX(2px);
 }
 
 /* --- Steam Support (help.steampowered.com) ----------------------------------
