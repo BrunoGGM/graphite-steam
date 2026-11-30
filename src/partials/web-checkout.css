@@ -590,6 +590,26 @@ body.checkout .checkout_footer_notes * {
 	color: var(--gr-text-3) !important;
 	font-size: 12px !important;
 }
+/* agreement, refund note, Purchase: spaced by margins, not Valve's <br>s */
+body.checkout #purchase_bottom > br,
+body.checkout #purchase_bottom ~ br {
+	display: none;
+}
+body.checkout #purchase_bottom > div:not([id]) {
+	margin-top: 12px !important;
+}
+body.checkout #purchase_button_container_bottom {
+	margin-top: 22px !important;
+	padding: 0 !important;
+}
+/* room under the last card for the confirmation note and the page end */
+body.checkout .checkout_footer_notes {
+	margin-top: 12px !important;
+	padding: 0 2px !important;
+}
+body.checkout #checkout_page_content {
+	padding-bottom: 40px !important;
+}
 
 /* --- Receipt ----------------------------------------------------------------- */
 body.checkout .receipt_confirmation_row {
