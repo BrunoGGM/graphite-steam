@@ -22,12 +22,22 @@
 		install: 'Installieren', store: 'Shop-Seite', playtime: 'Spielzeit', twoWeeks: 'Letzte zwei Wochen', status: 'Auf diesem PC',
 		friendsNow: 'Freunde spielen gerade', nobody: 'Gerade spielt es niemand.', collections: 'Sammlungen', noColl: 'In keiner Sammlung.',
 		recent: 'Kürzlich gespielt', allGames: 'Alle Spiele', seeAll: 'Alle anzeigen', nothing: 'Nichts gefunden.', prev: 'Zurück', next: 'Weiter',
+		achievements: 'Erfolge', noAch: 'Keine Erfolge.', latest: 'Zuletzt freigeschaltet', nextUp: 'Als Nächstes', ofPlayers: p => p + ' % der Spieler haben ihn', allDone: 'Alle freigeschaltet.',
+		lastPlayedOn: 'Zuletzt gespielt', since: 'In der Bibliothek seit', dlc: 'DLC', updated: 'Aktualisiert', cloud: 'Steam Cloud', cloudOn: 'An', cloudOff: 'Aus', cloudNone: 'Nicht unterstützt',
+		about: 'Über das Spiel', developer: 'Entwickler', publisher: 'Publisher', series: 'Reihe', reviews: 'Bewertungen', deck: 'Steam Deck', metacritic: 'Metacritic',
+		deckCat: ['Unbekannt', 'Nicht unterstützt', 'Spielbar', 'Verifiziert'],
+		reviewCat: ['', 'Äußerst negativ', 'Sehr negativ', 'Negativ', 'Größtenteils negativ', 'Ausgeglichen', 'Größtenteils positiv', 'Positiv', 'Sehr positiv', 'Äußerst positiv'],
 	} : {
 		search: 'Search your library', all: 'All', installed: 'Installed', notInstalled: 'Not installed', never: 'Never played',
 		games: n => n + (n === 1 ? ' game' : ' games'), sort: 'Sort', sRecent: 'Recently played', sName: 'Name', sPlaytime: 'Playtime', sSize: 'Size on disk',
 		install: 'Install', store: 'Store page', playtime: 'Playtime', twoWeeks: 'Last two weeks', status: 'On this PC',
 		friendsNow: 'Friends playing now', nobody: 'Nobody is playing it right now.', collections: 'Collections', noColl: 'Not in any collection.',
 		recent: 'Recently played', allGames: 'All games', seeAll: 'See all', nothing: 'Nothing found.', prev: 'Back', next: 'More',
+		achievements: 'Achievements', noAch: 'No achievements.', latest: 'Latest unlocked', nextUp: 'Next up', ofPlayers: p => p + ' % of players have it', allDone: 'All unlocked.',
+		lastPlayedOn: 'Last played', since: 'In your library since', dlc: 'DLC', updated: 'Updated', cloud: 'Steam Cloud', cloudOn: 'On', cloudOff: 'Off', cloudNone: 'Not supported',
+		about: 'About', developer: 'Developer', publisher: 'Publisher', series: 'Series', reviews: 'Reviews', deck: 'Steam Deck', metacritic: 'Metacritic',
+		deckCat: ['Unknown', 'Unsupported', 'Playable', 'Verified'],
+		reviewCat: ['', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive'],
 	};
 	const SORTS = [['recent', LS.sRecent], ['name', LS.sName], ['playtime', LS.sPlaytime], ['size', LS.sSize]];
 	const libState = Object.assign({ filter: 'all', sort: 'recent' }, pref('lib', {}));
@@ -88,6 +98,39 @@
 			return friendStore().all_friends.filter(f => f.persona && f.persona.m_unGamePlayedAppID === id).map(friendView);
 		} catch (e) { return []; }
 	};
+	// More about a game from Steam's app details store (what its game page uses):
+	// asked once per game when it is selected, then read from Steam's cache.
+	const detailState = new Map();
+	const ADS = () => W.appDetailsStore;
+	const loadDetails = id => {
+		if (!id || detailState.has(id) || !ADS()) return;
+		detailState.set(id, 'loading');
+		const calls = ['RequestAppDetails', 'RequestAchievements', 'RequestDescriptionsData', 'RequestAssociationData']
+			.map(m => { try { return Promise.resolve(ADS()[m](id)).catch(() => 0); } catch (e) { return Promise.resolve(0); } });
+		Promise.race([Promise.all(calls), new Promise(r => setTimeout(r, 4000))]).then(() => {
+			detailState.set(id, 'done');
+			keys.preview = '';
+			if (!lib.hidden) paintLib();
+		});
+	};
+	// Achievements (and live updates) come in once something registers for the
+	// game, as Steam's own game page does: the selected game is registered,
+	// the previous one released.
+	let detailHandle = null;
+	let detailFor = 0;
+	const watchDetails = id => {
+		if (id === detailFor) return;
+		if (detailHandle) { try { detailHandle.unregister(); } catch (e) { /* gone */ } detailHandle = null; }
+		detailFor = id;
+		if (!id || !ADS() || typeof ADS().RegisterForAppData !== 'function') return;
+		try { detailHandle = ADS().RegisterForAppData(id, () => { keys.preview = ''; if (!lib.hidden) paintLib(); }); } catch (e) { detailHandle = null; }
+	};
+	cleanup.push(() => watchDetails(0));
+	const detailsOf = id => {
+		const g = m => { try { return (ADS() && ADS()[m](id)) || null; } catch (e) { return null; } };
+		return { app: g('GetAppDetails'), ach: g('GetAchievements'), desc: g('GetDescriptions'), assoc: g('GetAssociations') };
+	};
+	const dateOf = ts => { try { return ts ? new Date(ts * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) : ''; } catch (e) { return ''; } };
 	const metaOf = a => (!a.installed ? LS.notInstalled : a.rt_last_time_played ? ago(a.rt_last_time_played) : LS.never)
 		+ (a.minutes_playtime_forever ? ' · ' + hours(a.minutes_playtime_forever) : '');
 
@@ -116,26 +159,55 @@
 		+ `<b>${esc(a.display_name)}</b><small>${esc(metaOf(a))}</small></div>`;
 	const tileHtml = a => `<button type="button" class="gr-lib-tile${a.installed ? '' : ' gr-off'}" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
 		+ `<span class="gr-hm-tile-art" data-name="${esc(a.display_name)}"><img alt="" loading="lazy" ${artAttrs(a, 'header')}></span><b>${esc(a.display_name)}</b></button>`;
+	const fact = (label, value) => (value ? `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>` : '');
 	const previewHtml = a => {
 		if (!a) return `<p class="gr-hm-muted gr-lib-none">${esc(LS.nothing)}</p>`;
+		const d = detailsOf(a.appid);
 		const played = a.rt_last_time_played ? T.lastPlayed + ' ' + ago(a.rt_last_time_played) : LS.never;
 		const total = a.minutes_playtime_forever ? hours(a.minutes_playtime_forever) + ' ' + T.total : '';
+		const snippet = d.desc && d.desc.strSnippet;
 		const colls = userColls().filter(c => collHas(c, a.appid));
 		const fr = friendsIn(a.appid);
+		// achievements: progress, the latest ones unlocked, the most common one still to get
+		const ach = d.ach;
+		let achCard = '';
+		if (ach && ach.nTotal) {
+			const pct = Math.round((ach.nAchieved / ach.nTotal) * 100);
+			const done = [...(ach.vecHighlight || [])].filter(x => x.bAchieved).sort((x, y) => (y.rtUnlocked || 0) - (x.rtUnlocked || 0)).slice(0, 6);
+			const next = [...(ach.vecUnachieved || [])].sort((x, y) => (y.flAchieved || 0) - (x.flAchieved || 0))[0];
+			achCard = `<h2>${esc(LS.achievements)}<span>${ach.nAchieved} / ${ach.nTotal}</span></h2>`
+				+ `<div class="gr-lib-progress"><span class="gr-hm-bar"><i style="width:${pct}%"></i></span><b>${pct} %</b></div>`
+				+ (done.length ? `<small class="gr-hm-sub">${esc(LS.latest)}</small><div class="gr-lib-achs">${done.map(x => `<img src="${esc(x.strImage)}" alt="" title="${esc(x.strName + (x.strDescription ? ' – ' + x.strDescription : ''))}">`).join('')}</div>` : '')
+				+ (next ? `<small class="gr-hm-sub">${esc(LS.nextUp)}</small><div class="gr-lib-next"><img src="${esc(next.strImage)}" alt=""><span><b>${esc(next.strName)}</b>${next.strDescription ? `<small>${esc(next.strDescription)}</small>` : ''}`
+					+ `<small>${esc(LS.ofPlayers((Math.round(next.flAchieved * 10) / 10).toLocaleString(locale)))}</small></span></div>` : ach.nAchieved >= ach.nTotal ? `<p class="gr-hm-muted">${esc(LS.allDone)}</p>` : '');
+		} else achCard = `<h2>${esc(LS.achievements)}</h2><p class="gr-hm-muted">${esc(detailState.get(a.appid) === 'loading' ? '…' : LS.noAch)}</p>`;
+		// on this PC
+		const app = d.app;
+		const size = a.installed ? bytes((app && app.lDiskUsageBytes) || a.size_on_disk) : '';
+		const cloud = app ? (app.bCloudAvailable ? (app.bCloudEnabledForApp && app.bCloudEnabledForAccount ? LS.cloudOn : LS.cloudOff) : LS.cloudNone) : '';
+		// about
+		const as = d.assoc || {};
+		const names = l => (l || []).map(x => esc(x.strName)).join(', ');
+		const review = a.review_score_with_bombs ? `${esc(LS.reviewCat[a.review_score_with_bombs] || '')}${a.review_percentage_with_bombs ? ' · ' + a.review_percentage_with_bombs + ' %' : ''}` : '';
+		const deck = a.app_type === 1073741824 ? '' : esc(LS.deckCat[a.steam_deck_compat_category || 0] || '');
+		const facts = fact(LS.developer, names(as.rgDevelopers)) + fact(LS.publisher, names(as.rgPublishers)) + fact(LS.series, names(as.rgFranchises))
+			+ fact(LS.reviews, review) + fact(LS.deck, deck) + fact(LS.metacritic, a.metacritic_score ? String(a.metacritic_score) : '');
 		return `<div class="gr-lib-hero"><img class="gr-hm-art" alt="" ${artAttrs(a, 'hero')}>`
 			+ `<div class="gr-lib-herobody"><img class="gr-continue-logo" alt="" data-name="${esc(a.display_name)}" ${artAttrs(a, 'logo')}>`
+			+ (snippet ? `<p class="gr-lib-snippet">${esc(snippet)}</p>` : '')
 			+ `<span class="gr-continue-meta">${esc([played, total].filter(Boolean).join(' · '))}</span>`
 			+ `<div class="gr-continue-actions">${playBtn(a, 'gr-continue-play')}<button type="button" class="gr-continue-open" data-act="app" data-id="${a.appid}">${esc(T.gamePage)}</button>`
 			+ (a.app_type === 1073741824 ? '' : `<button type="button" class="gr-continue-open" data-act="store" data-id="${a.appid}">${esc(LS.store)}</button>`) + '</div></div></div>'
 			+ '<div class="gr-lib-cards">'
+			+ `<section class="gr-hm-card gr-lib-ach">${achCard}</section>`
 			+ `<section class="gr-hm-card"><h2>${esc(LS.playtime)}</h2><strong class="gr-lib-big">${esc(hours(a.minutes_playtime_forever) || '0 ' + T.h)}</strong>`
-			+ `<small>${esc(LS.twoWeeks)}: ${esc(hours(a.minutes_playtime_last_two_weeks) || '0 ' + T.h)}</small></section>`
-			+ `<section class="gr-hm-card"><h2>${esc(LS.status)}</h2><strong class="gr-lib-big">${esc(a.installed ? bytes(a.size_on_disk) || LS.installed : LS.notInstalled)}</strong>`
-			+ `<small>${esc(played)}</small></section>`
+			+ `<dl class="gr-lib-facts">${fact(LS.twoWeeks, esc(hours(a.minutes_playtime_last_two_weeks) || '0 ' + T.h))}${fact(LS.lastPlayedOn, esc(a.rt_last_time_played ? dateOf(a.rt_last_time_played) : LS.never))}${fact(LS.since, esc(dateOf((app && app.rtPurchased) || a.rt_purchased_time)))}</dl></section>`
+			+ `<section class="gr-hm-card"><h2>${esc(LS.status)}</h2><strong class="gr-lib-big">${esc(size || (a.installed ? LS.installed : LS.notInstalled))}</strong>`
+			+ `<dl class="gr-lib-facts">${fact(LS.dlc, app && app.lDlcUsageBytes ? esc(bytes(app.lDlcUsageBytes)) : '')}${fact(LS.updated, a.installed && app && app.rtLastUpdated ? esc(dateOf(app.rtLastUpdated)) : '')}${fact(LS.cloud, esc(cloud))}</dl></section>`
+			+ (facts ? `<section class="gr-hm-card gr-lib-about"><h2>${esc(LS.about)}</h2><dl class="gr-lib-facts gr-lib-facts2">${facts}</dl></section>` : '')
 			+ `<section class="gr-hm-card"><h2>${esc(LS.friendsNow)}${fr.length ? `<span>${fr.length}</span>` : ''}</h2>`
-			+ (fr.length ? `<div class="gr-hm-list">${fr.slice(0, 4).map(v => `<button type="button" class="gr-hm-friend" data-act="chat" data-id="${v.id}">${avatarHtml(v, 28)}<span><b>${esc(v.name)}</b></span></button>`).join('')}</div>` : `<p class="gr-hm-muted">${esc(LS.nobody)}</p>`)
-			+ '</section>'
-			+ `<section class="gr-hm-card"><h2>${esc(LS.collections)}</h2>`
+			+ (fr.length ? `<div class="gr-hm-list">${fr.slice(0, 3).map(v => `<button type="button" class="gr-hm-friend" data-act="chat" data-id="${v.id}">${avatarHtml(v, 28)}<span><b>${esc(v.name)}</b></span></button>`).join('')}</div>` : `<p class="gr-hm-muted">${esc(LS.nobody)}</p>`)
+			+ `<small class="gr-hm-sub">${esc(LS.collections)}</small>`
 			+ (colls.length ? `<div class="gr-lib-tags">${colls.map(c => `<button type="button" class="gr-lib-chip" data-act="filter" data-f="c:${esc(c.m_strId)}">${esc(collName(c))}</button>`).join('')}</div>` : `<p class="gr-hm-muted">${esc(LS.noColl)}</p>`)
 			+ '</section></div>';
 	};
@@ -199,8 +271,10 @@
 			}
 			for (const r of box.querySelectorAll('.gr-lib-row')) { const on = Number(r.dataset.id) === libSel; r.classList.toggle('gr-on', on); r.setAttribute('aria-selected', String(on)); }
 			const a = list.find(x => x.appid === libSel) || null;
+			if (a) loadDetails(a.appid);
+			watchDetails(a ? a.appid : 0);
 			const fr = a ? friendsIn(a.appid).map(v => v.id + v.avatar).join(',') : '';
-			const pKey = a ? [a.appid, a.installed ? 1 : 0, a.rt_last_time_played, a.minutes_playtime_forever, a.minutes_playtime_last_two_weeks, a.size_on_disk, fr, userColls().filter(c => collHas(c, a.appid)).map(c => c.m_strId).join(','), new Date().getHours()].join('|') : 'none';
+			const pKey = a ? [a.appid, a.installed ? 1 : 0, a.rt_last_time_played, a.minutes_playtime_forever, a.minutes_playtime_last_two_weeks, a.size_on_disk, fr, userColls().filter(c => collHas(c, a.appid)).map(c => c.m_strId).join(','), detailState.get(a.appid), (() => { const x = detailsOf(a.appid).ach; return x ? x.nAchieved + '/' + x.nTotal : ''; })(), new Date().getHours()].join('|') : 'none';
 			if (pKey !== keys.preview) { keys.preview = pKey; qs('.gr-lib-preview', lib).innerHTML = previewHtml(a); }
 		} else if (listKey !== keys.list) {
 			keys.list = listKey;
@@ -279,7 +353,7 @@
 		const m = r.match(/^\/library\/collection\/([^/]+)/);
 		libRouteFilter = m ? 'c:' + decodeURIComponent(m[1]) : null;
 		const on = libNew() && isLibRoute(r) && !themePage.isOpen();
-		if (!on) { lib.hidden = true; closeMenu(); return; }
+		if (!on) { lib.hidden = true; closeMenu(); watchDetails(0); return; }
 		if (!lib.isConnected) document.body.append(lib);
 		buildLib();
 		const wasHidden = lib.hidden;
