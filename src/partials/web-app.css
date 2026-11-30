@@ -1558,6 +1558,14 @@ a.communitylink_achievement_more,
 .gr-award-foot a:hover {
 	color: var(--gr-text) !important;
 }
+/* Valve's 1px coloured bar above the dialog and the square shadow of its
+   frame (the dialog itself is rounded and casts its own) */
+.ModalPosition:has(.gr-award) .ModalPosition_TopBar {
+	display: none !important;
+}
+.ModalPosition:has(.gr-award) .ModalPosition_Content {
+	box-shadow: none !important;
+}
 .ModalPosition:has(.gr-award) .closeButton svg * {
 	fill: var(--gr-text-2) !important;
 	stroke: var(--gr-text-2) !important;
