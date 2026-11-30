@@ -68,6 +68,11 @@
 	color: var(--gr-text-2);
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
+/* the title bar is a window drag area: back / forward must not be, or a
+   mouse click grabs the window instead of pressing the button */
+.$(TopBar@FocusNavigationRoot) .$(SuperNav) > svg {
+	-webkit-app-region: no-drag;
+}
 .$(TopBar@FocusNavigationRoot) .$(SuperNav) > svg:hover {
 	background: var(--gr-hover);
 	color: var(--gr-text);

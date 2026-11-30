@@ -804,6 +804,15 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: var(--gr-surface) !important;
 }
 
+/* The frame around the pages is not meant to scroll, but Steam's hidden
+   "scroll to top" button slides 30px below its bottom edge. With overflow:
+   hidden that made the frame scrollable, and Steam scrolling something into
+   view (uninstalling a game from the library home) moved it: the top of the
+   library and the page stayed cut off until Steam restarted. clip can't scroll. */
+._1rDh5rXSFZJOqCa4UpnI4z {
+	overflow: clip !important;
+}
+
 /* Steam's generic page scroller (home, collections, app page) */
 ._3VQUewWB8g6Z5qB4C7dGFr,
 ._3lDczhulqraStjCitLYJ1K,

@@ -29,6 +29,22 @@
 	const qs = (sel, root = document) => root.querySelector(sel);
 	const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 	const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+	// Right-click on Graphite's own controls (rail, side navigation, dock, start
+	// page, Graphite page, title bar buttons) would open Chromium's page menu
+	// (Back, Forward, Print ...): they sit outside Steam's UI, which blocks it for
+	// its own elements. Text fields and selected text keep it (copy / paste).
+	if (!window.__graphiteNoMenu) {
+		window.__graphiteNoMenu = true;
+		window.addEventListener('contextmenu', e => {
+			const t = e.target;
+			if (!t || !t.closest) return;
+			const own = t.closest('[class^="gr-"], [class*=" gr-"]');
+			if (!own || own === document.documentElement || own === document.body) return;
+			if (t.closest('input, textarea, [contenteditable="true"]')) return;
+			if (String(window.getSelection ? window.getSelection() : '')) return;
+			e.preventDefault();
+		}, true);
+	}
 	const svg = (d, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
 	/* --- Graphite settings page ---------------------------------------------------------
