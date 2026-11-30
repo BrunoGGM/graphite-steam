@@ -5573,6 +5573,14 @@ h1.market_header,
 #queueActionsCtn {
 	align-items: center;
 	gap: 8px;
+	/* flush with the trailer above and the columns below (Valve: 16px) */
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+/* the columns under it: the empty clear-both helper counted as a third
+   flex item, so space-between pushed the left column 5px in */
+.page_content.middle_page > .clear_both {
+	display: none !important;
 }
 #queueActionsCtn > div {
 	margin-right: 0 !important;
@@ -5648,6 +5656,13 @@ h1.market_header,
 #queueActionsCtn .queue_btn_active:hover,
 #queueActionsCtn .btnv6_blue_hoverfade.queue_btn_active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 24%, transparent) !important;
+}
+/* "View Your Queue": Valve's blue sprite arrow -> an arrow in the text colour */
+#queueActionsCtn .ico16.arrow_next {
+	width: 15px !important;
+	height: 15px !important;
+	background: currentColor !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 /* split buttons: one shared divider, the arrow a square with a chevron */
 #ignoreBtn {
