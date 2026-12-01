@@ -6615,6 +6615,85 @@ a.communitylink_achievement_more,
 	align-items: center !important;
 	color: var(--gr-text-2) !important;
 }
+/* filter tabs (Review Type, Language ...) and their menus: Valve makes the
+   open tab and its menu light grey with native light radio buttons; here a
+   dark menu card hanging from the tab. A menu opens while its tab has
+   focus. */
+.gr-rv-bar > div {
+	background: transparent !important;
+}
+.gr-rv-bar > div > button {
+	border: 0 !important;
+	border-radius: 8px !important;
+	outline: none !important;
+	box-shadow: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-rv-bar > div > button:hover {
+	background: var(--gr-hover) !important;
+}
+.gr-rv-bar > div:hover > button,
+.gr-rv-bar > div:focus-within > button {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+.gr-rv-bar > div > button:focus-visible {
+	box-shadow: 0 0 0 2px var(--gr-accent) !important;
+}
+.gr-rv-bar > div > div {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 0 12px 12px 12px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+	color-scheme: dark;
+	font-family: var(--gr-font) !important;
+}
+.gr-rv-bar > div > div,
+.gr-rv-bar > div > div label,
+.gr-rv-bar > div > div label > span {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+.gr-rv-bar > div > div * {
+	text-shadow: none !important;
+}
+.gr-rv-bar > div > div label {
+	cursor: pointer;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.gr-rv-bar > div > div label:hover,
+.gr-rv-bar > div > div label:hover > span {
+	color: var(--gr-text) !important;
+}
+/* the counts "( 13.452 )" (the last span; a rating like "Mixed" keeps its colour) */
+.gr-rv-bar > div > div label > span > span:last-child {
+	color: var(--gr-text-3) !important;
+}
+.gr-rv-bar > div > div input[type="radio"],
+.gr-rv-bar > div > div input[type="checkbox"] {
+	accent-color: var(--gr-accent);
+}
+.gr-rv-bar > div > div hr {
+	height: 1px !important;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+/* section dividers in the Language menu: Valve-blue borders on its blocks */
+.gr-rv-bar > div > div * {
+	border-top-color: var(--gr-border) !important;
+	border-bottom-color: var(--gr-border) !important;
+}
+.gr-rv-bar > div > div button {
+	padding: 4px 12px !important;
+	border: 0 !important;
+	border-radius: 6px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	cursor: pointer;
+}
 /* "Your Languages x" and the "Showing ... reviews" line */
 .gr-rv-filters {
 	align-items: center !important;
