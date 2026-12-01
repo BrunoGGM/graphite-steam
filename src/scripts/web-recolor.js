@@ -543,6 +543,71 @@
 		if (hk) root.querySelectorAll('.' + CSS.escape(hk)).forEach(e => addCls(e, 'gr-rv-heading'));
 	}
 
+	// Steam Charts (store.steampowered.com/charts): a React app with hashed
+	// classes inside .SteamChartsShell; its menu, cards, rank rows and banners
+	// get gr-ch-* classes (web-charts.css)
+	function hookCharts() {
+		const shell = document.querySelector('.SteamChartsShell');
+		if (!shell) return;
+		addCls(document.documentElement, 'gr-charts');
+		// the menu column: the box around the first chart link that is taller
+		// than the page header
+		// (it sits next to the shell, not inside it)
+		const scope = shell.parentElement || shell;
+		const first = [...scope.querySelectorAll('a[href*="/charts"]')].find(a => a.querySelector('svg') && !shell.contains(a));
+		let nav = first;
+		while (nav && nav !== scope && nav.getBoundingClientRect().height < 400) nav = nav.parentElement;
+		if (nav && nav !== scope) {
+			hook(nav, 'gr-ch-nav');
+			const links = [...nav.querySelectorAll('a')];
+			links.forEach(a => addCls(a, 'gr-ch-navlink'));
+			const on = activeTab(links);
+			links.forEach(a => a.classList.toggle('gr-on', a === on));
+			for (const d of nav.querySelectorAll('div')) {
+				if (!d.children.length && d.textContent.trim() && d.nextElementSibling && d.nextElementSibling.querySelector('a')) addCls(d, 'gr-ch-navhead');
+			}
+		}
+		const h1 = shell.querySelector('h1');
+		if (h1) {
+			addCls(h1, 'gr-ch-title');
+			addCls(h1.parentElement.nextElementSibling, 'gr-ch-sub');
+		}
+		const main = (h1 && h1.closest('.Panel')) || shell;
+		// cards: the boxes with Valve's gradient behind them (players online,
+		// top selling, most played)
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-card') || (nav && nav.contains(d))) continue;
+			const c = getComputedStyle(d);
+			if (c.backgroundImage.includes('gradient') && d.getBoundingClientRect().width > 300) hook(d, 'gr-ch-card');
+		}
+		// rank rows ("2  AION 2") and the "See all 100 ..." buttons inside them
+		for (const card of main.querySelectorAll('.gr-ch-card')) {
+			for (const a of card.querySelectorAll('a')) {
+				if (/\/charts\//.test(a.getAttribute('href') || '')) { addCls(a, 'gr-ch-more'); continue; }
+				const rank = [...a.children].find(k => /^\d+$/.test(k.textContent.trim()) && !k.children.length);
+				if (rank) { addCls(a, 'gr-ch-row'); addCls(rank, 'gr-ch-rank'); }
+			}
+			// the section label sits right before the card's box
+			const label = card.previousElementSibling;
+			if (label && !label.querySelector('a, img')) addCls(label, 'gr-ch-label');
+		}
+		// banners (weekly / monthly / yearly): a collage of capsules behind a link
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-collage') || d.querySelectorAll(':scope > img').length < 6) continue;
+			addCls(d, 'gr-ch-collage');
+			addCls(d.parentElement, 'gr-ch-banner');
+		}
+		// all section labels share one class: tag the rest from the first one
+		const lab = main.querySelector('.gr-ch-label');
+		const lk = lab && [...lab.classList].find(c => !c.startsWith('gr-'));
+		if (lk) main.querySelectorAll('.' + CSS.escape(lk)).forEach(e => addCls(e, 'gr-ch-label'));
+		// "More stats": a box of plain links
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-links') || d.children.length < 2) continue;
+			if ([...d.children].every(k => k.tagName === 'A' && !k.querySelector('img')) && !d.closest('.gr-ch-card')) addCls(d, 'gr-ch-links');
+		}
+	}
+
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
@@ -741,7 +806,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;

@@ -9395,3 +9395,227 @@ body.checkout .receipt_confirmation_data {
 .gr-specials .gr-sp-blur {
 	opacity: 0.1 !important;
 }
+
+/* Steam Charts (store.steampowered.com/charts).
+   A React app inside .SteamChartsShell with hashed class names;
+   web-recolor.js adds html.gr-charts and gr-ch-* classes (menu, cards, rank
+   rows, banners). The players-online graph is recharts, styled by its own
+   readable classes. */
+
+.gr-charts #StoreTemplate section {
+	padding-top: 10px !important;
+}
+
+/* --- Charts menu: a quiet secondary navigation --------------------------------- */
+.gr-ch-nav {
+	background: transparent !important;
+	padding-top: 6px;
+}
+.gr-ch-navhead {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 18px 12px 6px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.06em !important;
+	text-transform: uppercase !important;
+}
+.gr-ch-navlink {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px;
+	box-sizing: border-box;
+	height: 34px !important;
+	margin: 0 8px 2px !important;
+	padding: 0 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-ch-navlink:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ch-navlink.gr-on {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ch-navlink > span:first-child {
+	display: grid !important;
+	place-items: center;
+	flex: none;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+}
+.gr-ch-navlink svg {
+	width: 16px !important;
+	height: 16px !important;
+	color: var(--gr-text-3);
+}
+.gr-ch-navlink svg * {
+	fill: currentColor;
+}
+.gr-ch-navlink.gr-on svg {
+	color: var(--gr-accent);
+}
+.gr-ch-nav * {
+	border-color: transparent !important;
+}
+
+/* --- Header and section labels ---------------------------------------------------- */
+.gr-ch-title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 30px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	text-transform: lowercase !important;
+}
+.gr-ch-title::first-letter {
+	text-transform: uppercase;
+}
+.gr-ch-sub {
+	margin-top: 4px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+}
+.gr-ch-label {
+	margin-bottom: 4px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+}
+.gr-ch-label b {
+	color: var(--gr-text-2) !important;
+	font-weight: 700 !important;
+}
+
+/* --- Cards: players online, top selling, most played ------------------------------- */
+.gr-ch-card {
+	padding: 6px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	background: var(--gr-surface) !important;
+	background-image: none !important;
+	overflow: hidden;
+}
+.gr-ch-card img {
+	border-radius: 10px;
+}
+/* the graph: accent bars (Valve's gradient kept, its colour swapped), quiet
+   grid and axis, the peak line a softer green */
+.SteamChartsShell .recharts-surface linearGradient stop {
+	stop-color: var(--gr-accent) !important;
+}
+.SteamChartsShell .recharts-cartesian-grid line {
+	stroke: var(--gr-border) !important;
+}
+.SteamChartsShell .recharts-cartesian-axis-tick-line {
+	stroke: transparent !important;
+}
+.SteamChartsShell .recharts-cartesian-axis-tick text {
+	fill: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+}
+.SteamChartsShell .recharts-reference-line-line {
+	stroke: #a6dc4a !important;
+	opacity: 0.75;
+}
+/* rank rows: quiet dividers (Valve: a bright blue line under the top
+   entry, blue-grey ones between the rows) */
+.gr-ch-card * {
+	border-top-color: var(--gr-border) !important;
+	border-bottom-color: var(--gr-border) !important;
+}
+.gr-ch-row {
+	border-radius: 8px !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-ch-row:hover {
+	background: var(--gr-hover) !important;
+}
+.gr-ch-row,
+.gr-ch-row * {
+	font-family: var(--gr-font) !important;
+}
+.gr-ch-rank {
+	color: var(--gr-text-3) !important;
+	font-weight: 600 !important;
+}
+.gr-ch-more {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	margin-top: 6px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 10px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.04em !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-ch-more:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Banners (weekly / monthly / yearly) ------------------------------------------- */
+.gr-ch-banner {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	overflow: hidden !important;
+}
+.gr-ch-collage {
+	opacity: 0.35;
+	filter: saturate(0.6);
+}
+.gr-ch-banner a,
+.gr-ch-banner + a,
+.gr-ch-banner > a {
+	font-family: var(--gr-font) !important;
+	letter-spacing: -0.01em !important;
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* --- More stats --------------------------------------------------------------------- */
+.gr-ch-links {
+	overflow: hidden;
+	border: 1px solid var(--gr-border);
+	border-radius: 12px;
+	background: var(--gr-surface);
+}
+.gr-ch-links > a {
+	display: flex !important;
+	align-items: center;
+	padding: 11px 14px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-ch-links > a:last-child {
+	border-bottom: 0 !important;
+}
+.gr-ch-links > a:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
