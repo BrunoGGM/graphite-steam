@@ -1,0 +1,630 @@
+/* Checkout (checkout.steampowered.com/checkout).
+   Valve's older page with stable ids: a step bar (Payment Info -> Review +
+   Purchase), the payment form, a "Payment Methods" side block, and the
+   hidden review and receipt steps. Here: numbered step pills, one card per
+   step, Graphite fields and buttons. */
+
+body.checkout,
+body.checkout .responsive_page_frame,
+body.checkout .responsive_page_content,
+body.checkout .responsive_page_template_content,
+body.checkout #checkout_page_content {
+	background: var(--gr-bg) !important;
+	background-image: none !important;
+}
+body.checkout,
+body.checkout input,
+body.checkout button,
+body.checkout select,
+body.checkout textarea {
+	font-family: var(--gr-font) !important;
+}
+
+/* --- Header: logo and steps -------------------------------------------------- */
+body.checkout #checkout_header {
+	height: auto !important;
+	background: transparent !important;
+}
+body.checkout #checkout_header .content {
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 28px 0 8px !important;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+}
+body.checkout #checkout_steam_logo,
+body.checkout #logo_holder,
+body.checkout #checkout_pipeline,
+body.checkout #receipt_pipeline {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+body.checkout #checkout_steam_logo {
+	position: static !important;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	opacity: 0.75;
+}
+body.checkout #checkout_steam_logo img {
+	position: static !important;
+	height: 32px !important;
+}
+body.checkout #logo_holder,
+body.checkout #logo_holder a {
+	position: static !important;
+	display: block;
+	width: auto !important;
+	height: auto !important;
+}
+body.checkout #checkout_pipeline,
+body.checkout #receipt_pipeline {
+	position: static !important;
+	float: none !important;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: auto !important;
+	height: auto !important;
+	counter-reset: gr-step;
+}
+body.checkout #receipt_pipeline[style*="none"],
+body.checkout #checkout_pipeline[style*="none"] {
+	display: none !important;
+}
+body.checkout .cart_tab {
+	float: none !important;
+	display: flex;
+	height: auto !important;
+}
+body.checkout .cart_tab_left_on,
+body.checkout .cart_tab_right_on,
+body.checkout .cart_tab_left_off,
+body.checkout .cart_tab_right_off {
+	display: none !important;
+}
+body.checkout .cart_tab_on,
+body.checkout .cart_tab_off,
+body.checkout .cart_tab_inactive {
+	display: inline-flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	height: 34px !important;
+	padding: 0 16px 0 8px !important;
+	border-radius: 999px !important;
+	background-image: none !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	text-shadow: none !important;
+	cursor: default;
+}
+body.checkout .cart_tab_on::before,
+body.checkout .cart_tab_off::before,
+body.checkout .cart_tab_inactive::before {
+	counter-increment: gr-step;
+	content: counter(gr-step);
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	margin-right: 9px;
+	border-radius: 50%;
+	font-size: 11px;
+	font-weight: 700;
+}
+body.checkout .cart_tab_on {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+body.checkout .cart_tab_on::before {
+	background: var(--gr-accent);
+	color: var(--gr-bg);
+}
+body.checkout .cart_tab_off {
+	background: transparent !important;
+	border: 1px solid var(--gr-border);
+	color: var(--gr-text-3) !important;
+}
+body.checkout .cart_tab_off::before {
+	background: var(--gr-surface-3);
+	color: var(--gr-text-2);
+}
+/* a finished step: a check instead of its number, click to go back to it */
+body.checkout .cart_tab_inactive {
+	background: transparent !important;
+	border: 1px solid var(--gr-border);
+	color: var(--gr-text-2) !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+body.checkout .cart_tab_inactive:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+body.checkout .cart_tab_inactive::before {
+	content: "\2713";
+	background: var(--gr-accent-soft);
+	color: var(--gr-accent);
+}
+body.checkout .cart_tab_spacer {
+	width: 28px !important;
+	height: 1px !important;
+	margin: 0 !important;
+	background: var(--gr-border) !important;
+	background-image: none !important;
+}
+
+/* --- Page -------------------------------------------------------------------- */
+body.checkout #checkout_page_content {
+	padding-top: 18px !important;
+}
+body.checkout .checkout_content_box,
+body.checkout .checkout_main,
+body.checkout .checkout_tab,
+body.checkout .checkout_content {
+	background: transparent !important;
+	background-image: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+body.checkout .tab_header,
+body.checkout h2.purchase_confirmation_title,
+body.checkout .checkout_tab h2 {
+	margin: 0 0 14px !important;
+	color: var(--gr-text) !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	text-transform: none !important;
+}
+body.checkout .billing_information_header {
+	margin-top: 24px !important;
+	font-size: 16px !important;
+}
+
+/* one card per step */
+body.checkout .payment_info_form_area,
+body.checkout #shipping_info_entry,
+body.checkout #shipping_info_confirm,
+body.checkout #review_tab .cart_totals_area,
+body.checkout #checkout_content_review,
+body.checkout .purchase_summary_area,
+body.checkout .receipt_body,
+body.checkout .checkout_install_area {
+	box-sizing: border-box;
+	padding: 22px 24px !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+}
+body.checkout .form_row {
+	margin-bottom: 14px !important;
+}
+/* Valve spaces the form with <br>s; the gaps come from margins here */
+body.checkout .payment_info_form_area > br {
+	display: none;
+}
+body.checkout #youll_get_to_review {
+	margin: 18px 0 0 !important;
+	padding: 0 !important;
+}
+body.checkout .checkout_content label,
+body.checkout #payment_info_method_label {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+body.checkout .checkout_content p,
+body.checkout #payment_row_stored_paypal_details,
+body.checkout #verify_country_notes,
+body.checkout #youll_get_to_review,
+body.checkout .shipping_info_pre_note,
+body.checkout #shipping_info_note {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	line-height: 1.5 !important;
+}
+body.checkout #payment_row_stored_paypal_details .payment_method_review_method_label {
+	color: var(--gr-text) !important;
+	font-weight: 500;
+}
+body.checkout .checkout_content a:not([class*="btn"]) {
+	color: var(--gr-text-2) !important;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--gr-text-2) 40%, transparent);
+	text-underline-offset: 2px;
+}
+body.checkout .checkout_content a:not([class*="btn"]):hover {
+	color: var(--gr-text) !important;
+}
+
+/* fields */
+body.checkout .dselect_container {
+	position: relative;
+}
+body.checkout .dselect_container .trigger {
+	box-sizing: border-box;
+	height: 40px !important;
+	padding: 0 38px 0 14px !important;
+	background: var(--gr-surface-3) !important;
+	background-image: none !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	text-align: left;
+	line-height: 38px !important;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+body.checkout .dselect_container .trigger:hover {
+	background: var(--gr-hover) !important;
+}
+body.checkout .dselect_container .trigger:focus {
+	outline: none !important;
+}
+body.checkout .dselect_container .trigger:focus-visible {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-border)) !important;
+}
+body.checkout .dselect_container .trigger::after {
+	content: "";
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* the list frame is only drawn while the list is open */
+body.checkout .dselect_container .dropcontainer {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+body.checkout .dselect_container .dropcontainer ul:not(.dropdownhidden) {
+	margin-top: 4px !important;
+	padding: 4px !important;
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+body.checkout .dselect_container .dropcontainer li a {
+	border-radius: 6px;
+	color: var(--gr-text-2) !important;
+	background: transparent !important;
+	font-size: 13.5px !important;
+}
+body.checkout .dselect_container .dropcontainer li a:hover,
+body.checkout .dselect_container .dropcontainer li a.highlighted_selection {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+body.checkout input.text,
+body.checkout input[type="text"],
+body.checkout input[type="tel"],
+body.checkout input[type="email"] {
+	box-sizing: border-box;
+	height: 40px !important;
+	padding: 0 12px !important;
+	background: var(--gr-bg) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	outline: none;
+}
+body.checkout input.text:focus,
+body.checkout input[type="text"]:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-border)) !important;
+}
+body.checkout input[type="checkbox"] {
+	accent-color: var(--gr-accent);
+}
+
+/* buttons */
+body.checkout .button_row,
+body.checkout .cart_checkout_buttons {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 18px !important;
+}
+body.checkout .button_row [class*="btn_medium"],
+body.checkout .cart_checkout_buttons [class*="btn_medium"] {
+	float: none !important;
+	margin: 0 !important;
+	height: auto !important;
+}
+body.checkout .button_row [class*="btn_medium"] > span,
+body.checkout .cart_checkout_buttons [class*="btn_medium"] > span {
+	display: block;
+	padding: 0 22px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 40px !important;
+}
+
+/* --- Side block ("Payment Methods") ------------------------------------------ */
+body.checkout .rightcol {
+	margin-top: 40px !important;
+}
+body.checkout .rightcol .block {
+	box-sizing: border-box;
+	margin: 0 !important;
+	padding: 18px 20px !important;
+	background: transparent !important;
+	background-image: none !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+}
+body.checkout .rightcol .block_header {
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	background: transparent !important;
+	background-image: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+}
+body.checkout .rightcol .block_content {
+	padding: 0 !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+body.checkout .payment_method_logo {
+	margin: 0 4px 6px 0;
+	border-radius: 6px;
+}
+
+/* --- Review step ------------------------------------------------------------- */
+/* items: one card, a row per item (capsule, name, platform, price) */
+body.checkout #checkout_review_cart_area {
+	margin: 0 0 14px !important;
+	background: var(--gr-surface-2) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	overflow: hidden;
+}
+body.checkout .checkout_review_cart_item {
+	display: flex !important;
+	align-items: center;
+	gap: 16px;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 12px 18px !important;
+	background: transparent !important;
+	border-bottom: 1px solid var(--gr-border);
+}
+body.checkout .checkout_review_cart_item:last-child {
+	border-bottom: 0;
+}
+body.checkout .checkout_review_item_img {
+	order: 1;
+	float: none !important;
+	flex: none;
+	height: auto !important;
+	margin: 0 !important;
+}
+body.checkout .checkout_review_item_img img {
+	display: block;
+	border-radius: 6px;
+}
+body.checkout .checkout_review_item_desc {
+	order: 2;
+	flex: 1;
+	min-width: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+body.checkout .checkout_review_item_desc br {
+	display: none;
+}
+/* (it comes before the name in Valve's markup) */
+body.checkout .checkout_review_item_platform {
+	order: 2;
+	float: none !important;
+	margin: 0 0 0 auto !important;
+	height: auto !important;
+	opacity: 0.45;
+}
+body.checkout .checkout_review_item_price {
+	order: 3;
+	float: none !important;
+	flex: none;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+body.checkout .checkout_review_item_price .price {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+body.checkout .cart_totals_area {
+	margin-bottom: 14px !important;
+}
+body.checkout .tablet_checkout_right_column > .checkout_content.confirm {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* the review step has no heading above its cards */
+body.checkout #checkout_page_content.review_active .rightcol {
+	margin-top: 0 !important;
+}
+body.checkout .cart_total_row {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	padding: 4px 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+body.checkout .cart_total_row .price {
+	position: static !important;
+	float: none !important;
+	color: var(--gr-text) !important;
+}
+body.checkout .cart_total_row > div:not(.price) {
+	text-align: left !important;
+}
+/* fees that don't apply (shipping, import, tax ...) have no value */
+body.checkout .cart_total_row:has(> .price:empty) {
+	display: none !important;
+}
+body.checkout .checkout_review_tax_notice {
+	margin-top: 6px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+body.checkout .cart_total_rule,
+body.checkout .checkout_content .rule,
+body.checkout .checkout_tab .rule {
+	height: 1px !important;
+	margin: 12px 0 !important;
+	background: var(--gr-border) !important;
+	background-image: none !important;
+	border: 0 !important;
+}
+body.checkout #cart_price_total {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+}
+body.checkout #cart_price_total .price {
+	font-size: 20px !important;
+	letter-spacing: -0.01em;
+}
+body.checkout .review_row {
+	padding: 4px 0 10px !important;
+}
+/* label above value; rows Valve hides (shipping address for digital-only
+   orders) stay hidden */
+body.checkout .review_row:not([style*="none"]) {
+	display: block !important;
+}
+body.checkout .review_row_label {
+	width: auto !important;
+	margin: 0 0 6px !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	text-align: left !important;
+}
+body.checkout .review_row_value,
+body.checkout .review_row_value p,
+body.checkout .review_row_value .payment_method_review_row {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+}
+body.checkout .review_row_value .payment_method_review_method_label {
+	color: var(--gr-text) !important;
+	font-weight: 500;
+}
+body.checkout .edit_method,
+body.checkout .edit_method a {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+body.checkout .edit_method a:hover {
+	color: var(--gr-text) !important;
+}
+body.checkout #purchase_confirm_ssa,
+body.checkout #purchase_bottom > div {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	line-height: 1.5 !important;
+}
+/* "Earn Steam Points for this purchase" */
+body.checkout .checkout_steam_rewards_banner {
+	box-sizing: border-box;
+	margin: 0 0 14px !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+}
+body.checkout .checkout_steam_rewards_banner .left {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+}
+body.checkout .checkout_steam_rewards_banner .points,
+body.checkout .checkout_steam_rewards_banner .points * {
+	color: var(--gr-accent) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+body.checkout #purchase_confirm_ssa a,
+body.checkout #purchase_bottom > div a {
+	color: var(--gr-text-2) !important;
+}
+body.checkout .checkout_footer_notes,
+body.checkout .checkout_footer_notes * {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+/* agreement, refund note, Purchase: spaced by margins, not Valve's <br>s */
+body.checkout #purchase_bottom > br,
+body.checkout #purchase_bottom ~ br {
+	display: none;
+}
+body.checkout #purchase_bottom > div:not([id]) {
+	margin-top: 12px !important;
+}
+body.checkout #purchase_button_container_bottom {
+	margin-top: 22px !important;
+	padding: 0 !important;
+}
+/* room under the last card for the confirmation note and the page end */
+body.checkout .checkout_footer_notes {
+	margin-top: 12px !important;
+	padding: 0 2px !important;
+}
+body.checkout #checkout_page_content {
+	padding-bottom: 40px !important;
+}
+
+/* --- Receipt ----------------------------------------------------------------- */
+body.checkout .receipt_confirmation_row {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 0 !important;
+	border-bottom: 1px solid var(--gr-border);
+}
+body.checkout .receipt_confirmation_row:last-child {
+	border-bottom: 0;
+}
+body.checkout .receipt_confirmation_label {
+	color: var(--gr-text-3) !important;
+}
+body.checkout .receipt_confirmation_data {
+	color: var(--gr-text) !important;
+	font-weight: 500;
+}

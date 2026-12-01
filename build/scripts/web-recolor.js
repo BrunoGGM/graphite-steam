@@ -214,8 +214,457 @@
 		}
 	}
 
-	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	const addCls = (el, c) => { if (el && !el.classList.contains(c)) el.classList.add(c); };
+
+	// shopping cart (store.steampowered.com/cart): React with hashed class
+	// names, so the parts are found by their links, roles and layout and get
+	// gr-cart-* classes (web-cart.css)
+	const MONEY = /\d\s?[€$£¥₽₩₹]|[€$£¥₽₩₹]\s?\d|\d[.,]\d\d\s?[A-Z]{3}\b/;
+	const fs = el => parseFloat(getComputedStyle(el).fontSize);
+	function hookCart() {
+		if (location.hostname !== 'store.steampowered.com' || !/^\/cart(\/|$)/.test(location.pathname)) return;
+		addCls(document.documentElement, 'gr-cart');
+		const page = document.querySelector('#StoreTemplate section');
+		if (!page) return;
+		hook(page, 'gr-cart-page');
+		// Valve's picture layer behind the content
+		for (const w of page.children) {
+			for (const d of [w, ...w.children]) {
+				const cs = getComputedStyle(d);
+				if (cs.position === 'absolute' && cs.backgroundImage !== 'none') addCls(d, 'gr-cart-backdrop');
+			}
+		}
+		// breadcrumb ("Home > Your Shopping Cart") and the page title under it
+		const home = [...page.querySelectorAll('a[href="https://store.steampowered.com/"]:not([data-accent-color])')].find(a => fs(a) < 14);
+		if (home && home.parentElement) {
+			addCls(home.parentElement, 'gr-cart-crumbs');
+			const title = home.parentElement.nextElementSibling;
+			if (title && fs(title) >= 18) addCls(title, 'gr-cart-title');
+		}
+		// two columns: items + actions + recommendations | total + info
+		// (Valve also renders a hidden copy of the right column for narrow
+		// windows, so the columns are found from the visible links)
+		const pay = [...page.querySelectorAll('a[href*="checkout.steampowered.com/checkout"]')];
+		pay.forEach(a => addCls(a, 'gr-cart-pay'));
+		page.querySelectorAll('a[data-accent-color]').forEach(a => addCls(a, 'gr-cart-btn'));
+		const shown = pay.filter(a => a.getBoundingClientRect().width > 0);
+		let main = null;
+		if (shown.length > 1) {
+			let cols = shown[0].parentElement;
+			while (cols && !cols.contains(shown[shown.length - 1])) cols = cols.parentElement;
+			if (cols && cols.children.length >= 2) {
+				addCls(cols, 'gr-cart-cols');
+				main = [...cols.children].find(c => c.contains(shown[0]));
+				addCls(main, 'gr-cart-main');
+				addCls([...cols.children].find(c => c.contains(shown[shown.length - 1])), 'gr-cart-side');
+			}
+		}
+		const scope = main || page;
+		// one card per item: capsule, name, platforms, price, "for my account", add / remove
+		for (const card of scope.querySelectorAll('[role="button"]')) {
+			if (card.querySelector('[role="combobox"]') && card.querySelector('a img')) hookCartItem(card);
+		}
+		// the summary panels (the visible one and the narrow-window copy) sit
+		// above the license note and "Follow the creators"; the link without
+		// a price around it is the button under the items
+		for (const a of pay) {
+			let p = a.parentElement;
+			while (p && p !== page && !leaves(p).some(l => MONEY.test(l.textContent))) p = p.parentElement;
+			if (!p || p === page) continue;
+			if (p.querySelector('[role="combobox"]')) {
+				if (!main || !main.contains(a)) continue;
+				let row = a;
+				while (row.parentElement && row.parentElement !== main) row = row.parentElement;
+				addCls(row, 'gr-cart-actions');
+				row.querySelectorAll('span[role="button"]').forEach(s => addCls(s, 'gr-cart-clear'));
+				continue;
+			}
+			addCls(p, 'gr-cart-total');
+			leaves(p).filter(l => MONEY.test(l.textContent)).forEach(l => addCls(l, 'gr-cart-sum'));
+			for (const part of p.parentElement.children) {
+				if (part === p) continue;
+				if (part.querySelector('a[href*="subscriber_agreement"]')) addCls(part, 'gr-cart-license');
+				else if (part.querySelector('img') && part.children.length >= 3) {
+					addCls(part, 'gr-cart-creators');
+					const list = part.lastElementChild;
+					[...list.children].forEach(r => addCls(r, 'gr-cart-creator'));
+					for (const d of list.querySelectorAll('div')) {
+						const cs = getComputedStyle(d);
+						if (cs.position === 'absolute' && cs.backgroundImage !== 'none') addCls(d, 'gr-cart-crbg');
+					}
+					list.querySelectorAll('[role="button"]').forEach(b => addCls(b, 'gr-cart-follow'));
+				}
+			}
+		}
+		// "Recommendations for you"
+		if (main) {
+			for (const c of main.children) {
+				if (!c.querySelector('.CapsuleBottomBar, .CapsuleImageCtn') || !c.firstElementChild) continue;
+				addCls(c, 'gr-cart-recs');
+				addCls(c.firstElementChild, 'gr-cart-label');
+				const grid = c.firstElementChild.nextElementSibling;
+				if (grid) { addCls(grid, 'gr-cart-recgrid'); [...grid.children].forEach(it => addCls(it, 'gr-cart-rec')); }
+			}
+			hookHoverCards('.gr-cart-recs');
+		}
+	}
+
+	// item card (cart page and "Added to your cart!" popup)
+	function hookCartItem(card) {
+		addCls(card, 'gr-cart-item');
+		const img = card.querySelector('a img');
+		if (img) addCls(img.closest('a'), 'gr-cart-cap');
+		const name = [...card.querySelectorAll('div')].find(d => !d.children.length && d.textContent.trim() && fs(d) >= 15);
+		addCls(name, 'gr-cart-name');
+		const acts = card.querySelectorAll('[role="button"]');
+		acts.forEach(b => addCls(b, 'gr-cart-act'));
+		if (acts.length && acts[0].parentElement) addCls(acts[0].parentElement, 'gr-cart-acts');
+		// prices: the larger one is what you pay, a smaller one the old price
+		const money = leaves(card).filter(l => MONEY.test(l.textContent));
+		const big = Math.max(...money.map(fs));
+		money.forEach(l => addCls(l, fs(l) < big ? 'gr-cart-was' : 'gr-cart-amount'));
+	}
+
+	// "Added to your cart!" popup (store pages): a <dialog> with a title row,
+	// the item card and two buttons (web-cart.css)
+	function hookAddCart() {
+		if (location.hostname !== 'store.steampowered.com') return;
+		for (const dlg of document.querySelectorAll('dialog[open]')) {
+			const go = dlg.querySelector('a[href*="/cart/"]');
+			if (!go || !dlg.querySelector('[role="combobox"]')) continue;
+			hook(dlg, 'gr-addcart');
+			const panel = [...dlg.children].find(c => getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)');
+			addCls(panel, 'gr-addcart-panel');
+			const close = [...dlg.querySelectorAll('button')].find(b => b.querySelector('svg') && !b.textContent.trim());
+			if (close) {
+				addCls(close, 'gr-addcart-close');
+				addCls(close.parentElement, 'gr-addcart-head');
+				const title = [...close.parentElement.children].find(c => c !== close && c.textContent.trim());
+				addCls(title, 'gr-addcart-title');
+			}
+			for (const card of dlg.querySelectorAll('[role="button"]')) {
+				if (card.querySelector('[role="combobox"]') && card.querySelector('a img')) hookCartItem(card);
+			}
+			addCls(go, 'gr-addcart-go');
+			addCls(go.parentElement, 'gr-addcart-foot');
+			[...go.parentElement.children].forEach(b => { if (b !== go) addCls(b, 'gr-addcart-btn'); });
+		}
+	}
+
+	// Specials (store.steampowered.com/specials): a sale page; web-specials.css
+	// restyles it. Panels that carry Valve's artwork as a glow behind them
+	// (sale events, creators, DLC) get gr-sp-panel; the artwork is set inline,
+	// which keeps the lookup cheap on this long page.
+	function hookSpecials() {
+		if (location.hostname !== 'store.steampowered.com' || !/^\/specials/.test(location.pathname)) return;
+		addCls(document.documentElement, 'gr-specials');
+		for (const art of document.querySelectorAll('.SaleSectionCtn div[style*="url("]:not(.gr-sp-art)')) {
+			if (art.getBoundingClientRect().width < 500) continue;
+			const cs = getComputedStyle(art);
+			if (cs.position !== 'absolute') continue;
+			addCls(art, 'gr-sp-art');
+			if (/blur\((\d{2,})/.test(cs.filter)) addCls(art, 'gr-sp-glow');
+			let p = art.parentElement;
+			while (p && !p.classList.contains('SaleSectionCtn')) {
+				const pc = getComputedStyle(p);
+				if (pc.position === 'relative' && (pc.backgroundColor !== 'rgba(0, 0, 0, 0)' || pc.backgroundImage !== 'none')) break;
+				p = p.parentElement;
+			}
+			if (!p || p.classList.contains('SaleSectionCtn')) continue;
+			addCls(p, 'gr-sp-panel');
+			if (art.parentElement !== p) addCls(art.parentElement, 'gr-sp-clip');
+		}
+		// wide spotlight cards ("On Your Wishlist"): a blurred copy of the cover
+		// sits behind the text
+		for (const box of document.querySelectorAll('.SaleSectionCtn .StoreSaleWidgetOuterContainer')) {
+			if (box.getBoundingClientRect().width < 900) continue;
+			addCls(box.querySelector('.Focusable'), 'gr-sp-spot');
+			for (const img of box.querySelectorAll('img:not(.gr-sp-blur)')) {
+				if (getComputedStyle(img).filter.includes('blur(')) addCls(img, 'gr-sp-blur');
+			}
+		}
+	}
+
+	// game page media gallery (Valve's React carousel, hashed classes): the
+	// stage, the thumbnail strip and its scroll bar get gr-gal-* classes
+	// (web-app.css)
+	function hookGallery() {
+		const car = document.querySelector('.gamehighlight_desktopcarousel');
+		if (!car) return;
+		const cw = car.getBoundingClientRect().width;
+		// stage: the clipped box the big video / screenshot sits in
+		if (!car.querySelector('.gr-gal-stage')) {
+			const stage = [...car.querySelectorAll('div')].find(d => {
+				const r = d.getBoundingClientRect();
+				if (Math.abs(r.width - cw) > 2 || r.height < 300) return false;
+				const c = getComputedStyle(d);
+				return c.position === 'relative' && c.overflow === 'hidden';
+			});
+			addCls(stage, 'gr-gal-stage');
+		}
+		// thumbnails: small pictures side by side in one row
+		const thumbs = [...car.querySelectorAll('img')].filter(i => { const w = i.getBoundingClientRect().width; return w > 40 && w < 240; });
+		if (!thumbs.length) return;
+		const row = thumbs[0].parentElement.parentElement;
+		addCls(row, 'gr-gal-strip');
+		const items = [...row.children];
+		items.forEach(t => addCls(t, 'gr-gal-thumb'));
+		// the selected one carries one class more than the others
+		const on = activeTab(items);
+		items.forEach(t => t.classList.toggle('gr-on', t === on));
+		// scroll bar under the row: [arrow] [track > handle] [arrow]
+		const bar = [...row.parentElement.children].find(c => c !== row && c.children.length === 3 && c.children[1].children.length === 1);
+		if (bar) {
+			addCls(bar, 'gr-gal-scroll');
+			addCls(bar.children[0], 'gr-gal-arrow');
+			addCls(bar.children[2], 'gr-gal-arrow');
+			addCls(bar.children[1], 'gr-gal-track');
+			addCls(bar.children[1].firstElementChild, 'gr-gal-handle');
+		}
+	}
+
+	// parts Graphite's CSS restyles completely, text colours included: no
+	// recolor inside at all (it would set inline accent colours on light-blue
+	// text, which no stylesheet can override)
+	const ownTree = (el, cls) => {
+		if (!el) return;
+		hook(el, cls);
+		for (const e of [el, ...el.querySelectorAll('*')]) if (e.dataset) e.dataset[DONE] = '1';
+	};
+
+	// "Give an Award" dialog (reviews): a Valve dialog with a grid of awards
+	function hookAwardDialog() {
+		for (const d of document.querySelectorAll('.ModalPosition .DialogContent')) {
+			const grid = d.querySelector('.gr-award-grid') || [...d.querySelectorAll('div')].find(g => g.querySelectorAll(':scope > button img').length >= 6);
+			if (!grid) continue;
+			ownTree(d, 'gr-award');
+			addCls(grid, 'gr-award-grid');
+			const inner = d.querySelector('.DialogContent_InnerWidth');
+			if (!inner) continue;
+			addCls(inner.firstElementChild, 'gr-award-head');
+			addCls(inner.lastElementChild, 'gr-award-foot');
+			for (const k of inner.children) if (!k.children.length && k.getBoundingClientRect().height <= 2) addCls(k, 'gr-award-rule');
+		}
+	}
+
+	// game page user reviews (React, hashed classes): on top of the cards /
+	// heads / summaries hookAppPage finds by colour, the parts get gr-rv-*
+	// classes by structure (web-app.css)
+	const NEG = /not recommended|nicht empfohlen|non recommand|no recomendado/i;
+	function hookReviews() {
+		const root = document.getElementById('app_reviews_hash');
+		if (!root) return;
+		// cards, found from their row of helpful buttons (Yes / No / Funny /
+		// Award): that works for the one-column list and for the two-column
+		// "Most helpful | Recently posted" layout, where sizes differ
+		const rows = new Set();
+		for (const b of root.querySelectorAll('button')) {
+			const p = b.parentElement;
+			if (p && !rows.has(p) && p.querySelectorAll(':scope > button').length >= 3) rows.add(p);
+		}
+		const found = [];
+		for (const row of rows) {
+			const helpful = row.parentElement;
+			const content = helpful && helpful.parentElement;
+			const body = content && content.parentElement;
+			const card = body && body.parentElement;
+			if (card && card !== root && root.contains(card)) found.push({ card, body, content, helpful });
+		}
+		if (!found.length) return;
+		const h2 = root.querySelector('h2');
+		if (h2) addCls(h2.parentElement, 'gr-rv-top');
+		// summary: [rule] [main score] [two side rows] [rule]
+		const main = root.querySelector('.gr-rv-sum');
+		if (main) {
+			addCls(main, 'gr-rv-main');
+			const row = main.parentElement;
+			addCls(row, 'gr-rv-summary');
+			for (const k of row.children) if (!k.children.length && k.getBoundingClientRect().height <= 2) addCls(k, 'gr-rv-rule');
+		}
+		// filter chips ("Your Languages x") and the "Showing ..." line under the bar
+		const bar = root.querySelector('.gr-rv-bar');
+		if (bar && bar.nextElementSibling) {
+			addCls(bar.nextElementSibling, 'gr-rv-filters');
+			bar.nextElementSibling.querySelectorAll('button').forEach(b => addCls(b, 'gr-rv-chip'));
+			addCls(bar.nextElementSibling.nextElementSibling, 'gr-rv-count');
+		}
+		for (const { card, body, content, helpful } of found) {
+			hook(card, 'gr-rv-card');
+			// "Recently posted" cards: the author column is hidden (or missing),
+			// the name sits in the head
+			const first = card.firstElementChild;
+			const compact = first === body || (first.classList.contains('gr-rv-author') ? first.dataset.grHidden === '1' : getComputedStyle(first).display === 'none');
+			if (compact && first !== body) first.dataset.grHidden = '1';
+			card.classList.toggle('gr-rv-compact', compact);
+			if (!compact) addCls(card.firstElementChild, 'gr-rv-author');
+			addCls(body, 'gr-rv-body');
+			// head: verdict icon, "Recommended" (or the name), hours
+			const head = body.querySelector(':scope > a > div');
+			if (head) {
+				addCls(head, 'gr-rv-head');
+				const verdict = head.firstElementChild;
+				addCls(verdict, 'gr-rv-verdict');
+				// not recommended: the text says so, or (compact cards, no text)
+				// Valve's verdict icon is red instead of blue
+				const vc = verdict && parse(getComputedStyle(verdict).backgroundColor);
+				const red = !!vc && !verdict.classList.contains('gr-rv-verdict-seen') && vc.r > vc.b + 20;
+				if (verdict) {
+					if (red) verdict.dataset.grNeg = '1';
+					verdict.classList.add('gr-rv-verdict-seen');
+				}
+				card.classList.toggle('gr-rv-neg', NEG.test(head.textContent) || (verdict && verdict.dataset.grNeg === '1'));
+			}
+			addCls(content, 'gr-rv-content');
+			const parts = [...content.children];
+			addCls(parts[0], 'gr-rv-posted');
+			addCls(parts[1], 'gr-rv-text');
+			addCls(helpful, 'gr-rv-helpful');
+			const last = parts[parts.length - 1];
+			if (last && last !== helpful && !last.querySelector('button')) addCls(last, 'gr-rv-found');
+			// "Reviewer's PC Specs" (a blue block between the text and the divider)
+			for (const p of parts.slice(2)) {
+				if (p === helpful || p.tagName === 'HR' || p.querySelector('button') || p.classList.contains('gr-rv-found')) continue;
+				if (p.classList.contains('gr-rv-specs') || getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)') ownTree(p, 'gr-rv-specs');
+			}
+		}
+		// lists ("Most helpful", "Recently posted"): the first box around a card
+		// that holds more than one; its heading sits right before it
+		for (const { card } of found) {
+			let list = card;
+			while (list && list !== root && list.querySelectorAll('.gr-rv-card').length < 2) list = list.parentElement;
+			if (!list || list === root) continue;
+			addCls(list.previousElementSibling, 'gr-rv-heading');
+			const more = list.parentElement && list.parentElement.nextElementSibling;
+			if (more && more.tagName === 'A') addCls(more, 'gr-rv-more');
+		}
+		// a list with a single card ("Recently posted" early on): its heading has
+		// the same class as the other list's heading
+		const hd = root.querySelector('.gr-rv-heading');
+		const hk = hd && [...hd.classList].find(c => !c.startsWith('gr-'));
+		if (hk) root.querySelectorAll('.' + CSS.escape(hk)).forEach(e => addCls(e, 'gr-rv-heading'));
+	}
+
+	// Steam Charts (store.steampowered.com/charts): a React app with hashed
+	// classes inside .SteamChartsShell; its menu, cards, rank rows and banners
+	// get gr-ch-* classes (web-charts.css)
+	function hookCharts() {
+		const shell = document.querySelector('.SteamChartsShell');
+		if (!shell) return;
+		addCls(document.documentElement, 'gr-charts');
+		// the menu column: the box around the first chart link that is taller
+		// than the page header
+		// (it sits next to the shell, not inside it)
+		const scope = shell.parentElement || shell;
+		const first = [...scope.querySelectorAll('a[href*="/charts"]')].find(a => a.querySelector('svg') && !shell.contains(a));
+		let nav = first;
+		while (nav && nav !== scope && nav.getBoundingClientRect().height < 400) nav = nav.parentElement;
+		if (nav && nav !== scope) {
+			hook(nav, 'gr-ch-nav');
+			const links = [...nav.querySelectorAll('a')];
+			links.forEach(a => addCls(a, 'gr-ch-navlink'));
+			const on = activeTab(links);
+			links.forEach(a => a.classList.toggle('gr-on', a === on));
+			for (const d of nav.querySelectorAll('div')) {
+				if (!d.children.length && d.textContent.trim() && d.nextElementSibling && d.nextElementSibling.querySelector('a')) addCls(d, 'gr-ch-navhead');
+			}
+		}
+		const h1 = shell.querySelector('h1');
+		if (h1) {
+			addCls(h1, 'gr-ch-title');
+			// a heading written in capitals ("CHARTS OVERVIEW"): sentence case
+			const t = h1.textContent.trim();
+			h1.classList.toggle('gr-ch-caps', /[A-Z]{3}/.test(t) && t === t.toUpperCase());
+			addCls(h1.parentElement.nextElementSibling, 'gr-ch-sub');
+		}
+		const main = (h1 && h1.closest('.Panel')) || shell;
+		// list pages (top sellers, most played, weekly, monthly, yearly)
+		if (!/^\/charts\/?$/.test(location.pathname)) {
+			hookChartList(main);
+			return;
+		}
+		// overview only from here: its cards are found by their computed
+		// gradient, too costly to look for on the long list pages
+		// cards: the boxes with Valve's gradient behind them (players online,
+		// top selling, most played)
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-card') || (nav && nav.contains(d))) continue;
+			const c = getComputedStyle(d);
+			if (c.backgroundImage.includes('gradient') && d.getBoundingClientRect().width > 300) hook(d, 'gr-ch-card');
+		}
+		// rank rows ("2  AION 2") and the "See all 100 ..." buttons inside them
+		for (const card of main.querySelectorAll('.gr-ch-card')) {
+			for (const a of card.querySelectorAll('a')) {
+				if (/\/charts\//.test(a.getAttribute('href') || '')) { addCls(a, 'gr-ch-more'); continue; }
+				const rank = [...a.children].find(k => /^\d+$/.test(k.textContent.trim()) && !k.children.length);
+				if (rank) { addCls(a, 'gr-ch-row'); addCls(rank, 'gr-ch-rank'); }
+			}
+			// the section label sits right before the card's box
+			const label = card.previousElementSibling;
+			if (label && !label.querySelector('a, img')) addCls(label, 'gr-ch-label');
+		}
+		// banners (weekly / monthly / yearly): a collage of capsules behind a link
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-collage') || d.querySelectorAll(':scope > img').length < 6) continue;
+			addCls(d, 'gr-ch-collage');
+			addCls(d.parentElement, 'gr-ch-banner');
+		}
+		// all section labels share one class: tag the rest from the first one
+		const lab = main.querySelector('.gr-ch-label');
+		const lk = lab && [...lab.classList].find(c => !c.startsWith('gr-'));
+		if (lk) main.querySelectorAll('.' + CSS.escape(lk)).forEach(e => addCls(e, 'gr-ch-label'));
+		// "More stats": a box of plain links
+		for (const d of main.querySelectorAll('div')) {
+			if (d.classList.contains('gr-ch-links') || d.children.length < 2) continue;
+			if ([...d.children].every(k => k.tagName === 'A' && !k.querySelector('img')) && !d.closest('.gr-ch-card')) addCls(d, 'gr-ch-links');
+		}
+	}
+
+	// chart list pages: the region / sort dropdown, the blurred art of the #1
+	// game behind the header, the filter column of "All Games" (yearly and
+	// monthly pages)
+	function hookChartList(main) {
+		// dropdown button: [label with a span] [chevron box with one svg]; its
+		// menu opens as the button's sibling
+		if (!main.querySelector('.gr-ch-selbtn')) for (const svg of main.querySelectorAll('div > div > svg')) {
+			const chev = svg.parentElement, btn = chev.parentElement;
+			if (btn.classList.contains('gr-ch-selbtn') || btn.children.length !== 2 || btn.lastElementChild !== chev || chev.children.length !== 1) continue;
+			if (!btn.firstElementChild.querySelector('span') || !btn.textContent.trim() || btn.closest('table')) continue;
+			if (btn.getBoundingClientRect().height > 48) continue;
+			addCls(btn, 'gr-ch-selbtn');
+			addCls(btn.parentElement, 'gr-ch-select');
+		}
+		for (const img of main.querySelectorAll('.Panel > img')) {
+			if (!img.classList.contains('gr-ch-hero') && getComputedStyle(img).position === 'absolute') addCls(img, 'gr-ch-hero');
+		}
+		// week / month / year arrows: boxes with one empty child (the arrow is
+		// drawn with borders); the box is a div when there is no next one
+		if (!main.querySelector('.gr-ch-arrows')) for (const el of main.querySelectorAll('.Panel > div > :is(a, div):only-child')) {
+			if (el.children.length !== 1 || el.firstElementChild.children.length || el.textContent.trim()) continue;
+			const r = el.getBoundingClientRect();
+			if (r.width < 40 || r.width > 70 || r.height < 28 || r.height > 46) continue;
+			addCls(el, 'gr-ch-arrow');
+			addCls(el.parentElement.parentElement, 'gr-ch-arrows');
+		}
+		for (const el of main.querySelectorAll('.gr-ch-arrows > div > :is(a, div):only-child:not(.gr-ch-arrow)')) addCls(el, 'gr-ch-arrow');
+		// "All Games" (monthly and yearly): the same filter column and rows as
+		// the "browse all" list on hub pages (web-hub.css)
+		const input = main.querySelector('.DialogInput_Wrapper');
+		const side = input && input.parentElement && input.parentElement.parentElement;
+		if (side && !side.classList.contains('gr-fb-side') && side.parentElement && side.parentElement.querySelector('.LibraryAssetExpandedDisplay')) {
+			addCls(side, 'gr-fb-side');
+			addCls(side, 'gr-hub-filter');
+			addCls(input.parentElement.nextElementSibling, 'gr-fb-groups');
+		}
+		for (const it of main.querySelectorAll('.LibraryAssetExpandedDisplay:not(.gr-hub-item)')) it.classList.add('gr-hub-item');
+		// tier sections (Platinum, Gold, Silver, Bronze): Valve paints them in
+		// the tier's colour; the glowing border is enough
+		for (const sec of main.querySelectorAll('.SaleSectionCtn .SaleSectionForCustomCSS:not([data-gr-tier])')) {
+			sec.dataset.grTier = getComputedStyle(sec).boxShadow === 'none' ? '0' : '1';
+			if (sec.dataset.grTier === '1') addCls(sec, 'gr-ch-tier');
+		}
+	}
+
+	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
 		addCls(document.documentElement, 'gr-newshub');
@@ -334,8 +783,12 @@
 				hubOn(tabs, activeTab(tabs));
 			}
 		}
-		// hover card over a capsule: [media with the star button] [capsule, price, name, tags, ...]
-		for (const txt of document.querySelectorAll('.SaleSectionCtn .WishlistButtonText')) {
+		hookHoverCards('.SaleSectionCtn');
+	}
+	// hover card over a capsule: [media with the star button] [capsule, price, name, tags, ...]
+	// (hubs, sale pages and the cart's recommendations)
+	function hookHoverCards(scope) {
+		for (const txt of document.querySelectorAll(scope + ' .WishlistButtonText')) {
 			const star = txt.parentElement;
 			if (!star || star.classList.contains('WishlistButton') || star.closest('.LibraryAssetExpandedDisplay')) continue;
 			const media = star.parentElement;
@@ -387,6 +840,12 @@
 			if (cs.backgroundImage.startsWith('radial-gradient')) { hook(e, 'gr-rv-sum'); continue; }
 			if (cs.backgroundColor !== 'rgba(0, 0, 0, 0.2)') continue;
 			const r = e.getBoundingClientRect();
+			// inside a card only the head has this background (it's as wide as
+			// the card since Graphite stacks the card, so size alone can't tell)
+			if (e.parentElement && e.parentElement.closest('.gr-rv-card')) {
+				if (r.height < 70) hook(e, 'gr-rv-head');
+				continue;
+			}
 			if (r.width > 1000) hook(e, r.height > 80 ? 'gr-rv-card' : 'gr-rv-bar');
 			else if (r.width > 500 && r.height < 70) hook(e, 'gr-rv-head');
 		}
@@ -394,11 +853,16 @@
 
 	const queue = new Set();
 	let scheduled = false;
-	const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 50));
+	// idle time, but at most 1s later: Chromium never runs idle callbacks on a
+	// hidden page (Steam minimized) and seldom on a busy one
+	const idle = window.requestIdleCallback
+		? fn => window.requestIdleCallback(fn, { timeout: 1000 })
+		: fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 50);
 
 	function flush(deadline) {
 		scheduled = false;
-		try { hookWishlist(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		const t0 = performance.now();
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;
@@ -407,7 +871,8 @@
 				if (el instanceof SVGElement || el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') continue;
 				recolor(el);
 			}
-			if (deadline.timeRemaining() < 2) break;
+			// (a callback that ran on its timeout has no idle time: allow a few ms)
+			if (deadline.timeRemaining() < 2 && !(deadline.didTimeout && performance.now() - t0 < 8)) break;
 		}
 		if (queue.size) schedule();
 	}

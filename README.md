@@ -6,7 +6,7 @@
 
 Neutral graphite surfaces, one accent color you choose and quiet typography. Graphite restyles the whole client, from the library and menus to the store, community and friends chat, without gradients, glow or visual noise.
 
-**New in 2.1:** a start page of your own for Home (Cockpit, Spotlight or Bento), the Graphite settings page in every layout, layout options that show what works together, and fixes from your reports. Graphite 2.0 brought the rebuilt app layout with an icon rail, one search for your library and the store, a side navigation and a friends dock.
+**New in 2.2:** library views for Graphite 2.0 (Split, Grid, Rows), and the store pages you use most redesigned: game pages with their reviews, the cart and checkout, search, specials, charts and Steam Support. Graphite 2.1 brought start pages of your own, and 2.0 the rebuilt app layout with an icon rail, one search for your library and the store, a side navigation and a friends dock.
 
 [![Millennium theme](https://img.shields.io/badge/Millennium-theme-8fa8ff?style=for-the-badge&labelColor=18181c&logo=steam&logoColor=ececf0)](https://steambrew.app/theme/AhWCRyHBVXoohiaVWWBW)
 [![Version](https://img.shields.io/github/package-json/v/sluhtie/graphite-steam?style=for-the-badge&labelColor=18181c&color=8fa8ff&label=version)](https://github.com/sluhtie/graphite-steam/commits/main)
@@ -15,6 +15,22 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 [![License](https://img.shields.io/github/license/sluhtie/graphite-steam?style=for-the-badge&labelColor=18181c&color=2c2c33)](LICENSE)
 
 ---
+
+## What's new in 2.2
+
+- **Library views** for Graphite 2.0, set under **Library view** (it switches right away on the Graphite page):
+  - **Split** (default): a searchable list and a large preview of the selected game: Play / Install, its description, achievements with your progress, playtime, size on disk, developer and publisher, reviews, Steam Deck compatibility, friends playing it now and its collections. Arrow keys move through the list, Enter opens the game.
+  - **Grid**: every cover at a glance, Play on hover, uninstalled games dimmed.
+  - **Rows**: one row per collection (recently played, installed, favorites, your collections), like a streaming app.
+  - **Steam**: Steam's own library.
+
+  Search, filters and sort order are shared and remembered. A game opens Steam's real game page, at full width.
+- **Store game pages**: the purchase box, wishlist / follow / ignore buttons and their menus, the media gallery, DRM and anti-cheat notices, Metacritic and age rating, and the **user reviews** (summary, filters, review cards, award dialog, write-a-review form).
+- **Cart and checkout**: the cart, the "Added to your cart!" popup and every checkout step as Graphite cards, with **Back to cart** in the title bar. Cart and Steam Support sit at the foot of the side navigation.
+- **Steam Support** (help.steampowered.com) in Graphite style, and no longer blank in the client.
+- **Search and Top Sellers**: aligned date, rating and price columns, a readable "In library" tag, filter sections with chevrons and a real exclude control.
+- **Specials** and **Charts** (overview, top sellers, most played, Steam Deck, weekly, monthly, best of the year) redesigned.
+- **Game details in the library**: the activity feed is open, with one card per entry.
 
 ## What's new in 2.1
 
@@ -49,8 +65,9 @@ Graphite 2.0 is the default layout for the main window. The earlier layouts stay
 
 - **Icon rail** on the left: Home, Library, Store, Community, Downloads (with a progress ring), Graphite settings and Steam settings. The Graphite logo replaces the Steam logo and holds View / Friends / Games / Help.
 - **Start page** of your own for Home (Cockpit, Spotlight, Bento; see [What's new in 2.1](#whats-new-in-21)), or Steam's library home.
+- **Library views** instead of Steam's game list: **Split** (a searchable list and a large preview of the selected game), **Grid** (every cover at a glance) or **Rows** (one row per collection); see [What's new in 2.2](#whats-new-in-22). Search, filters and sort order are shared; game pages get the full width.
 - **One search** in the title bar for your library and the store, with live store suggestions, prices and discounts as you type (`Ctrl K`).
-- **Side navigation** for the store (Discover, Wishlist, Points Shop, Cart, browse, categories, news, charts) and the community (activity, profile, friends, groups, discussions, workshop, market, inventory, badges ...). The page sits next to it in a rounded frame with a floating scrollbar and a thin loading bar. The button next to back / forward folds the side navigation away for a full-width page.
+- **Side navigation** for the store (Discover, Wishlist, Points Shop, Cart, browse, categories, news, charts) and the community (activity, profile, friends, groups, discussions, workshop, market, inventory, badges ...). Cart and Steam Support sit at its foot. The page sits next to it in a rounded frame with a floating scrollbar and a thin loading bar. The button next to back / forward folds the side navigation away for a full-width page.
 - **Friends dock** on the right: friends by status, a status menu (Online, Away, Invisible, Offline, Do not disturb), unread glow and your chats.
 - **Store, redesigned**: hero cards on the store front and on every category page (art, logo, description, price, add to cart, wishlist), a Points Shop with its own banner and category chips, calm capsules, prices and hover cards.
 - **Graphite settings page**: accent presets and every color applied live, font, corners and layout options, one click to reload the UI. Since 2.1 also in Clean and Classic.
@@ -78,8 +95,8 @@ Graphite 2.0 is the default layout for the main window. The earlier layouts stay
 | --- | --- | --- |
 | 🧭 | **Navigation** | **Graphite 2.0:** icon rail, title bar search, side navigation for store and community, friends dock. **Clean:** one row with back / forward, Store / Library / Community, downloads, friends, notifications and account; View / Friends / Games / Help fold away behind the logo. **Classic:** Steam's own menus. |
 | 🪟 | **Window frame** | Own icon set for the title bar and window controls, round avatar with a status dot, no bottom bar. In 2.0 the store and community sit in a rounded frame with a loading bar. |
-| 🎮 | **Library** | Start pages (Cockpit, Spotlight, Bento) in 2.0, game list, home shelves and capsules, hover cards, game details (hero, play bar, sections, activity), news and patch notes overlay, downloads with the bandwidth graph, install / uninstall dialogs, console. |
-| 🛒 | **Store** | Store front and category pages with one hero card each, game pages (one card per purchase option), wishlist and its dialogs, search with filters, new & trending, points shop and points history, discovery queue, news hub, calendar and charts. |
+| 🎮 | **Library** | Start pages (Cockpit, Spotlight, Bento) and library views (Split, Grid, Rows) in 2.0, game list, home shelves and capsules, hover cards, game details (hero, play bar, sections, activity), news and patch notes overlay, downloads with the bandwidth graph, install / uninstall dialogs, console. |
+| 🛒 | **Store** | Store front and category pages with one hero card each, game pages (one card per purchase option, gallery, user reviews), wishlist and its dialogs, cart and checkout, search with filters, specials, new & trending, points shop and points history, discovery queue, news hub, calendar, charts and Steam Support. |
 | 👥 | **Community** | Home, hubs, discussions, workshop, activity, profiles, friends and groups, screenshots / artwork / guides, badges, inventory and the Community Market incl. the new item pages. |
 | 💬 | **Friends & chat** | Friends list with status dots, group chats with channels, a roomy chat window, emoji picker. |
 | 🧩 | **Menus & dialogs** | One style for every menu (root menus, dropdowns, context menus), the settings window, toggles, inputs, buttons, modals, notifications and toasts. |
@@ -103,6 +120,7 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 | **Header** | Clean and Classic: single row (default) or the classic two-row layout |
 | **Store & community pages** | Restyle the in-client web pages (on by default) |
 | **Start page** | What Home shows (2.0): Cockpit (default), Spotlight, Bento, Library. Switches right away on the Graphite page |
+| **Library view** | What Library shows (2.0): Split (default), Grid, Rows, Steam. Switches right away on the Graphite page |
 | **Startup screen** | The Graphite logo while the main window loads (2.0, on by default) |
 | **Extras** | Hide URL bar (on by default), Hide What's New, Hide "Add shelf" |
 

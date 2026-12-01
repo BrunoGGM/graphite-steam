@@ -256,6 +256,204 @@
 	background: transparent !important;
 }
 
+/* --- Activity feed: open, one card per entry --------------------------------
+   Steam puts the whole feed (post box, days, entries) into one section frame
+   without padding, so the entries' own frames sat right on its edges. The
+   feed is open now: the post box, the days and one card per entry. */
+.$(ActivityFeedContainer) .$(AppDetailsSectionContainer),
+.$(ActivityFeedContainer) .$(AppDetailsSectionContainer).$(AppDetailsSectionHasLabel) {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	overflow: visible;
+}
+.$(ActivityFeedContainer) .$(InnerContainer@ActivityFeedContainer) {
+	padding: 0 !important;
+	background: transparent !important;
+}
+.$(PostTextEntry@ActivityFeedContainer) {
+	width: auto !important;
+	margin: 0 0 22px !important;
+}
+.$(PostTextEntry@ActivityFeedContainer) .$(PostTextEntryArea) {
+	width: 100% !important;
+}
+.$(PostTextEntry@ActivityFeedContainer) .$(PostTextEntryArea) {
+	box-sizing: border-box;
+	padding: 10px 14px !important;
+	font-size: 13.5px !important;
+}
+.$(PostTextEntry@ActivityFeedContainer) .$(PostTextEntryArea)::placeholder {
+	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+}
+.$(ViewLastNews@ActivityFeedContainer) {
+	margin: -10px 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-align: right;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.$(ViewLastNews@ActivityFeedContainer):hover {
+	color: var(--gr-text) !important;
+}
+/* days */
+.$(AppActivityDay@AppActivityDate) {
+	margin: 0 0 26px !important;
+	border: 0 !important;
+}
+.$(AppActivityDay@AppActivityDate) .$(AppActivityDate) {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+}
+.$(AppActivityDay@AppActivityDate) .$(Rule@AppActivityDate) {
+	position: static !important;
+	flex: 1;
+	width: auto !important;
+	height: 1px !important;
+	margin: 0 !important;
+}
+/* one card per entry; what is inside stays flat */
+.$(Event@AppActivityDate) {
+	margin: 0 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 12px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.$(Event@AppActivityDate):last-child {
+	margin-bottom: 0 !important;
+}
+.$(Event@AppActivityDate) .$(PartnerEvent@AppActivityDate),
+.$(Event@AppActivityDate) .$(PartnerEventMediumImage_Container@AppActivityDate),
+.$(Event@AppActivityDate) .$(PartnerEventLargeImage_Container@AppActivityDate),
+.$(Event@AppActivityDate) .$(MajorUpdateContentContainer@AppActivityDate),
+.$(Event@AppActivityDate) .$(PartnerEventTextOnly_Container@AppActivityDate),
+.$(Event@AppActivityDate) .$(PartnerEventSmallImageAndTextOnly_Container@AppActivityDate) {
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+/* Steam nests events (a news or update entry inside an event row): only the
+   outer one is the card */
+.$(Event@AppActivityDate) .$(Event@AppActivityDate) {
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+}
+/* entries about people (played for the first time, achievements, reviews ...) */
+.$(EventHeadline@AppActivityDate) {
+	padding: 12px 14px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+.$(ActorName@AppActivityDate),
+.$(HeadlineGameName@AppActivityDate) {
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+}
+.$(EventActorAvatar@AppActivityDate) {
+	border-radius: 50% !important;
+	overflow: hidden;
+}
+/* unlocked achievements: an inset band, even on both sides */
+.$(Event@AppActivityDate) > div:has(> .$(ActivityAchievementUnlocked@AppActivityDate)) {
+	margin: 0 14px 14px !important;
+}
+.$(ActivityAchievementUnlocked@AppActivityDate) {
+	border-radius: 8px !important;
+	background: var(--gr-surface-3) !important;
+}
+/* rate / comment buttons of an entry (they show on hover): while the thread
+   is collapsed they sit in the card's top right corner instead of taking a
+   row of empty space at the bottom */
+.$(Event@AppActivityDate) {
+	position: relative;
+}
+.$(Event@AppActivityDate) > div:has(> .$(CommentThread) > .$(ActivityCommentThreadMinimized)) {
+	position: absolute !important;
+	top: 8px;
+	right: 10px;
+	z-index: 1;
+}
+.$(Event@AppActivityDate) .$(ActivityCommentThreadMinimized) {
+	padding: 0 !important;
+	background: transparent !important;
+}
+/* news with a picture */
+.$(PartnerEventMediumImage_Contents@AppActivityDate) {
+	gap: 16px;
+	padding: 14px !important;
+}
+.$(MediumImageContainer@AppActivityDate) img,
+.$(PartnerEventMediumImage_Image@AppActivityDate) {
+	border-radius: 8px !important;
+}
+.$(PartnerEventMediumImage_TextColumn@AppActivityDate) {
+	padding: 2px 0 0 !important;
+}
+.$(PartnerEventType@AppActivityDate),
+.$(PartnerEventTypeUpdate@AppActivityDate) {
+	color: var(--gr-accent) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+}
+/* major updates: no blurred backdrop or blue frame, a card like the others */
+.$(PartnerEventLargeImage_Contents@AppActivityDate) {
+	gap: 16px;
+	padding: 14px !important;
+	background: transparent !important;
+}
+.$(PartnerEventLargeImage_Contents@AppActivityDate) > .$(Blur@AppActivityDate),
+.$(LeftSideMajorUpdateBar@AppActivityDate) {
+	display: none !important;
+}
+.$(PartnerEventLargeImage_Contents@AppActivityDate) .$(ImageContainer@AppActivityDate) {
+	border-radius: 8px;
+	overflow: hidden;
+}
+.$(PartnerEventLargeImage_TextColumn@AppActivityDate) {
+	padding: 2px 0 0 !important;
+	background: transparent !important;
+}
+.$(PartnerEventLargeImage_Title@AppActivityDate) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+}
+.$(PartnerEventLargeImage_Summary@AppActivityDate) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	letter-spacing: normal !important;
+}
+/* show more / end of the feed */
+.$(FetchMoreContainer@ActivityFeedContainer) {
+	margin: 6px 0 0 !important;
+}
+.$(EndofFeed@ActivityFeedContainer) {
+	margin: 18px 0 4px !important;
+}
+.$(EndRule@ActivityFeedContainer) {
+	height: 1px !important;
+	background: var(--gr-border) !important;
+}
+.$(EndText@ActivityFeedContainer) {
+	color: var(--gr-text-3) !important;
+	font-size: 11.5px !important;
+	letter-spacing: 0.06em;
+}
+
 /* Frame-rate / survey style banners */
 .$(FramerateReportingBanner) {
 	background: var(--gr-surface-2) !important;

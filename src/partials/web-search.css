@@ -2,14 +2,19 @@
    specials ...): store.steampowered.com/search/ */
 
 /* --- Header and search bar ------------------------------------------------------ */
-.pageheader.full {
-	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase !important;
+.search_page .page_content h2.pageheader.full {
+	margin: 6px 0 2px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	text-transform: none !important;
 }
 .searchbar {
+	/* above the filter column, so the open sort list isn't cut off by it */
+	position: relative;
+	z-index: 20;
 	display: flex !important;
 	align-items: center;
 	gap: 8px;
@@ -83,13 +88,21 @@
 	font-size: 13px !important;
 	font-weight: 500 !important;
 }
-/* "Alle Produkte" / the search term: the page title */
+/* "All Products" / the search term: a line under the title, or the title
+   itself on a plain search (no list title above it) */
 .termcontainer .pagesubheader {
-	margin-top: 4px;
-	color: var(--gr-text) !important;
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 22px !important;
-	font-weight: 600 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0;
+}
+.search_page .page_content:not(:has(h2.pageheader.full)) .termcontainer .pagesubheader {
+	margin-top: 6px !important;
+	color: var(--gr-text) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
 	letter-spacing: -0.02em;
 }
 .search_results_filtered_warning,
@@ -116,6 +129,57 @@
 }
 #search_resultsRows .search_capsule img {
 	display: block;
+}
+/* every row is its own grid, so date, reviews and price keep fixed
+   columns to line up down the list; the price column only grows for a
+   price wider than 170px, and "Pre-Purchase" sits above the price instead
+   of beside it (it didn't fit Valve's 170px next to discount + price) */
+#search_resultsRows .responsive_search_name_combined {
+	grid-template-columns: minmax(0, 1fr) 96px 34px minmax(170px, max-content) !important;
+	column-gap: 10px;
+}
+#search_resultsRows .search_discount_and_price:has(.prepurchase_tag) {
+	flex-direction: column !important;
+	align-items: flex-end !important;
+	justify-content: center;
+	gap: 6px;
+}
+/* games you own: a clear "In library" tag instead of a squeezed icon, and
+   the capsule less faded */
+#search_resultsRows .search_result_row.ds_owned .search_capsule {
+	opacity: 0.55 !important;
+}
+#search_resultsRows .ds_flag {
+	top: 6px !important;
+	left: 6px !important;
+	width: auto !important;
+	max-width: none !important;
+	transition: none !important;
+	height: 20px !important;
+	padding: 0 8px 0 21px !important;
+	border-radius: 6px !important;
+	background-position: 7px center !important;
+	font-family: var(--gr-font) !important;
+	font-size: 10px !important;
+	font-weight: 700 !important;
+	line-height: 20px !important;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+#search_resultsRows .ds_owned_flag {
+	background-color: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+}
+#search_resultsRows .prepurchase_tag {
+	padding: 2px 7px !important;
+	border: 0 !important;
+	border-radius: 6px !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 10.5px !important;
+	font-weight: 700 !important;
 }
 #search_resultsRows .search_name .title {
 	color: var(--gr-text) !important;
@@ -160,6 +224,18 @@
 	gap: 6px;
 	background: transparent !important;
 }
+/* discount: the same small pill as on the other store pages */
+#search_resultsRows .discount_pct {
+	height: auto !important;
+	padding: 2px 7px !important;
+	border-radius: 6px !important;
+	background: #4c6b22 !important;
+	color: #beee11 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	line-height: 1.35 !important;
+}
 #search_resultsRows .discount_final_price {
 	color: var(--gr-text) !important;
 	font-size: 13.5px !important;
@@ -179,8 +255,16 @@
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
+/* section header: the label and a chevron; the whole header opens and
+   closes the section */
 #additional_search_options .block_header {
-	padding: 12px 14px 4px !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px 14px !important;
+	cursor: pointer;
+	transition: color var(--gr-fast) var(--gr-ease);
 	background: transparent !important;
 	color: var(--gr-text-3) !important;
 	font-size: 11px !important;
@@ -191,9 +275,26 @@
 #additional_search_options .block_header * {
 	color: inherit !important;
 }
+#additional_search_options .block_header:hover {
+	color: var(--gr-text) !important;
+}
+#additional_search_options .search_collapse_block .block_header::after {
+	content: "";
+	flex: none;
+	width: 14px;
+	height: 14px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--gr-fast) var(--gr-ease);
+}
+#additional_search_options .search_collapse_block.collapsed .block_header::after {
+	transform: rotate(-90deg);
+}
 #additional_search_options .block_content,
 #additional_search_options .block_content_inner {
-	padding: 4px 6px 8px !important;
+	/* Valve frames the content again (1px, lighter) inside the card's border */
+	border: 0 !important;
+	padding: 0 6px 8px !important;
 	background: transparent !important;
 	border-radius: 0 !important;
 }
@@ -205,6 +306,11 @@
 }
 #additional_search_options .range_input {
 	accent-color: var(--gr-accent);
+}
+/* the price slider's track was Steam blue */
+#additional_search_options .range_input::-webkit-slider-runnable-track {
+	background: var(--gr-accent) !important;
+	border-radius: 2px;
 }
 #additional_search_options .range_display {
 	color: var(--gr-text-2) !important;
@@ -252,14 +358,52 @@
 	background: var(--gr-bg);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
 }
-/* the "exclude" control next to tags */
+/* the "exclude" control next to tags: a minus icon that shows on hover;
+   an excluded tag (Valve: .checked on the control and its row) gets a red
+   box with a minus and struck-through text */
 #additional_search_options .tab_filter_control_not {
-	opacity: 0.5;
-	border-radius: 4px;
-	filter: grayscale(1);
+	display: grid !important;
+	place-items: center;
+	/* (18px: Valve's tag list is a fixed 150px, five 30px rows) */
+	width: 18px !important;
+	height: 18px !important;
+	margin-right: 2px;
+	border-radius: 5px;
+	opacity: 0;
+	filter: none !important;
+	transition: opacity var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
 }
-#additional_search_options .tab_filter_control_row:hover .tab_filter_control_not {
-	opacity: 0.9;
+#additional_search_options .tab_filter_control_not img {
+	display: none !important;
+}
+#additional_search_options .tab_filter_control_not::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--gr-text-2);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#additional_search_options .tab_filter_control_row:hover .tab_filter_control_not,
+#additional_search_options .tab_filter_control_not.checked {
+	opacity: 1;
+}
+#additional_search_options .tab_filter_control_not:hover {
+	background: var(--gr-hover);
+}
+#additional_search_options .tab_filter_control_not:hover::before,
+#additional_search_options .tab_filter_control_not.checked::before {
+	background: #f2555a;
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox {
+	border-color: #f2555a !important;
+	background: #f2555a !important;
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+}
+#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_label {
+	color: var(--gr-text-3) !important;
+	text-decoration: line-through;
 }
 #additional_search_options input[type="text"] {
 	box-sizing: border-box;

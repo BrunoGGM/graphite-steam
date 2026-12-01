@@ -5,7 +5,7 @@
  */
 (() => {
 	const h = location.hostname;
-	if (h !== 'store.steampowered.com' && h !== 'steamcommunity.com') return;
+	if (h !== 'store.steampowered.com' && h !== 'steamcommunity.com' && h !== 'help.steampowered.com') return;
 	window.__graphiteShellPage = true;
 	// In the main window the page sits in Graphite's rounded frame (16px radius,
 	// 1px border), but Steam's browser view is square. So the page paints the
@@ -578,7 +578,7 @@
  */
 (() => {
 	const host = location.hostname;
-	if (host === 'steamcommunity.com' || host === 'store.steampowered.com') return;
+	if (host === 'steamcommunity.com' || host === 'store.steampowered.com' || host === 'help.steampowered.com') return;
 	const W = window.opener;
 	if (!W || !W.SteamUIStore || !W.SteamClient) return;
 	// a newer copy (live preview) replaces the running one
@@ -645,7 +645,7 @@
 			home: 'Home', library: 'Library', store: 'Store', community: 'Community', downloads: 'Downloads', settings: 'Settings',
 			search: 'Search your library and the store', searchStore: 'Search the store for', library_head: 'Library', none: 'No game in your library',
 			collections: 'Collections', notInstalled: 'Not installed', storeHead: 'Store', free: 'Free', h: 'h', min: 'min',
-			discover: 'Discover', wishlist: 'Wishlist', points: 'Points Shop', cart: 'Cart', browse: 'Browse', newTrending: 'New & trending',
+			discover: 'Discover', wishlist: 'Wishlist', points: 'Points Shop', cart: 'Cart', backCart: 'Back to cart', browse: 'Browse', newTrending: 'New & trending',
 			topSellers: 'Top sellers', specials: 'Specials', free: 'Free to play', categories: 'Categories',
 			catAction: 'Action', catAdventure: 'Adventure', catIndie: 'Indie', catRpg: 'RPG', catSim: 'Simulation', catStrategy: 'Strategy',
 			activity: 'Activity', profile: 'Profile', friends: 'Friends', groups: 'Groups', explore: 'Explore', discussions: 'Discussions',
@@ -655,14 +655,14 @@
 			back: 'Back to friends', popout: 'Open in chat window', send: 'Send', messageTo: 'Message', typing: 'is typing …',
 			today: 'Today', yesterday: 'Yesterday', olderMessages: 'Load older messages', noMessages: 'No messages yet', gameInvite: 'Game invite',
 			failed: 'Not sent', sticker: 'Sticker',
-			more: 'More', news: 'News', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Content', broadcasts: 'Broadcasts',
+			more: 'More', news: 'News', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Content', broadcasts: 'Broadcasts', support: 'Steam Support',
 			continuePlaying: 'Continue playing', lastPlayed: 'Last played', total: 'in total', play: 'Play', gamePage: 'Game page',
 		},
 		german: {
 			home: 'Startseite', library: 'Bibliothek', store: 'Shop', community: 'Community', downloads: 'Downloads', settings: 'Einstellungen',
 			search: 'Bibliothek und Shop durchsuchen', searchStore: 'Im Shop suchen nach', library_head: 'Bibliothek', none: 'Kein Spiel in deiner Bibliothek gefunden',
 			collections: 'Sammlungen', notInstalled: 'Nicht installiert', storeHead: 'Shop', free: 'Kostenlos', h: 'Std.', min: 'Min.',
-			discover: 'Entdecken', wishlist: 'Wunschliste', points: 'Punkteshop', cart: 'Warenkorb', browse: 'Stöbern', newTrending: 'Neu & angesagt',
+			discover: 'Entdecken', wishlist: 'Wunschliste', points: 'Punkteshop', cart: 'Warenkorb', backCart: 'Zurück zum Warenkorb', browse: 'Stöbern', newTrending: 'Neu & angesagt',
 			topSellers: 'Topseller', specials: 'Angebote', free: 'Kostenlos spielbar', categories: 'Kategorien',
 			catAction: 'Action', catAdventure: 'Abenteuer', catIndie: 'Indie', catRpg: 'Rollenspiel', catSim: 'Simulation', catStrategy: 'Strategie',
 			activity: 'Aktivität', profile: 'Profil', friends: 'Freunde', groups: 'Gruppen', explore: 'Entdecken', discussions: 'Diskussionen',
@@ -672,7 +672,7 @@
 			back: 'Zurück zu den Freunden', popout: 'Im Chatfenster öffnen', send: 'Senden', messageTo: 'Nachricht an', typing: 'schreibt …',
 			today: 'Heute', yesterday: 'Gestern', olderMessages: 'Ältere Nachrichten laden', noMessages: 'Noch keine Nachrichten', gameInvite: 'Spieleinladung',
 			failed: 'Nicht gesendet', sticker: 'Sticker',
-			more: 'Mehr', news: 'Neuigkeiten', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Inhalte', broadcasts: 'Übertragungen',
+			more: 'Mehr', news: 'Neuigkeiten', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Inhalte', broadcasts: 'Übertragungen', support: 'Steam-Support',
 			continuePlaying: 'Weiterspielen', lastPlayed: 'Zuletzt gespielt', total: 'insgesamt', play: 'Spielen', gamePage: 'Spielseite',
 		},
 	};
@@ -719,6 +719,7 @@
 		news: 'M5 5h11v14H6a1 1 0 0 1-1-1zM16 9h3v9a1 1 0 0 1-1 1h-2M8 9h5M8 12h5M8 15h3',
 		deck: 'M6 6.5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 12h.01M16 12h.01M10 12h4',
 		broadcast: 'M5.5 8.5a8 8 0 0 0 0 7M18.5 8.5a8 8 0 0 1 0 7M8.5 10.5a3.5 3.5 0 0 0 0 3M15.5 10.5a3.5 3.5 0 0 1 0 3M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+		lifebuoy: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18',
 	};
 
 	const qs = (sel, root = document) => root.querySelector(sel);
@@ -739,8 +740,10 @@
 		if (r === '/library/home' || r === '/library' || r === '/library/') return 'home';
 		if (r.startsWith('/library')) return 'library';
 		if (r.startsWith('/browser')) {
+			let url = '';
+			try { url = W.MainWindowBrowserManager.m_URL || ''; } catch (e) { /* not ready */ }
 			const tab = selectedTab();
-			webSection = tab === 0 ? 'store' : tab === 2 || tab === 3 ? 'community' : webSection;
+			webSection = url.startsWith('https://help.steampowered.com/') ? 'community' : tab === 0 ? 'store' : tab === 2 || tab === 3 ? 'community' : webSection;
 			return webSection;
 		}
 		if (r.startsWith('/console')) return 'console';
@@ -757,7 +760,7 @@
 	rail.setAttribute('aria-label', 'Graphite');
 	const ITEMS = [
 		{ key: 'home', label: () => T.home, icon: I.home, run: () => go('/library/home') },
-		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(lastLibrary || '/library/collections') },
+		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(libNew() ? '/library/collections' : lastLibrary || '/library/collections') },
 		{ key: 'store', label: () => tabLabel(0) || T.store, icon: I.store, run: () => { webItem.store = 'discover'; steamUrl('steam://store'); } },
 		{ key: 'community', label: () => tabLabel(2) || T.community, icon: I.community, run: () => { webItem.community = 'home'; steamUrl('steam://url/CommunityHome'); } },
 		null,
@@ -789,6 +792,13 @@
 
 	/* --- Title bar: where you are, search ---------------------------------------------- */
 	const crumb = el('div', 'gr-crumb');
+	// checkout pages run no theme scripts (their CSP only allows Valve's own),
+	// so the way back to the cart sits in the title bar, above the page's left edge
+	const backCart = el('button', 'gr-backcart');
+	backCart.type = 'button';
+	backCart.hidden = true;
+	backCart.innerHTML = `${svg('M19 12H5M12 19l-7-7 7-7')}<span>${esc(T.backCart)}</span>`;
+	backCart.addEventListener('click', () => openWeb('https://store.steampowered.com/cart/'));
 	const searchBox = el('div', 'gr-search');
 	searchBox.innerHTML = `<label>${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(T.search)}" placeholder="${esc(T.search)}"><kbd>Ctrl K</kbd></label><div class="gr-search-pop" hidden></div>`;
 	const input = qs('input', searchBox);
@@ -978,13 +988,14 @@
 	side.hidden = true;
 	const S = 'https://store.steampowered.com';
 	const C = 'https://steamcommunity.com';
+	// PIN: a group shown apart, as a special link at the foot of the side navigation
+	const PIN = {};
 	const NAV = {
 		store: [
 			[null, [
 				['discover', T.discover, I.compass, () => steamUrl('steam://store')],
 				['wishlist', T.wishlist, I.heart, () => openWeb(S + '/wishlist/')],
 				['points', T.points, I.diamond, () => openWeb(S + '/points/')],
-				['cart', T.cart, I.cart, () => openWeb(S + '/cart/')],
 			]],
 			[T.browse, [
 				['new', T.newTrending, I.spark, () => openWeb(S + '/explore/new/')],
@@ -1005,6 +1016,9 @@
 				['charts', T.charts, I.chart, () => openWeb(S + '/charts/')],
 				['deck', T.steamDeck, I.deck, () => openWeb(S + '/steamdeck')],
 			]],
+			[PIN, [
+				['cart', T.cart, I.cart, () => openWeb(S + '/cart/')],
+			]],
 		],
 		community: [
 			[null, [
@@ -1023,6 +1037,9 @@
 				['content', T.content, I.image, () => openWeb(C + '/my/screenshots/')],
 				['broadcasts', T.broadcasts, I.broadcast, () => openWeb(C + '/?subsection=broadcasts')],
 			]],
+			[PIN, [
+				['support', T.support, I.lifebuoy, () => openWeb('https://help.steampowered.com/')],
+			]],
 		],
 	};
 	// page address -> side navigation entry (null: a page without one, e.g. a
@@ -1040,6 +1057,8 @@
 		['community', /^\/market/, 'market'], ['community', /subsection=broadcasts/, 'broadcasts'], ['community', /^\/?$/, 'home'],
 	];
 	const navItemFor = url => {
+		if (url.startsWith('https://help.steampowered.com/')) return 'support';
+		if (url.startsWith('https://checkout.steampowered.com/')) return 'cart';
 		const m = url.match(/^https:\/\/(store\.steampowered\.com|steamcommunity\.com)(\/[^#]*)?/);
 		if (!m) return undefined;
 		const sec = m[1].startsWith('store') ? 'store' : 'community';
@@ -1051,9 +1070,12 @@
 		if (sideFor === sec + ':' + webItem[sec]) return;
 		sideFor = sec + ':' + webItem[sec];
 		const title = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
-		side.innerHTML = `<h2>${esc(title)}</h2>` + NAV[sec].map(([head, rows]) =>
-			(head ? `<div class="gr-side-head">${esc(head)}</div>` : '')
-			+ rows.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('')).join('');
+		const rows = list => list.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('');
+		const groups = NAV[sec].filter(([head]) => head !== PIN);
+		const pinned = NAV[sec].filter(([head]) => head === PIN).flatMap(([, list]) => list);
+		side.innerHTML = `<h2>${esc(title)}</h2>`
+			+ groups.map(([head, list]) => (head ? `<div class="gr-side-head">${esc(head)}</div>` : '') + rows(list)).join('')
+			+ (pinned.length ? `<div class="gr-side-foot">${rows(pinned)}</div>` : '');
 	};
 	// The side navigation can be folded away (button next to back / forward, on
 	// store and community pages); the page then takes its room. Remembered.
@@ -1451,6 +1473,8 @@
 
 /* @include shell-home.js */
 
+/* @include shell-libview.js */
+
 	/* --- Library list header: title + number of games (Home lives in the rail) ------------ */
 	const libHead = el('div', 'gr-libhead');
 	const gameCount = () => games().length;
@@ -1475,6 +1499,7 @@
 		if (nav && crumb.isConnected && sideBtn.nextSibling !== crumb) nav.insertBefore(sideBtn, crumb);
 		const drag = qs('.$(DragArea)');
 		if (drag && !searchBox.isConnected) drag.append(searchBox);
+		if (drag && backCart.parentElement !== drag) drag.prepend(backCart);
 	};
 	const DLS = '.$(DownloadStatus@BottomBarContainer)';
 	const PB = '.$(ProgressBar@BottomBarContainer)';
@@ -1511,7 +1536,7 @@
 		let a = '';
 		let b = '';
 		if (sec === 'home') a = T.home;
-		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : r.includes('collection') ? T.collections : ''; }
+		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : libNew() && isLibRoute(r) ? libCrumb(r) : r.includes('collection') ? T.collections : ''; }
 		else if (sec === 'downloads') a = T.downloads;
 		else if (sec === 'store' || sec === 'community') {
 			a = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
@@ -1531,12 +1556,15 @@
 		// store / community pages draw the frame's rounded corners themselves
 		// (shell.js on the page), so the view can fill the frame; other pages
 		// (checkout, help ...) keep a small inset so their square corners stay inside
-		document.documentElement.classList.toggle('gr-web-own', web && (url.startsWith('https://store.steampowered.com/') || url.startsWith('https://steamcommunity.com/')));
+		document.documentElement.classList.toggle('gr-web-own', web && (url.startsWith('https://store.steampowered.com/') || url.startsWith('https://steamcommunity.com/') || url.startsWith('https://help.steampowered.com/')));
 		side.hidden = !web || sideFolded;
 		sideBtn.hidden = !web;
+		backCart.hidden = !(web && url.startsWith('https://checkout.steampowered.com/'));
+		document.documentElement.classList.toggle('gr-backcart-on', !backCart.hidden);
 		if (web) renderSide(sec);
 		renderDock();
 		renderHome(sec);
+		renderLib(r);
 		mountContinue(homeStyle === 'Library' ? sec : '');
 		// downloads ring
 		const p = progress();
@@ -1637,7 +1665,7 @@
 		const loadTimer = setInterval(loadTick, 100);
 		cleanup.push(() => { clearInterval(loadTimer); load.remove(); });
 		cleanup.push(() => {
-			[rail, side, crumb, searchBox, libHead, tip, dock, cont].forEach(n => n.remove());
+			[rail, side, crumb, backCart, searchBox, libHead, tip, dock, cont].forEach(n => n.remove());
 			document.documentElement.classList.remove('gr-shell-web', 'gr-dock-is-open', 'gr-dock-is-mini', 'gr-dock-overlay');
 		});
 	};

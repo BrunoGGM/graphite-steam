@@ -6,7 +6,7 @@
  */
 (() => {
 	const h = location.hostname;
-	if (h !== 'store.steampowered.com' && h !== 'steamcommunity.com') return;
+	if (h !== 'store.steampowered.com' && h !== 'steamcommunity.com' && h !== 'help.steampowered.com') return;
 	window.__graphiteShellPage = true;
 	// In the main window the page sits in Graphite's rounded frame (16px radius,
 	// 1px border), but Steam's browser view is square. So the page paints the
@@ -1045,6 +1045,7 @@
 	window.__graphiteNav = true;
 
 	const host = location.hostname;
+	if (host === 'help.steampowered.com') return;
 	const ready = fn => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
 
 	/* --- Main window: no hover dropdowns on the tabs ------------------------ */
@@ -1336,7 +1337,7 @@
  */
 (() => {
 	const host = location.hostname;
-	if (host === 'steamcommunity.com' || host === 'store.steampowered.com') return;
+	if (host === 'steamcommunity.com' || host === 'store.steampowered.com' || host === 'help.steampowered.com') return;
 	const W = window.opener;
 	if (!W || !W.SteamUIStore || !W.SteamClient) return;
 	// a newer copy (live preview) replaces the running one
@@ -1403,7 +1404,7 @@
 			home: 'Home', library: 'Library', store: 'Store', community: 'Community', downloads: 'Downloads', settings: 'Settings',
 			search: 'Search your library and the store', searchStore: 'Search the store for', library_head: 'Library', none: 'No game in your library',
 			collections: 'Collections', notInstalled: 'Not installed', storeHead: 'Store', free: 'Free', h: 'h', min: 'min',
-			discover: 'Discover', wishlist: 'Wishlist', points: 'Points Shop', cart: 'Cart', browse: 'Browse', newTrending: 'New & trending',
+			discover: 'Discover', wishlist: 'Wishlist', points: 'Points Shop', cart: 'Cart', backCart: 'Back to cart', browse: 'Browse', newTrending: 'New & trending',
 			topSellers: 'Top sellers', specials: 'Specials', free: 'Free to play', categories: 'Categories',
 			catAction: 'Action', catAdventure: 'Adventure', catIndie: 'Indie', catRpg: 'RPG', catSim: 'Simulation', catStrategy: 'Strategy',
 			activity: 'Activity', profile: 'Profile', friends: 'Friends', groups: 'Groups', explore: 'Explore', discussions: 'Discussions',
@@ -1413,14 +1414,14 @@
 			back: 'Back to friends', popout: 'Open in chat window', send: 'Send', messageTo: 'Message', typing: 'is typing …',
 			today: 'Today', yesterday: 'Yesterday', olderMessages: 'Load older messages', noMessages: 'No messages yet', gameInvite: 'Game invite',
 			failed: 'Not sent', sticker: 'Sticker',
-			more: 'More', news: 'News', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Content', broadcasts: 'Broadcasts',
+			more: 'More', news: 'News', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Content', broadcasts: 'Broadcasts', support: 'Steam Support',
 			continuePlaying: 'Continue playing', lastPlayed: 'Last played', total: 'in total', play: 'Play', gamePage: 'Game page',
 		},
 		german: {
 			home: 'Startseite', library: 'Bibliothek', store: 'Shop', community: 'Community', downloads: 'Downloads', settings: 'Einstellungen',
 			search: 'Bibliothek und Shop durchsuchen', searchStore: 'Im Shop suchen nach', library_head: 'Bibliothek', none: 'Kein Spiel in deiner Bibliothek gefunden',
 			collections: 'Sammlungen', notInstalled: 'Nicht installiert', storeHead: 'Shop', free: 'Kostenlos', h: 'Std.', min: 'Min.',
-			discover: 'Entdecken', wishlist: 'Wunschliste', points: 'Punkteshop', cart: 'Warenkorb', browse: 'Stöbern', newTrending: 'Neu & angesagt',
+			discover: 'Entdecken', wishlist: 'Wunschliste', points: 'Punkteshop', cart: 'Warenkorb', backCart: 'Zurück zum Warenkorb', browse: 'Stöbern', newTrending: 'Neu & angesagt',
 			topSellers: 'Topseller', specials: 'Angebote', free: 'Kostenlos spielbar', categories: 'Kategorien',
 			catAction: 'Action', catAdventure: 'Abenteuer', catIndie: 'Indie', catRpg: 'Rollenspiel', catSim: 'Simulation', catStrategy: 'Strategie',
 			activity: 'Aktivität', profile: 'Profil', friends: 'Freunde', groups: 'Gruppen', explore: 'Entdecken', discussions: 'Diskussionen',
@@ -1430,7 +1431,7 @@
 			back: 'Zurück zu den Freunden', popout: 'Im Chatfenster öffnen', send: 'Senden', messageTo: 'Nachricht an', typing: 'schreibt …',
 			today: 'Heute', yesterday: 'Gestern', olderMessages: 'Ältere Nachrichten laden', noMessages: 'Noch keine Nachrichten', gameInvite: 'Spieleinladung',
 			failed: 'Nicht gesendet', sticker: 'Sticker',
-			more: 'Mehr', news: 'Neuigkeiten', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Inhalte', broadcasts: 'Übertragungen',
+			more: 'Mehr', news: 'Neuigkeiten', charts: 'Charts', steamDeck: 'Steam Deck', content: 'Inhalte', broadcasts: 'Übertragungen', support: 'Steam-Support',
 			continuePlaying: 'Weiterspielen', lastPlayed: 'Zuletzt gespielt', total: 'insgesamt', play: 'Spielen', gamePage: 'Spielseite',
 		},
 	};
@@ -1477,6 +1478,7 @@
 		news: 'M5 5h11v14H6a1 1 0 0 1-1-1zM16 9h3v9a1 1 0 0 1-1 1h-2M8 9h5M8 12h5M8 15h3',
 		deck: 'M6 6.5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 12h.01M16 12h.01M10 12h4',
 		broadcast: 'M5.5 8.5a8 8 0 0 0 0 7M18.5 8.5a8 8 0 0 1 0 7M8.5 10.5a3.5 3.5 0 0 0 0 3M15.5 10.5a3.5 3.5 0 0 1 0 3M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+		lifebuoy: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18',
 	};
 
 	const qs = (sel, root = document) => root.querySelector(sel);
@@ -1497,8 +1499,10 @@
 		if (r === '/library/home' || r === '/library' || r === '/library/') return 'home';
 		if (r.startsWith('/library')) return 'library';
 		if (r.startsWith('/browser')) {
+			let url = '';
+			try { url = W.MainWindowBrowserManager.m_URL || ''; } catch (e) { /* not ready */ }
 			const tab = selectedTab();
-			webSection = tab === 0 ? 'store' : tab === 2 || tab === 3 ? 'community' : webSection;
+			webSection = url.startsWith('https://help.steampowered.com/') ? 'community' : tab === 0 ? 'store' : tab === 2 || tab === 3 ? 'community' : webSection;
 			return webSection;
 		}
 		if (r.startsWith('/console')) return 'console';
@@ -1529,10 +1533,11 @@
 			news: '„Neuigkeiten“ ausblenden', newsHint: 'Den Neuigkeiten-Streifen auf der Startseite der Bibliothek.',
 			shelf: '„Regal hinzufügen“ ausblenden', shelfHint: 'Den Button unter den Regalen auf der Startseite der Bibliothek.',
 			home: 'Startseite', homeHint: 'Was „Startseite“ in der Leiste zeigt. Wechselt sofort.',
+			library: 'Bibliotheksansicht', libraryHint: 'Was „Bibliothek“ in der Leiste zeigt. Wechselt sofort.',
 			needs20: 'Nur mit Navigation: Graphite 2.0.', headerIn20: 'Graphite 2.0 hat eine eigene Titelleiste, hier ändert das nichts.', needsLibrary: 'Nur mit Startseite: Bibliothek. Deine Startseite ersetzt Steams Bibliotheks-Startseite.',
 			splash: 'Startbildschirm', splashHint: 'Das Graphite-Logo, während das Hauptfenster lädt.',
 			pending: 'Änderungen werden nach dem Neuladen der Oberfläche aktiv.', reload: 'Jetzt neu laden', restartPending: 'Das neue Layout gilt nach einem Neustart von Steam.', restart: 'Steam neu starten', failed: 'Konnte nicht gespeichert werden.', close: 'Schließen', loading: 'Lädt …',
-			values: { Inter: 'Inter', System: 'System', Steam: 'Steam', Rounded: 'Abgerundet', Sharp: 'Eckig', 'Single row': 'Einzeilig', Classic: 'Klassisch', Clean: 'Clean', 'Graphite 2.0': 'Graphite 2.0', Library: 'Bibliothek' },
+			values: { Inter: 'Inter', System: 'System', Steam: 'Steam', Rounded: 'Abgerundet', Sharp: 'Eckig', 'Single row': 'Einzeilig', Classic: 'Klassisch', Clean: 'Clean', 'Graphite 2.0': 'Graphite 2.0', Library: 'Bibliothek', Grid: 'Raster', Rows: 'Reihen' },
 			colorNames: { '--gr-accent': 'Akzent', '--gr-bg': 'Hintergrund', '--gr-border': 'Linien', '--gr-play': 'Spielen-Button', '--gr-play-text': 'Spielen-Button, Text', '--gr-surface': 'Fläche', '--gr-surface-2': 'Fläche 2', '--gr-surface-3': 'Fläche 3', '--gr-text': 'Text', '--gr-text-2': 'Text, gedämpft', '--gr-text-3': 'Text, leise' },
 			colorHints: { '--gr-accent': 'Auswahl, Links, Hauptbuttons', '--gr-bg': 'Fenster, Titelleiste, Spieleliste', '--gr-border': 'Trennlinien und Rahmen', '--gr-play': 'Hintergrund des Spielen-/Installieren-Buttons', '--gr-play-text': 'Schrift auf dem Spielen-Button', '--gr-surface': 'Inhaltsbereich und Dialoge', '--gr-surface-2': 'Karten, Menüs, Eingabefelder', '--gr-surface-3': 'Hover und Buttons', '--gr-text': 'Überschriften und wichtiger Text', '--gr-text-2': 'Normaler Text', '--gr-text-3': 'Beschriftungen und Hinweise' },
 		} : {
@@ -1545,6 +1550,7 @@
 			news: 'Hide "What\'s New"', newsHint: 'The news shelf on the library home.',
 			shelf: 'Hide "Add shelf"', shelfHint: 'The button under the shelves on the library home.',
 			home: 'Start page', homeHint: 'What Home in the rail shows. Switches right away.',
+			library: 'Library view', libraryHint: 'What Library in the rail shows. Switches right away.',
 			needs20: 'Only with Navigation: Graphite 2.0.', headerIn20: 'Graphite 2.0 has its own title bar, so this changes nothing there.', needsLibrary: 'Only with Start page: Library. Your start page replaces Steam\'s library home.',
 			splash: 'Startup screen', splashHint: 'The Graphite logo while the main window loads.',
 			pending: 'Changes take effect after reloading the UI.', reload: 'Reload now', restartPending: 'The new layout takes effect after restarting Steam.', restart: 'Restart Steam', failed: 'Could not be saved.', close: 'Close', loading: 'Loading …',
@@ -1553,7 +1559,7 @@
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
 			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],
-			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
+			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
 		// reason it does not apply right now (or ''). Such rows are greyed out and
@@ -1561,13 +1567,14 @@
 		const steamHome = v => v.Navigation !== 'Graphite 2.0' || v['Start page'] === 'Library';
 		const REQUIRES = {
 			'Start page': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
+			'Library view': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Startup screen': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			Header: v => (v.Navigation === 'Graphite 2.0' ? G.headerIn20 : ''),
 			"Hide What's New": v => (steamHome(v) ? '' : G.needsLibrary),
 			'Hide Add shelf': v => (steamHome(v) ? '' : G.needsLibrary),
 		};
 		// order of the choices as shown (2.0 first)
-		const ORDER = { Navigation: ['Graphite 2.0', 'Clean', 'Classic'], 'Start page': ['Cockpit', 'Spotlight', 'Bento', 'Library'] };
+		const ORDER = { Navigation: ['Graphite 2.0', 'Clean', 'Classic'], 'Start page': ['Cockpit', 'Spotlight', 'Bento', 'Library'], 'Library view': ['Split', 'Grid', 'Rows', 'Steam'] };
 		const PRESETS = ['#8fa8ff', '#6cc6ff', '#5eead4', '#8fd16a', '#ffc46b', '#ff9a6c', '#ff7a90', '#f08fd8', '#b79cff', '#ececf0'];
 
 		const api = (m, args = []) => W.Millennium.callServerMethod('core', m, args).then(r => (typeof r === 'string' ? JSON.parse(r) : r));
@@ -1617,7 +1624,7 @@
 				if (r && r.success === false) throw new Error('failed');
 				// shell.js applies what it can right away (the start page)
 				window.dispatchEvent(new CustomEvent('graphite-condition', { detail: { name, value } }));
-				if (name === 'Start page') return;
+				if (name === 'Start page' || name === 'Library view') return;
 				// A new layout also changes the scripts of the store and community
 				// pages, which only a Steam restart reloads; the rest needs a UI reload.
 				if (name === 'Navigation') restart = true;
@@ -1817,7 +1824,7 @@
 	rail.setAttribute('aria-label', 'Graphite');
 	const ITEMS = [
 		{ key: 'home', label: () => T.home, icon: I.home, run: () => go('/library/home') },
-		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(lastLibrary || '/library/collections') },
+		{ key: 'library', label: () => tabLabel(1) || T.library, icon: I.library, run: () => go(libNew() ? '/library/collections' : lastLibrary || '/library/collections') },
 		{ key: 'store', label: () => tabLabel(0) || T.store, icon: I.store, run: () => { webItem.store = 'discover'; steamUrl('steam://store'); } },
 		{ key: 'community', label: () => tabLabel(2) || T.community, icon: I.community, run: () => { webItem.community = 'home'; steamUrl('steam://url/CommunityHome'); } },
 		null,
@@ -1849,6 +1856,13 @@
 
 	/* --- Title bar: where you are, search ---------------------------------------------- */
 	const crumb = el('div', 'gr-crumb');
+	// checkout pages run no theme scripts (their CSP only allows Valve's own),
+	// so the way back to the cart sits in the title bar, above the page's left edge
+	const backCart = el('button', 'gr-backcart');
+	backCart.type = 'button';
+	backCart.hidden = true;
+	backCart.innerHTML = `${svg('M19 12H5M12 19l-7-7 7-7')}<span>${esc(T.backCart)}</span>`;
+	backCart.addEventListener('click', () => openWeb('https://store.steampowered.com/cart/'));
 	const searchBox = el('div', 'gr-search');
 	searchBox.innerHTML = `<label>${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(T.search)}" placeholder="${esc(T.search)}"><kbd>Ctrl K</kbd></label><div class="gr-search-pop" hidden></div>`;
 	const input = qs('input', searchBox);
@@ -2038,13 +2052,14 @@
 	side.hidden = true;
 	const S = 'https://store.steampowered.com';
 	const C = 'https://steamcommunity.com';
+	// PIN: a group shown apart, as a special link at the foot of the side navigation
+	const PIN = {};
 	const NAV = {
 		store: [
 			[null, [
 				['discover', T.discover, I.compass, () => steamUrl('steam://store')],
 				['wishlist', T.wishlist, I.heart, () => openWeb(S + '/wishlist/')],
 				['points', T.points, I.diamond, () => openWeb(S + '/points/')],
-				['cart', T.cart, I.cart, () => openWeb(S + '/cart/')],
 			]],
 			[T.browse, [
 				['new', T.newTrending, I.spark, () => openWeb(S + '/explore/new/')],
@@ -2065,6 +2080,9 @@
 				['charts', T.charts, I.chart, () => openWeb(S + '/charts/')],
 				['deck', T.steamDeck, I.deck, () => openWeb(S + '/steamdeck')],
 			]],
+			[PIN, [
+				['cart', T.cart, I.cart, () => openWeb(S + '/cart/')],
+			]],
 		],
 		community: [
 			[null, [
@@ -2083,6 +2101,9 @@
 				['content', T.content, I.image, () => openWeb(C + '/my/screenshots/')],
 				['broadcasts', T.broadcasts, I.broadcast, () => openWeb(C + '/?subsection=broadcasts')],
 			]],
+			[PIN, [
+				['support', T.support, I.lifebuoy, () => openWeb('https://help.steampowered.com/')],
+			]],
 		],
 	};
 	// page address -> side navigation entry (null: a page without one, e.g. a
@@ -2100,6 +2121,8 @@
 		['community', /^\/market/, 'market'], ['community', /subsection=broadcasts/, 'broadcasts'], ['community', /^\/?$/, 'home'],
 	];
 	const navItemFor = url => {
+		if (url.startsWith('https://help.steampowered.com/')) return 'support';
+		if (url.startsWith('https://checkout.steampowered.com/')) return 'cart';
 		const m = url.match(/^https:\/\/(store\.steampowered\.com|steamcommunity\.com)(\/[^#]*)?/);
 		if (!m) return undefined;
 		const sec = m[1].startsWith('store') ? 'store' : 'community';
@@ -2111,9 +2134,12 @@
 		if (sideFor === sec + ':' + webItem[sec]) return;
 		sideFor = sec + ':' + webItem[sec];
 		const title = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
-		side.innerHTML = `<h2>${esc(title)}</h2>` + NAV[sec].map(([head, rows]) =>
-			(head ? `<div class="gr-side-head">${esc(head)}</div>` : '')
-			+ rows.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('')).join('');
+		const rows = list => list.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('');
+		const groups = NAV[sec].filter(([head]) => head !== PIN);
+		const pinned = NAV[sec].filter(([head]) => head === PIN).flatMap(([, list]) => list);
+		side.innerHTML = `<h2>${esc(title)}</h2>`
+			+ groups.map(([head, list]) => (head ? `<div class="gr-side-head">${esc(head)}</div>` : '') + rows(list)).join('')
+			+ (pinned.length ? `<div class="gr-side-foot">${rows(pinned)}</div>` : '');
 	};
 	// The side navigation can be folded away (button next to back / forward, on
 	// store and community pages); the page then takes its room. Remembered.
@@ -2764,6 +2790,391 @@
 	})();
 
 
+	/* --- Library views ---------------------------------------------------------------------
+	 * Option "Library view" (Graphite 2.0): Library in the rail opens a page of
+	 * its own over the content area instead of Steam's game list and collections:
+	 * - Split (default): a slim, searchable list on the left, a large preview of
+	 *   the selected game on the right (art, Play, playtime, friends playing it,
+	 *   its collections). Arrow keys move through the list, Enter opens the game.
+	 * - Grid: every cover at a glance, Play and playtime on hover.
+	 * - Rows: one row per collection, like a streaming app; a search or a filter
+	 *   turns it into one grid of results.
+	 * - Steam: Steam's own library view.
+	 * All three share search, filters (all, installed, every collection) and the
+	 * sort order, remembered across restarts. Clicking a game opens Steam's real
+	 * game page, which then takes the full width (Steam's game list is hidden).
+	 * Collection links (/library/collection/<id>) open the view filtered.
+	 * (Included into shell.js after shell-home.js: uses its helpers.)
+	 */
+	const LIB_STYLES = ['Split', 'Grid', 'Rows', 'Steam'];
+	let libStyle = null; // until Millennium says which one is set
+	const LS = steamLang === 'german' ? {
+		search: 'Bibliothek durchsuchen', all: 'Alle', installed: 'Installiert', notInstalled: 'Nicht installiert', never: 'Noch nie gespielt',
+		games: n => n + (n === 1 ? ' Spiel' : ' Spiele'), sort: 'Sortieren', sRecent: 'Zuletzt gespielt', sName: 'Name', sPlaytime: 'Spielzeit', sSize: 'Größe',
+		install: 'Installieren', store: 'Shop-Seite', playtime: 'Spielzeit', twoWeeks: 'Letzte zwei Wochen', status: 'Auf diesem PC',
+		friendsNow: 'Freunde spielen gerade', nobody: 'Gerade spielt es niemand.', collections: 'Sammlungen', noColl: 'In keiner Sammlung.',
+		recent: 'Kürzlich gespielt', allGames: 'Alle Spiele', seeAll: 'Alle anzeigen', nothing: 'Nichts gefunden.', prev: 'Zurück', next: 'Weiter',
+		achievements: 'Erfolge', noAch: 'Keine Erfolge.', latest: 'Zuletzt freigeschaltet', nextUp: 'Als Nächstes', ofPlayers: p => p + ' % der Spieler haben ihn', allDone: 'Alle freigeschaltet.',
+		lastPlayedOn: 'Zuletzt gespielt', since: 'In der Bibliothek seit', dlc: 'DLC', updated: 'Aktualisiert', cloud: 'Steam Cloud', cloudOn: 'An', cloudOff: 'Aus', cloudNone: 'Nicht unterstützt',
+		about: 'Über das Spiel', developer: 'Entwickler', publisher: 'Publisher', series: 'Reihe', reviews: 'Bewertungen', deck: 'Steam Deck', metacritic: 'Metacritic',
+		deckCat: ['Unbekannt', 'Nicht unterstützt', 'Spielbar', 'Verifiziert'],
+		reviewCat: ['', 'Äußerst negativ', 'Sehr negativ', 'Negativ', 'Größtenteils negativ', 'Ausgeglichen', 'Größtenteils positiv', 'Positiv', 'Sehr positiv', 'Äußerst positiv'],
+	} : {
+		search: 'Search your library', all: 'All', installed: 'Installed', notInstalled: 'Not installed', never: 'Never played',
+		games: n => n + (n === 1 ? ' game' : ' games'), sort: 'Sort', sRecent: 'Recently played', sName: 'Name', sPlaytime: 'Playtime', sSize: 'Size on disk',
+		install: 'Install', store: 'Store page', playtime: 'Playtime', twoWeeks: 'Last two weeks', status: 'On this PC',
+		friendsNow: 'Friends playing now', nobody: 'Nobody is playing it right now.', collections: 'Collections', noColl: 'Not in any collection.',
+		recent: 'Recently played', allGames: 'All games', seeAll: 'See all', nothing: 'Nothing found.', prev: 'Back', next: 'More',
+		achievements: 'Achievements', noAch: 'No achievements.', latest: 'Latest unlocked', nextUp: 'Next up', ofPlayers: p => p + ' % of players have it', allDone: 'All unlocked.',
+		lastPlayedOn: 'Last played', since: 'In your library since', dlc: 'DLC', updated: 'Updated', cloud: 'Steam Cloud', cloudOn: 'On', cloudOff: 'Off', cloudNone: 'Not supported',
+		about: 'About', developer: 'Developer', publisher: 'Publisher', series: 'Series', reviews: 'Reviews', deck: 'Steam Deck', metacritic: 'Metacritic',
+		deckCat: ['Unknown', 'Unsupported', 'Playable', 'Verified'],
+		reviewCat: ['', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive'],
+	};
+	const SORTS = [['recent', LS.sRecent], ['name', LS.sName], ['playtime', LS.sPlaytime], ['size', LS.sSize]];
+	const libState = Object.assign({ filter: 'all', sort: 'recent' }, pref('lib', {}));
+	const saveLib = () => savePref('lib', { filter: libState.filter, sort: libState.sort });
+	let libQuery = '';
+	let libRouteFilter = null; // a collection opened through /library/collection/<id>
+	let libSel = 0;
+	const isLibRoute = r => r === '/library/collections' || r.startsWith('/library/collection/');
+	const libNew = () => !!libStyle && libStyle !== 'Steam';
+
+	// data
+	const userColls = () => {
+		try { return [...W.collectionStore.userCollections].filter(c => c && c.m_strId !== 'uncategorized' && c.m_strId !== 'hidden' && !/^type-/.test(c.m_strId)); } catch (e) { return []; }
+	};
+	const collName = c => c.displayName || c.m_strName || c.m_strId;
+	const collIds = new WeakMap();
+	const collHas = (c, id) => {
+		if (c.m_setApps && typeof c.m_setApps.has === 'function') return c.m_setApps.has(id);
+		let s = collIds.get(c);
+		if (!s) { s = new Set((c.allApps || c.m_rgApps || []).map(a => (typeof a === 'number' ? a : a.appid))); collIds.set(c, s); }
+		return s.has(id);
+	};
+	const nameOf = a => String(a.sort_as || a.display_name || '').toLowerCase();
+	const byName = (a, b) => nameOf(a).localeCompare(nameOf(b));
+	const sizeOf = a => (a.installed ? Number(a.size_on_disk) || 0 : 0);
+	const sortGames = (list, s) => list.slice().sort(
+		s === 'name' ? byName
+			: s === 'playtime' ? (a, b) => (b.minutes_playtime_forever || 0) - (a.minutes_playtime_forever || 0) || byName(a, b)
+				: s === 'size' ? (a, b) => sizeOf(b) - sizeOf(a) || byName(a, b)
+					: (a, b) => (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0) || byName(a, b));
+	const libFilter = () => libRouteFilter || libState.filter;
+	const filterGames = (list, f) => {
+		if (f === 'installed') return list.filter(a => a.installed);
+		if (f.startsWith('c:')) { const c = userColls().find(x => x.m_strId === f.slice(2)); return c ? list.filter(a => collHas(c, a.appid)) : list; }
+		return list;
+	};
+	const libList = () => {
+		let list = filterGames(games(), libFilter());
+		const q = libQuery.trim().toLowerCase();
+		if (q) list = list.filter(a => String(a.display_name || '').toLowerCase().includes(q));
+		return sortGames(list, libState.sort);
+	};
+	const filterLabel = f => {
+		if (f === 'installed') return LS.installed;
+		if (f.startsWith('c:')) { const c = userColls().find(x => x.m_strId === f.slice(2)); return c ? collName(c) : ''; }
+		return LS.all;
+	};
+	const bytes = n => {
+		n = Number(n) || 0;
+		if (!n) return '';
+		const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+		let i = 0;
+		while (n >= 1024 && i < 4) { n /= 1024; i++; }
+		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', steamLang === 'german' ? ',' : '.') + ' ' + u[i];
+	};
+	const friendsIn = id => {
+		try {
+			return friendStore().all_friends.filter(f => f.persona && f.persona.m_unGamePlayedAppID === id).map(friendView);
+		} catch (e) { return []; }
+	};
+	// More about a game from Steam's app details store (what its game page uses):
+	// asked once per game when it is selected, then read from Steam's cache.
+	const detailState = new Map();
+	const ADS = () => W.appDetailsStore;
+	const loadDetails = id => {
+		if (!id || detailState.has(id) || !ADS()) return;
+		detailState.set(id, 'loading');
+		const calls = ['RequestAppDetails', 'RequestAchievements', 'RequestDescriptionsData', 'RequestAssociationData']
+			.map(m => { try { return Promise.resolve(ADS()[m](id)).catch(() => 0); } catch (e) { return Promise.resolve(0); } });
+		Promise.race([Promise.all(calls), new Promise(r => setTimeout(r, 4000))]).then(() => {
+			detailState.set(id, 'done');
+			keys.preview = '';
+			if (!lib.hidden) paintLib();
+		});
+	};
+	// Achievements (and live updates) come in once something registers for the
+	// game, as Steam's own game page does: the selected game is registered,
+	// the previous one released.
+	let detailHandle = null;
+	let detailFor = 0;
+	const watchDetails = id => {
+		if (id === detailFor) return;
+		if (detailHandle) { try { detailHandle.unregister(); } catch (e) { /* gone */ } detailHandle = null; }
+		detailFor = id;
+		if (!id || !ADS() || typeof ADS().RegisterForAppData !== 'function') return;
+		try { detailHandle = ADS().RegisterForAppData(id, () => { keys.preview = ''; if (!lib.hidden) paintLib(); }); } catch (e) { detailHandle = null; }
+	};
+	cleanup.push(() => watchDetails(0));
+	const detailsOf = id => {
+		const g = m => { try { return (ADS() && ADS()[m](id)) || null; } catch (e) { return null; } };
+		return { app: g('GetAppDetails'), ach: g('GetAchievements'), desc: g('GetDescriptions'), assoc: g('GetAssociations') };
+	};
+	const dateOf = ts => { try { return ts ? new Date(ts * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) : ''; } catch (e) { return ''; } };
+	const metaOf = a => (!a.installed ? LS.notInstalled : a.rt_last_time_played ? ago(a.rt_last_time_played) : LS.never)
+		+ (a.minutes_playtime_forever ? ' · ' + hours(a.minutes_playtime_forever) : '');
+
+	// pieces
+	const DL_SVG = svg(I.downloads, 2);
+	const playBtn = (a, cls) => `<button type="button" class="${cls}" data-act="play" data-id="${a.appid}">${a.installed ? PLAY_SVG : DL_SVG}${esc(a.installed ? T.play : LS.install)}</button>`;
+	const tools = () => `<div class="gr-lib-tools">
+		<label class="gr-lib-search">${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(LS.search)}" placeholder="${esc(LS.search)}"></label>
+		<div class="gr-lib-chips"></div>
+		<div class="gr-lib-sortrow"><span class="gr-lib-count"></span><div class="gr-lib-sortwrap"><button type="button" class="gr-lib-sort" data-act="sortmenu" aria-haspopup="menu"></button><div class="gr-lib-menu" role="menu" hidden></div></div></div>
+	</div>`;
+	const chipsHtml = () => {
+		const g = games();
+		const f = libFilter();
+		const chips = [['all', LS.all, g.length], ['installed', LS.installed, g.filter(a => a.installed).length]]
+			.concat(userColls().map(c => ['c:' + c.m_strId, collName(c), filterGames(g, 'c:' + c.m_strId).length]).filter(c => c[2]));
+		return chips.map(([k, label, n]) => `<button type="button" class="gr-lib-chip${k === f ? ' gr-on' : ''}" data-act="filter" data-f="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('');
+	};
+	const rowHtml = a => `<button type="button" class="gr-lib-row${a.appid === libSel ? ' gr-on' : ''}${a.installed ? '' : ' gr-off'}" data-act="select" data-id="${a.appid}" role="option" aria-selected="${a.appid === libSel}">`
+		+ `<img alt="" loading="lazy" ${iconAttrs(a)}><span><b>${esc(a.display_name)}</b><small>${esc(metaOf(a))}</small></span></button>`;
+	// the cover opens the game page, the button on it (shown on hover) plays
+	const coverHtml = a => `<div class="gr-lib-cover${a.installed ? '' : ' gr-off'}">`
+		+ `<div class="gr-lib-coverart" role="button" tabindex="0" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
+		+ `<span class="gr-hm-cap-art" data-name="${esc(a.display_name)}"><img alt="" loading="lazy" ${artAttrs(a, 'capsule')}></span>`
+		+ `<button type="button" class="gr-lib-coverplay" data-act="play" data-id="${a.appid}" aria-label="${esc(a.installed ? T.play : LS.install)}" title="${esc(a.installed ? T.play : LS.install)}">${a.installed ? PLAY_SVG : DL_SVG}</button></div>`
+		+ `<b>${esc(a.display_name)}</b><small>${esc(metaOf(a))}</small></div>`;
+	const tileHtml = a => `<button type="button" class="gr-lib-tile${a.installed ? '' : ' gr-off'}" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
+		+ `<span class="gr-hm-tile-art" data-name="${esc(a.display_name)}"><img alt="" loading="lazy" ${artAttrs(a, 'header')}></span><b>${esc(a.display_name)}</b></button>`;
+	const fact = (label, value) => (value ? `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>` : '');
+	const previewHtml = a => {
+		if (!a) return `<p class="gr-hm-muted gr-lib-none">${esc(LS.nothing)}</p>`;
+		const d = detailsOf(a.appid);
+		const played = a.rt_last_time_played ? T.lastPlayed + ' ' + ago(a.rt_last_time_played) : LS.never;
+		const total = a.minutes_playtime_forever ? hours(a.minutes_playtime_forever) + ' ' + T.total : '';
+		const snippet = d.desc && d.desc.strSnippet;
+		const colls = userColls().filter(c => collHas(c, a.appid));
+		const fr = friendsIn(a.appid);
+		// achievements: progress, the latest ones unlocked, the most common one still to get
+		const ach = d.ach;
+		let achCard = '';
+		if (ach && ach.nTotal) {
+			const pct = Math.round((ach.nAchieved / ach.nTotal) * 100);
+			const done = [...(ach.vecHighlight || [])].filter(x => x.bAchieved).sort((x, y) => (y.rtUnlocked || 0) - (x.rtUnlocked || 0)).slice(0, 6);
+			const next = [...(ach.vecUnachieved || [])].sort((x, y) => (y.flAchieved || 0) - (x.flAchieved || 0))[0];
+			achCard = `<h2>${esc(LS.achievements)}<span>${ach.nAchieved} / ${ach.nTotal}</span></h2>`
+				+ `<div class="gr-lib-progress"><span class="gr-hm-bar"><i style="width:${pct}%"></i></span><b>${pct} %</b></div>`
+				+ (done.length ? `<small class="gr-hm-sub">${esc(LS.latest)}</small><div class="gr-lib-achs">${done.map(x => `<img src="${esc(x.strImage)}" alt="" title="${esc(x.strName + (x.strDescription ? ' – ' + x.strDescription : ''))}">`).join('')}</div>` : '')
+				+ (next ? `<small class="gr-hm-sub">${esc(LS.nextUp)}</small><div class="gr-lib-next"><img src="${esc(next.strImage)}" alt=""><span><b>${esc(next.strName)}</b>${next.strDescription ? `<small>${esc(next.strDescription)}</small>` : ''}`
+					+ `<small>${esc(LS.ofPlayers((Math.round(next.flAchieved * 10) / 10).toLocaleString(locale)))}</small></span></div>` : ach.nAchieved >= ach.nTotal ? `<p class="gr-hm-muted">${esc(LS.allDone)}</p>` : '');
+		} else achCard = `<h2>${esc(LS.achievements)}</h2><p class="gr-hm-muted">${esc(detailState.get(a.appid) === 'loading' ? '…' : LS.noAch)}</p>`;
+		// on this PC
+		const app = d.app;
+		const size = a.installed ? bytes((app && app.lDiskUsageBytes) || a.size_on_disk) : '';
+		const cloud = app ? (app.bCloudAvailable ? (app.bCloudEnabledForApp && app.bCloudEnabledForAccount ? LS.cloudOn : LS.cloudOff) : LS.cloudNone) : '';
+		// about
+		const as = d.assoc || {};
+		const names = l => (l || []).map(x => esc(x.strName)).join(', ');
+		const review = a.review_score_with_bombs ? `${esc(LS.reviewCat[a.review_score_with_bombs] || '')}${a.review_percentage_with_bombs ? ' · ' + a.review_percentage_with_bombs + ' %' : ''}` : '';
+		const deck = a.app_type === 1073741824 ? '' : esc(LS.deckCat[a.steam_deck_compat_category || 0] || '');
+		const facts = fact(LS.developer, names(as.rgDevelopers)) + fact(LS.publisher, names(as.rgPublishers)) + fact(LS.series, names(as.rgFranchises))
+			+ fact(LS.reviews, review) + fact(LS.deck, deck) + fact(LS.metacritic, a.metacritic_score ? String(a.metacritic_score) : '');
+		return `<div class="gr-lib-hero"><img class="gr-hm-art" alt="" ${artAttrs(a, 'hero')}>`
+			+ `<div class="gr-lib-herobody"><img class="gr-continue-logo" alt="" data-name="${esc(a.display_name)}" ${artAttrs(a, 'logo')}>`
+			+ (snippet ? `<p class="gr-lib-snippet">${esc(snippet)}</p>` : '')
+			+ `<span class="gr-continue-meta">${esc([played, total].filter(Boolean).join(' · '))}</span>`
+			+ `<div class="gr-continue-actions">${playBtn(a, 'gr-continue-play')}<button type="button" class="gr-continue-open" data-act="app" data-id="${a.appid}">${esc(T.gamePage)}</button>`
+			+ (a.app_type === 1073741824 ? '' : `<button type="button" class="gr-continue-open" data-act="store" data-id="${a.appid}">${esc(LS.store)}</button>`) + '</div></div></div>'
+			+ '<div class="gr-lib-cards">'
+			+ `<section class="gr-hm-card gr-lib-ach">${achCard}</section>`
+			+ `<section class="gr-hm-card"><h2>${esc(LS.playtime)}</h2><strong class="gr-lib-big">${esc(hours(a.minutes_playtime_forever) || '0 ' + T.h)}</strong>`
+			+ `<dl class="gr-lib-facts">${fact(LS.twoWeeks, esc(hours(a.minutes_playtime_last_two_weeks) || '0 ' + T.h))}${fact(LS.lastPlayedOn, esc(a.rt_last_time_played ? dateOf(a.rt_last_time_played) : LS.never))}${fact(LS.since, esc(dateOf((app && app.rtPurchased) || a.rt_purchased_time)))}</dl></section>`
+			+ `<section class="gr-hm-card"><h2>${esc(LS.status)}</h2><strong class="gr-lib-big">${esc(size || (a.installed ? LS.installed : LS.notInstalled))}</strong>`
+			+ `<dl class="gr-lib-facts">${fact(LS.dlc, app && app.lDlcUsageBytes ? esc(bytes(app.lDlcUsageBytes)) : '')}${fact(LS.updated, a.installed && app && app.rtLastUpdated ? esc(dateOf(app.rtLastUpdated)) : '')}${fact(LS.cloud, esc(cloud))}</dl></section>`
+			+ (facts ? `<section class="gr-hm-card gr-lib-about"><h2>${esc(LS.about)}</h2><dl class="gr-lib-facts gr-lib-facts2">${facts}</dl></section>` : '')
+			+ `<section class="gr-hm-card"><h2>${esc(LS.friendsNow)}${fr.length ? `<span>${fr.length}</span>` : ''}</h2>`
+			+ (fr.length ? `<div class="gr-hm-list">${fr.slice(0, 3).map(v => `<button type="button" class="gr-hm-friend" data-act="chat" data-id="${v.id}">${avatarHtml(v, 28)}<span><b>${esc(v.name)}</b></span></button>`).join('')}</div>` : `<p class="gr-hm-muted">${esc(LS.nobody)}</p>`)
+			+ `<small class="gr-hm-sub">${esc(LS.collections)}</small>`
+			+ (colls.length ? `<div class="gr-lib-tags">${colls.map(c => `<button type="button" class="gr-lib-chip" data-act="filter" data-f="c:${esc(c.m_strId)}">${esc(collName(c))}</button>`).join('')}</div>` : `<p class="gr-hm-muted">${esc(LS.noColl)}</p>`)
+			+ '</section></div>';
+	};
+	const rowsHtml = () => {
+		const g = games();
+		const rows = [];
+		const recent = sortGames(g.filter(a => a.rt_last_time_played), 'recent').slice(0, 24);
+		if (recent.length) rows.push([null, LS.recent, recent]);
+		rows.push(['installed', LS.installed, sortGames(g.filter(a => a.installed), libState.sort)]);
+		for (const c of userColls()) {
+			const l = sortGames(filterGames(g, 'c:' + c.m_strId), libState.sort);
+			if (l.length) rows.push(['c:' + c.m_strId, collName(c), l]);
+		}
+		rows.push(['all', LS.allGames, sortGames(g, libState.sort)]);
+		return rows.filter(r => r[2].length).map(([key, title, list]) => `<section class="gr-lib-shelf">`
+			+ `<header><h2>${esc(title)}<small>${list.length}</small></h2>`
+			+ (key && key !== 'all' && list.length > 24 ? `<button type="button" class="gr-lib-more" data-act="filter" data-f="${esc(key)}">${esc(LS.seeAll)}</button>` : '')
+			+ `<button type="button" class="gr-lib-arrow" data-act="scroll" data-dir="-1" aria-label="${esc(LS.prev)}">${svg('m15 18-6-6 6-6')}</button>`
+			+ `<button type="button" class="gr-lib-arrow" data-act="scroll" data-dir="1" aria-label="${esc(LS.next)}">${svg('m9 18 6-6-6-6')}</button></header>`
+			+ `<div class="gr-lib-strip">${list.slice(0, 24).map(tileHtml).join('')}</div></section>`).join('');
+	};
+
+	// the page
+	const lib = el('div', 'gr-lib');
+	lib.hidden = true;
+	lib.addEventListener('error', onArtError, true);
+	cleanup.push(() => lib.remove());
+	let libBuilt = '';
+	const keys = { chips: '', list: '', preview: '' };
+	const buildLib = () => {
+		if (libBuilt === libStyle) return;
+		libBuilt = libStyle;
+		keys.chips = keys.list = keys.preview = '';
+		lib.className = 'gr-lib gr-lib-' + libStyle.toLowerCase();
+		lib.innerHTML = libStyle === 'Split'
+			? `<aside class="gr-lib-side">${tools()}<div class="gr-lib-list" role="listbox"></div></aside><section class="gr-lib-preview"></section>`
+			: `<div class="gr-lib-in">${tools()}<div class="gr-lib-body"></div></div>`;
+		const input = qs('.gr-lib-search input', lib);
+		input.value = libQuery;
+		input.addEventListener('input', () => { libQuery = input.value; paintLib(); });
+	};
+	const paintLib = () => {
+		const list = libList();
+		if (!list.some(a => a.appid === libSel)) libSel = list.length ? list[0].appid : 0;
+		const chipKey = libFilter() + '|' + games().length + '|' + userColls().map(c => c.m_strId + ':' + collName(c)).join(',');
+		if (chipKey !== keys.chips) { keys.chips = chipKey; qs('.gr-lib-chips', lib).innerHTML = chipsHtml(); }
+		qs('.gr-lib-count', lib).textContent = LS.games(list.length);
+		const sb = qs('.gr-lib-sort', lib);
+		const sl = (SORTS.find(s => s[0] === libState.sort) || SORTS[0])[1];
+		if (sb.dataset.s !== libState.sort) { sb.dataset.s = libState.sort; sb.innerHTML = `${esc(sl)}${svg(I.chevron, 2.2)}`; }
+		const sig = list.map(a => [a.appid, a.installed ? 1 : 0, a.rt_last_time_played || 0, a.minutes_playtime_forever || 0].join(':')).join(',');
+		const rowsMode = libStyle === 'Rows' && libFilter() === 'all' && !libQuery.trim();
+		const listKey = libStyle + '|' + rowsMode + '|' + libState.sort + '|' + sig;
+		if (libStyle === 'Split') {
+			const box = qs('.gr-lib-list', lib);
+			if (listKey !== keys.list) {
+				keys.list = listKey;
+				const top = box.scrollTop;
+				box.innerHTML = list.length ? list.map(rowHtml).join('') : `<p class="gr-hm-muted gr-lib-none">${esc(LS.nothing)}</p>`;
+				box.scrollTop = top;
+			}
+			for (const r of box.querySelectorAll('.gr-lib-row')) { const on = Number(r.dataset.id) === libSel; r.classList.toggle('gr-on', on); r.setAttribute('aria-selected', String(on)); }
+			const a = list.find(x => x.appid === libSel) || null;
+			if (a) loadDetails(a.appid);
+			watchDetails(a ? a.appid : 0);
+			const fr = a ? friendsIn(a.appid).map(v => v.id + v.avatar).join(',') : '';
+			const pKey = a ? [a.appid, a.installed ? 1 : 0, a.rt_last_time_played, a.minutes_playtime_forever, a.minutes_playtime_last_two_weeks, a.size_on_disk, fr, userColls().filter(c => collHas(c, a.appid)).map(c => c.m_strId).join(','), detailState.get(a.appid), (() => { const x = detailsOf(a.appid).ach; return x ? x.nAchieved + '/' + x.nTotal : ''; })(), new Date().getHours()].join('|') : 'none';
+			if (pKey !== keys.preview) { keys.preview = pKey; qs('.gr-lib-preview', lib).innerHTML = previewHtml(a); }
+		} else if (listKey !== keys.list) {
+			keys.list = listKey;
+			const body = qs('.gr-lib-body', lib);
+			const top = body.scrollTop;
+			body.innerHTML = rowsMode ? rowsHtml() : list.length ? `<div class="gr-lib-covers">${list.map(coverHtml).join('')}</div>` : `<p class="gr-hm-muted gr-lib-none">${esc(LS.nothing)}</p>`;
+			body.scrollTop = top;
+		}
+	};
+	const setFilter = f => {
+		libState.filter = f;
+		saveLib();
+		if (libRouteFilter) { libRouteFilter = null; if (route().startsWith('/library/collection/')) go('/library/collections'); }
+		paintLib();
+		try { update(); } catch (e) { /* crumb follows with the next update */ }
+	};
+	const menu = () => qs('.gr-lib-menu', lib);
+	const closeMenu = () => { const m = menu(); if (m) m.hidden = true; };
+	lib.addEventListener('click', e => {
+		const t = e.target.closest('[data-act]');
+		if (!t || !lib.contains(t)) { if (!e.target.closest('.gr-lib-sortwrap')) closeMenu(); return; }
+		const id = Number(t.dataset.id);
+		const act = t.dataset.act;
+		if (act !== 'sortmenu' && act !== 'sort') closeMenu();
+		if (act === 'select') { libSel = id; paintLib(); }
+		else if (act === 'app') go('/library/app/' + id);
+		else if (act === 'play') playApp(id);
+		else if (act === 'store') openWeb('https://store.steampowered.com/app/' + id + '/');
+		else if (act === 'chat') { if (dockMode === 'mini') setDock('open'); openChat(id); }
+		else if (act === 'filter') setFilter(t.dataset.f);
+		else if (act === 'sortmenu') {
+			const m = menu();
+			m.innerHTML = SORTS.map(([k, label]) => `<button type="button" role="menuitemradio" aria-checked="${k === libState.sort}" class="${k === libState.sort ? 'gr-on' : ''}" data-act="sort" data-s="${k}">${esc(label)}</button>`).join('');
+			m.hidden = !m.hidden;
+		} else if (act === 'sort') { libState.sort = t.dataset.s; saveLib(); closeMenu(); paintLib(); }
+		else if (act === 'scroll') {
+			const strip = t.closest('.gr-lib-shelf').querySelector('.gr-lib-strip');
+			strip.scrollBy({ left: Number(t.dataset.dir) * strip.clientWidth * 0.85, behavior: 'smooth' });
+		}
+	});
+	lib.addEventListener('dblclick', e => {
+		const row = e.target.closest('.gr-lib-row');
+		if (row) go('/library/app/' + row.dataset.id);
+	});
+	// Split: arrow keys move through the list, Enter opens the game, Escape clears the search
+	const onLibKey = e => {
+		if (lib.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+		const inSearch = e.target && e.target.closest && e.target.closest('.gr-lib-search');
+		if (e.key === 'Escape' && inSearch && libQuery) { e.target.value = ''; libQuery = ''; paintLib(); return; }
+		const cover = e.key === 'Enter' && e.target && e.target.closest && e.target.closest('.gr-lib-coverart');
+		if (cover && !e.target.closest('.gr-lib-coverplay')) { e.preventDefault(); go('/library/app/' + cover.dataset.id); return; }
+		if (libStyle !== 'Split') return;
+		if (e.target && e.target.closest && e.target.closest('input, textarea') && !inSearch) return;
+		if (!lib.contains(document.activeElement) && document.activeElement !== document.body) return;
+		const list = libList();
+		const i = list.findIndex(a => a.appid === libSel);
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			e.preventDefault();
+			const n = list[Math.max(0, Math.min(list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+			if (!n) return;
+			libSel = n.appid;
+			paintLib();
+			const row = qs(`.gr-lib-row[data-id="${n.appid}"]`, lib);
+			if (row) row.scrollIntoView({ block: 'nearest' });
+		} else if (e.key === 'Enter' && libSel && (inSearch || !e.target.closest('button') || e.target.closest('.gr-lib-row'))) {
+			e.preventDefault();
+			go('/library/app/' + libSel);
+		}
+	};
+	window.addEventListener('keydown', onLibKey, true);
+	cleanup.push(() => window.removeEventListener('keydown', onLibKey, true));
+
+	// shown on Steam's collections pages; Steam's game list is hidden in these views
+	function renderLib(r) {
+		document.documentElement.classList.toggle('gr-lib-new', libNew());
+		const m = r.match(/^\/library\/collection\/([^/]+)/);
+		libRouteFilter = m ? 'c:' + decodeURIComponent(m[1]) : null;
+		const on = libNew() && isLibRoute(r) && !themePage.isOpen();
+		if (!on) { lib.hidden = true; closeMenu(); watchDetails(0); return; }
+		if (!lib.isConnected) document.body.append(lib);
+		buildLib();
+		const wasHidden = lib.hidden;
+		lib.hidden = false;
+		paintLib();
+		if (wasHidden && libStyle === 'Split') { const row = qs('.gr-lib-row.gr-on', lib); if (row) row.scrollIntoView({ block: 'nearest' }); }
+	}
+	// the title bar's "where you are": the filter shown
+	const libCrumb = r => (libNew() && isLibRoute(r) ? (libFilter() === 'all' ? '' : filterLabel(libFilter())) : '');
+	const setLibStyle = v => {
+		libStyle = LIB_STYLES.includes(v) ? v : 'Split';
+		try { update(); } catch (e) { /* the regular update picks it up */ }
+	};
+	const onLibCondition = e => { if (e.detail && e.detail.name === 'Library view') setLibStyle(e.detail.value); };
+	window.addEventListener('graphite-condition', onLibCondition);
+	cleanup.push(() => { window.removeEventListener('graphite-condition', onLibCondition); document.documentElement.classList.remove('gr-lib-new'); });
+	(async () => {
+		let v = null;
+		try {
+			const r = await W.Millennium.callServerMethod('core', 'Core_GetBackendConfig', []);
+			const cfg = typeof r === 'string' ? JSON.parse(r) : r;
+			const themes = (cfg && cfg.themes) || {};
+			const set = themes.conditions && themes.conditions[themes.activeTheme];
+			v = set && set['Library view'];
+		} catch (e) { /* default */ }
+		setLibStyle(v || 'Split');
+	})();
+
+
 	/* --- Library list header: title + number of games (Home lives in the rail) ------------ */
 	const libHead = el('div', 'gr-libhead');
 	const gameCount = () => games().length;
@@ -2788,6 +3199,7 @@
 		if (nav && crumb.isConnected && sideBtn.nextSibling !== crumb) nav.insertBefore(sideBtn, crumb);
 		const drag = qs('._30vB9DdsPK7VrZAbb5Q1Av');
 		if (drag && !searchBox.isConnected) drag.append(searchBox);
+		if (drag && backCart.parentElement !== drag) drag.prepend(backCart);
 	};
 	const DLS = '._2EQ7ghgqIdjKv9jsQC0Zq9';
 	const PB = '.wi0pDywRgOCxhG7OqQNaA';
@@ -2824,7 +3236,7 @@
 		let a = '';
 		let b = '';
 		if (sec === 'home') a = T.home;
-		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : r.includes('collection') ? T.collections : ''; }
+		else if (sec === 'library') { a = tabLabel(1) || T.library; const m = r.match(/^\/library\/app\/(\d+)/); b = m ? appName(m[1]) : libNew() && isLibRoute(r) ? libCrumb(r) : r.includes('collection') ? T.collections : ''; }
 		else if (sec === 'downloads') a = T.downloads;
 		else if (sec === 'store' || sec === 'community') {
 			a = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
@@ -2844,12 +3256,15 @@
 		// store / community pages draw the frame's rounded corners themselves
 		// (shell.js on the page), so the view can fill the frame; other pages
 		// (checkout, help ...) keep a small inset so their square corners stay inside
-		document.documentElement.classList.toggle('gr-web-own', web && (url.startsWith('https://store.steampowered.com/') || url.startsWith('https://steamcommunity.com/')));
+		document.documentElement.classList.toggle('gr-web-own', web && (url.startsWith('https://store.steampowered.com/') || url.startsWith('https://steamcommunity.com/') || url.startsWith('https://help.steampowered.com/')));
 		side.hidden = !web || sideFolded;
 		sideBtn.hidden = !web;
+		backCart.hidden = !(web && url.startsWith('https://checkout.steampowered.com/'));
+		document.documentElement.classList.toggle('gr-backcart-on', !backCart.hidden);
 		if (web) renderSide(sec);
 		renderDock();
 		renderHome(sec);
+		renderLib(r);
 		mountContinue(homeStyle === 'Library' ? sec : '');
 		// downloads ring
 		const p = progress();
@@ -2950,7 +3365,7 @@
 		const loadTimer = setInterval(loadTick, 100);
 		cleanup.push(() => { clearInterval(loadTimer); load.remove(); });
 		cleanup.push(() => {
-			[rail, side, crumb, searchBox, libHead, tip, dock, cont].forEach(n => n.remove());
+			[rail, side, crumb, backCart, searchBox, libHead, tip, dock, cont].forEach(n => n.remove());
 			document.documentElement.classList.remove('gr-shell-web', 'gr-dock-is-open', 'gr-dock-is-mini', 'gr-dock-overlay');
 		});
 	};
