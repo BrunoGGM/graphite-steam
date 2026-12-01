@@ -6730,9 +6730,13 @@ a.communitylink_achievement_more,
 }
 .gr-rv-count,
 .gr-rv-count * {
-	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
+}
+/* (the rating word keeps its own colour: "Mixed", "Very Positive" ...) */
+.gr-rv-count,
+.gr-rv-count > div {
+	color: var(--gr-text-2) !important;
 }
 .gr-rv-count b {
 	color: var(--gr-text) !important;
@@ -6826,6 +6830,36 @@ a.communitylink_achievement_more,
 .gr-rv-verdict svg * {
 	fill: currentColor !important;
 }
+/* "Recently posted" (two-column review layout): compact cards with the name
+   in the head instead of an author column */
+.gr-rv-compact {
+	gap: 0;
+	padding: 14px 16px !important;
+}
+.gr-rv-compact .gr-rv-verdict {
+	width: 28px !important;
+	height: 28px !important;
+	border-radius: 8px !important;
+}
+.gr-rv-compact .gr-rv-verdict svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+.gr-rv-compact .gr-rv-head > div:nth-child(2) {
+	display: flex !important;
+	align-items: baseline;
+	gap: 10px;
+}
+.gr-rv-compact .gr-rv-head > div:nth-child(2) > div {
+	flex: none !important;
+	width: auto !important;
+}
+.gr-rv-compact .gr-rv-head > div:nth-child(2) > div:first-child {
+	font-size: 14px !important;
+}
+.gr-rv-compact .gr-rv-content {
+	margin-top: 10px;
+}
 .gr-rv-neg .gr-rv-verdict {
 	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
 	color: var(--gr-text-2) !important;
@@ -6859,6 +6893,10 @@ a.communitylink_achievement_more,
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 	line-height: 1.6 !important;
+}
+/* long reviews: the fade above "Read More" goes into the card colour (Valve: navy) */
+.gr-rv-text div:empty {
+	background: linear-gradient(transparent 5%, var(--gr-surface) 95%) !important;
 }
 .gr-rv-content hr {
 	height: 1px !important;

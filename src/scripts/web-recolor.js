@@ -452,7 +452,24 @@
 	const NEG = /not recommended|nicht empfohlen|non recommand|no recomendado/i;
 	function hookReviews() {
 		const root = document.getElementById('app_reviews_hash');
-		if (!root || !root.querySelector('.gr-rv-card')) return;
+		if (!root) return;
+		// cards, found from their row of helpful buttons (Yes / No / Funny /
+		// Award): that works for the one-column list and for the two-column
+		// "Most helpful | Recently posted" layout, where sizes differ
+		const rows = new Set();
+		for (const b of root.querySelectorAll('button')) {
+			const p = b.parentElement;
+			if (p && !rows.has(p) && p.querySelectorAll(':scope > button').length >= 3) rows.add(p);
+		}
+		const found = [];
+		for (const row of rows) {
+			const helpful = row.parentElement;
+			const content = helpful && helpful.parentElement;
+			const body = content && content.parentElement;
+			const card = body && body.parentElement;
+			if (card && card !== root && root.contains(card)) found.push({ card, body, content, helpful });
+		}
+		if (!found.length) return;
 		const h2 = root.querySelector('h2');
 		if (h2) addCls(h2.parentElement, 'gr-rv-top');
 		// summary: [rule] [main score] [two side rows] [rule]
@@ -470,39 +487,60 @@
 			bar.nextElementSibling.querySelectorAll('button').forEach(b => addCls(b, 'gr-rv-chip'));
 			addCls(bar.nextElementSibling.nextElementSibling, 'gr-rv-count');
 		}
-		// the list: the first box around the cards that holds more than one
-		let list = root.querySelector('.gr-rv-card');
-		while (list && list !== root && list.querySelectorAll('.gr-rv-card').length < 2) list = list.parentElement;
-		if (list && list !== root) {
-			addCls(list.previousElementSibling, 'gr-rv-heading');
-			const more = list.parentElement && list.parentElement.nextElementSibling;
-			if (more && more.tagName === 'A') addCls(more, 'gr-rv-more');
-		}
-		for (const card of root.querySelectorAll('.gr-rv-card')) {
-			if (card.children.length < 2) continue;
-			addCls(card.children[0], 'gr-rv-author');
-			addCls(card.children[1], 'gr-rv-body');
-			// head: verdict icon, "Recommended", hours (the link at the top of the body)
-			const head = card.querySelector('.gr-rv-head') || card.children[1].querySelector(':scope > a > div');
-			if (!head) continue;
-			addCls(head, 'gr-rv-head');
-			addCls(head.firstElementChild, 'gr-rv-verdict');
-			card.classList.toggle('gr-rv-neg', NEG.test(head.textContent));
-			const content = head.parentElement && head.parentElement.nextElementSibling;
-			if (!content) continue;
+		for (const { card, body, content, helpful } of found) {
+			hook(card, 'gr-rv-card');
+			// "Recently posted" cards: the author column is hidden (or missing),
+			// the name sits in the head
+			const first = card.firstElementChild;
+			const compact = first === body || (first.classList.contains('gr-rv-author') ? first.dataset.grHidden === '1' : getComputedStyle(first).display === 'none');
+			if (compact && first !== body) first.dataset.grHidden = '1';
+			card.classList.toggle('gr-rv-compact', compact);
+			if (!compact) addCls(card.firstElementChild, 'gr-rv-author');
+			addCls(body, 'gr-rv-body');
+			// head: verdict icon, "Recommended" (or the name), hours
+			const head = body.querySelector(':scope > a > div');
+			if (head) {
+				addCls(head, 'gr-rv-head');
+				const verdict = head.firstElementChild;
+				addCls(verdict, 'gr-rv-verdict');
+				// not recommended: the text says so, or (compact cards, no text)
+				// Valve's verdict icon is red instead of blue
+				const vc = verdict && parse(getComputedStyle(verdict).backgroundColor);
+				const red = !!vc && !verdict.classList.contains('gr-rv-verdict-seen') && vc.r > vc.b + 20;
+				if (verdict) {
+					if (red) verdict.dataset.grNeg = '1';
+					verdict.classList.add('gr-rv-verdict-seen');
+				}
+				card.classList.toggle('gr-rv-neg', NEG.test(head.textContent) || (verdict && verdict.dataset.grNeg === '1'));
+			}
 			addCls(content, 'gr-rv-content');
 			const parts = [...content.children];
 			addCls(parts[0], 'gr-rv-posted');
 			addCls(parts[1], 'gr-rv-text');
-			const helpful = parts.find(p => p.querySelector('button'));
 			addCls(helpful, 'gr-rv-helpful');
-			if (parts.length > 1 && !parts[parts.length - 1].querySelector('button')) addCls(parts[parts.length - 1], 'gr-rv-found');
+			const last = parts[parts.length - 1];
+			if (last && last !== helpful && !last.querySelector('button')) addCls(last, 'gr-rv-found');
 			// "Reviewer's PC Specs" (a blue block between the text and the divider)
 			for (const p of parts.slice(2)) {
-				if (p.tagName === 'HR' || p.querySelector('button') || p.classList.contains('gr-rv-found')) continue;
+				if (p === helpful || p.tagName === 'HR' || p.querySelector('button') || p.classList.contains('gr-rv-found')) continue;
 				if (p.classList.contains('gr-rv-specs') || getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)') ownTree(p, 'gr-rv-specs');
 			}
 		}
+		// lists ("Most helpful", "Recently posted"): the first box around a card
+		// that holds more than one; its heading sits right before it
+		for (const { card } of found) {
+			let list = card;
+			while (list && list !== root && list.querySelectorAll('.gr-rv-card').length < 2) list = list.parentElement;
+			if (!list || list === root) continue;
+			addCls(list.previousElementSibling, 'gr-rv-heading');
+			const more = list.parentElement && list.parentElement.nextElementSibling;
+			if (more && more.tagName === 'A') addCls(more, 'gr-rv-more');
+		}
+		// a list with a single card ("Recently posted" early on): its heading has
+		// the same class as the other list's heading
+		const hd = root.querySelector('.gr-rv-heading');
+		const hk = hd && [...hd.classList].find(c => !c.startsWith('gr-'));
+		if (hk) root.querySelectorAll('.' + CSS.escape(hk)).forEach(e => addCls(e, 'gr-rv-heading'));
 	}
 
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
