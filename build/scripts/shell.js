@@ -1522,7 +1522,7 @@
 	 * (Included into shell.js: uses W, el, esc, svg, steamLang from there.)
 	 */
 	const themePage = (() => {
-		const de = steamLang !== 'english';
+		const de = steamLang === 'german';
 		const G = de ? {
 			title: 'Graphite', lead: 'Passe Graphite an, wie du magst. Farben wirken sofort, alles andere nach einem Neuladen der Oberfläche.',
 			accent: 'Akzentfarbe', accentHint: 'Für Auswahl, Links, Fortschritt und die wichtigsten Buttons.', custom: 'Eigene Farbe',
