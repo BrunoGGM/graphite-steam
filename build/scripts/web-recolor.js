@@ -571,9 +571,19 @@
 		const h1 = shell.querySelector('h1');
 		if (h1) {
 			addCls(h1, 'gr-ch-title');
+			// a heading written in capitals ("CHARTS OVERVIEW"): sentence case
+			const t = h1.textContent.trim();
+			h1.classList.toggle('gr-ch-caps', /[A-Z]{3}/.test(t) && t === t.toUpperCase());
 			addCls(h1.parentElement.nextElementSibling, 'gr-ch-sub');
 		}
 		const main = (h1 && h1.closest('.Panel')) || shell;
+		// list pages (top sellers, most played, weekly, monthly, yearly)
+		if (!/^\/charts\/?$/.test(location.pathname)) {
+			hookChartList(main);
+			return;
+		}
+		// overview only from here: its cards are found by their computed
+		// gradient, too costly to look for on the long list pages
 		// cards: the boxes with Valve's gradient behind them (players online,
 		// top selling, most played)
 		for (const d of main.querySelectorAll('div')) {
@@ -606,6 +616,51 @@
 		for (const d of main.querySelectorAll('div')) {
 			if (d.classList.contains('gr-ch-links') || d.children.length < 2) continue;
 			if ([...d.children].every(k => k.tagName === 'A' && !k.querySelector('img')) && !d.closest('.gr-ch-card')) addCls(d, 'gr-ch-links');
+		}
+	}
+
+	// chart list pages: the region / sort dropdown, the blurred art of the #1
+	// game behind the header, the filter column of "All Games" (yearly and
+	// monthly pages)
+	function hookChartList(main) {
+		// dropdown button: [label with a span] [chevron box with one svg]; its
+		// menu opens as the button's sibling
+		if (!main.querySelector('.gr-ch-selbtn')) for (const svg of main.querySelectorAll('div > div > svg')) {
+			const chev = svg.parentElement, btn = chev.parentElement;
+			if (btn.classList.contains('gr-ch-selbtn') || btn.children.length !== 2 || btn.lastElementChild !== chev || chev.children.length !== 1) continue;
+			if (!btn.firstElementChild.querySelector('span') || !btn.textContent.trim() || btn.closest('table')) continue;
+			if (btn.getBoundingClientRect().height > 48) continue;
+			addCls(btn, 'gr-ch-selbtn');
+			addCls(btn.parentElement, 'gr-ch-select');
+		}
+		for (const img of main.querySelectorAll('.Panel > img')) {
+			if (!img.classList.contains('gr-ch-hero') && getComputedStyle(img).position === 'absolute') addCls(img, 'gr-ch-hero');
+		}
+		// week / month / year arrows: boxes with one empty child (the arrow is
+		// drawn with borders); the box is a div when there is no next one
+		if (!main.querySelector('.gr-ch-arrows')) for (const el of main.querySelectorAll('.Panel > div > :is(a, div):only-child')) {
+			if (el.children.length !== 1 || el.firstElementChild.children.length || el.textContent.trim()) continue;
+			const r = el.getBoundingClientRect();
+			if (r.width < 40 || r.width > 70 || r.height < 28 || r.height > 46) continue;
+			addCls(el, 'gr-ch-arrow');
+			addCls(el.parentElement.parentElement, 'gr-ch-arrows');
+		}
+		for (const el of main.querySelectorAll('.gr-ch-arrows > div > :is(a, div):only-child:not(.gr-ch-arrow)')) addCls(el, 'gr-ch-arrow');
+		// "All Games" (monthly and yearly): the same filter column and rows as
+		// the "browse all" list on hub pages (web-hub.css)
+		const input = main.querySelector('.DialogInput_Wrapper');
+		const side = input && input.parentElement && input.parentElement.parentElement;
+		if (side && !side.classList.contains('gr-fb-side') && side.parentElement && side.parentElement.querySelector('.LibraryAssetExpandedDisplay')) {
+			addCls(side, 'gr-fb-side');
+			addCls(side, 'gr-hub-filter');
+			addCls(input.parentElement.nextElementSibling, 'gr-fb-groups');
+		}
+		for (const it of main.querySelectorAll('.LibraryAssetExpandedDisplay:not(.gr-hub-item)')) it.classList.add('gr-hub-item');
+		// tier sections (Platinum, Gold, Silver, Bronze): Valve paints them in
+		// the tier's colour; the glowing border is enough
+		for (const sec of main.querySelectorAll('.SaleSectionCtn .SaleSectionForCustomCSS:not([data-gr-tier])')) {
+			sec.dataset.grTier = getComputedStyle(sec).boxShadow === 'none' ? '0' : '1';
+			if (sec.dataset.grTier === '1') addCls(sec, 'gr-ch-tier');
 		}
 	}
 
